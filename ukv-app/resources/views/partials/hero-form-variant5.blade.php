@@ -15,7 +15,7 @@
   $bpWa = config('ukv.whatsapp') ?: '447882747584';
 @endphp
 <div class=hf5wrap>
- <div class=hf5label>Start my Schengen visa application</div>
+ <button type=button class=hf5label onclick="hf5jumpToContact()">Start my Schengen visa application</button>
 
 <div id=hf5-step-need>
   <h2 class=q>What do you need?</h2>
@@ -81,7 +81,8 @@
 @once
 <style>
 .hf5wrap{position:relative}
-.hf5label{display:block;background:var(--gold);color:#3d2b08;font:800 14.5px var(--sans);text-align:center;border-radius:13px;padding:14px 20px;margin:0 0 18px;box-shadow:0 10px 24px -12px rgba(197,150,58,.5)}
+.hf5label{display:block;width:100%;background:var(--gold);color:#3d2b08;font:800 14.5px var(--sans);text-align:center;border:0;border-radius:13px;padding:14px 20px;margin:0 0 18px;box-shadow:0 10px 24px -12px rgba(197,150,58,.5);cursor:pointer;transition:background .15s,transform .15s}
+.hf5label:hover{background:#d9a441;transform:translateY(-1px)}
 .hf5-input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:14px 15px;font:500 15px var(--sans);color:var(--navy);background:#fff;margin-bottom:4px;box-sizing:border-box}
 .hf5-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,150,58,.14)}
 #hf5-step-need .door,#hf5-step-country .tile,#hf5-step-contact{animation:hf5in .18s ease}
@@ -139,6 +140,19 @@
   window.hf5pick=function(name,iso){
     state.dest=name; state.iso=iso;
     document.getElementById('hf5destq').textContent='';
+    updateCtaLabel();
+    show(SEQ.indexOf('contact'));
+  };
+
+  // The label/button above the card is a shortcut for visitors who already know they want the
+  // full application done — skips both the intent question and the country picker, landing
+  // straight on the contact (name+WhatsApp) step. Intent defaults to 'application' (matches the
+  // button's own wording); no destination is preset, so the CTA/WhatsApp message stay generic
+  // ("Start my Schengen visa application") until picked some other way.
+  window.hf5jumpToContact=function(){
+    state.need='application'; state.dest=null; state.iso=null;
+    document.getElementById('hf5destq').textContent='';
+    SEQ=['need','contact'];
     updateCtaLabel();
     show(SEQ.indexOf('contact'));
   };
