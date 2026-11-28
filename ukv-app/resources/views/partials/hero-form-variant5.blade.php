@@ -1,13 +1,15 @@
-{{-- Hero form VARIANT 5 (premium + two-doors): builds on variant 4's visual pass (the card
-     chrome, same brand tokens, no new fonts) and adds ONE new step in front of it —
-     "What do you need?" (appointment-date help vs full application) — before the
-     country picker, so the visitor's own intent is captured first and the final CTA/WhatsApp
-     message speak to the outcome they actually asked for, not a generic one. Flow:
+{{-- Hero form VARIANT 5 (LOCKED design — two-doors): the chosen design, approved over the
+     earlier variant 4 exploration (now removed). Same card chrome, brand tokens, no new fonts.
+     Adds ONE step in front of the country picker — "What do you need?" (appointment-date help
+     vs full application) — so the visitor's own intent is captured first and the final CTA/
+     WhatsApp message speak to the outcome they actually asked for, not a generic one. Flow:
      need -> country -> name+phone -> WhatsApp (country step skipped on a per-country page via
-     BP_FLOW_DEST, same precedent as variant 2/4). Same real lead pipeline (postLead/bpWaUrl),
+     BP_FLOW_DEST, same precedent as variant 2). Same real lead pipeline (postLead/bpWaUrl),
      same validation, same thank-you screen. No invented pricing/guarantee copy — door
      descriptions and reassurance lines only restate what's already live elsewhere on the page.
-     Design exploration — default OFF, only active when config('ukv.hero_form.variant')==='5'.
+     No step chips or back buttons (removed per review) — each step is a one-way forward move.
+     Default OFF — only active when config('ukv.hero_form.variant')==='5'; still needs an
+     explicit go-live ask before flipping the live env var.
      See memory [[hero-form-variants]] for the variant-switch history. --}}
 @php
   $bpWa = config('ukv.whatsapp') ?: '447882747584';

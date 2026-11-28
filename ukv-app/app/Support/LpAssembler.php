@@ -62,16 +62,14 @@ final class LpAssembler
         // 3b. Hero-form switch: swap the baked default flow (variant '1': country -> stopper ->
         // timing -> phone) for the locked short-form variant ('2': country -> name+phone only),
         // the single-screen variant ('3': destination+name+phone together, destination opens a
-        // picker overlay), the premium design pass ('4': variant 2's exact flow/JS/lead
-        // pipeline, restyled with a wax-seal stamp signature), or that same premium pass with an
-        // extra "what do you need" intent step in front of the country picker ('5' — see
+        // picker overlay), or the locked two-doors variant ('5': "what do you need?" intent step
+        // -> country -> name+phone, chosen over the earlier '4' exploration — see
         // [[hero-form-variants]]) between the HERO_FORM_V1 markers baked mid-body into each
         // static country/lp-v2 file. Files not yet wrapped with the markers are left untouched
         // either way. Flip with UKV_HERO_FORM_VARIANT — no redeploy of the static files needed.
         $heroVariantPartial = match (config('ukv.hero_form.variant')) {
             '2' => 'partials.hero-form-variant2',
             '3' => 'partials.hero-form-variant3',
-            '4' => 'partials.hero-form-variant4',
             '5' => 'partials.hero-form-variant5',
             default => null,
         };
