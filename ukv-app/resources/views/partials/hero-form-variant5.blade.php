@@ -1,6 +1,6 @@
-{{-- Hero form VARIANT 5 (premium + two-doors): builds on variant 4's visual pass (the
-     wax-seal stamp + card chrome, same brand tokens, no new fonts) and adds ONE new step in
-     front of it — "What do you need?" (appointment-date help vs full application) — before the
+{{-- Hero form VARIANT 5 (premium + two-doors): builds on variant 4's visual pass (the card
+     chrome, same brand tokens, no new fonts) and adds ONE new step in front of it —
+     "What do you need?" (appointment-date help vs full application) — before the
      country picker, so the visitor's own intent is captured first and the final CTA/WhatsApp
      message speak to the outcome they actually asked for, not a generic one. Flow:
      need -> country -> name+phone -> WhatsApp (country step skipped on a per-country page via
@@ -14,11 +14,6 @@
 @endphp
 <div class=hf5wrap>
  <div class=hf5label>Start my Schengen visa application</div>
- <div class=hf5seal id=hf5seal>
-  <span class=hf5sealtop>UK</span>
-  <span class=hf5sealmid id=hf5sealmid>01</span>
-  <span class=hf5sealbot>File</span>
- </div>
 
 <div id=hf5-step-need>
   <div class=htoprow><span class=pill id=hf5pillneed>Step 1 of 3</span></div>
@@ -87,16 +82,7 @@
 @once
 <style>
 .hf5wrap{position:relative}
-.hf5label{display:block;background:var(--gold);color:#3d2b08;font:800 14.5px var(--sans);text-align:center;border-radius:13px;padding:14px 90px 14px 20px;margin:0 0 18px;box-shadow:0 10px 24px -12px rgba(197,150,58,.5)}
-.hf5seal{position:absolute;top:-34px;right:16px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 28px -10px rgba(11,21,40,.35);transform:rotate(-8deg);transition:transform .3s ease,background .3s ease,border-color .3s ease;z-index:3;pointer-events:none}
-.hf5seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(197,150,58,.55)}
-.hf5sealtop{font:700 7px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:8px}
-.hf5sealmid{font-family:var(--serif);font-weight:400;font-size:15px;color:var(--navy);line-height:1;margin:1px 0}
-.hf5sealbot{font:700 6.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.hf5seal.filled{background:var(--navy);border-color:var(--gold)}
-.hf5seal.filled .hf5sealtop{color:#E6C885}
-.hf5seal.filled .hf5sealmid{color:#fff}
-.hf5seal.filled .hf5sealbot{color:rgba(255,255,255,.7)}
+.hf5label{display:block;background:var(--gold);color:#3d2b08;font:800 14.5px var(--sans);text-align:center;border-radius:13px;padding:14px 20px;margin:0 0 18px;box-shadow:0 10px 24px -12px rgba(197,150,58,.5)}
 .hf5-input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:14px 15px;font:500 15px var(--sans);color:var(--navy);background:#fff;margin-bottom:4px;box-sizing:border-box}
 .hf5-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,150,58,.14)}
 #hf5-step-need .door,#hf5-step-country .tile,#hf5-step-contact{animation:hf5in .18s ease}
@@ -119,7 +105,7 @@
 .door-main .doortxt small{color:rgba(61,43,8,.72)}
 .door-main .doorarrow{color:var(--gold-ink,#3d2b08)}
 .door-main:hover{background:#d9a441;border-color:#d9a441}
-@media(prefers-reduced-motion:reduce){.hf5seal{transition:none}#hf5-step-need .door,#hf5-step-country .tile,#hf5-step-contact{animation:none}.door,.door .doorarrow{transition:none}}
+@media(prefers-reduced-motion:reduce){#hf5-step-need .door,#hf5-step-country .tile,#hf5-step-contact{animation:none}.door,.door .doorarrow{transition:none}}
 </style>
 @endonce
 
@@ -132,14 +118,6 @@
   var STEP_IDS={need:'hf5-step-need',country:'hf5-step-country',contact:'hf5-step-contact'};
   var PILL_IDS={need:'hf5pillneed',country:'hf5pillcountry',contact:'hf5pillcontact'};
 
-  function setSeal(mode){
-    var seal=document.getElementById('hf5seal'), mid=document.getElementById('hf5sealmid');
-    if(!seal||!mid)return;
-    if(mode==='done'){ seal.classList.add('filled'); mid.textContent='OK'; }
-    else if(state.iso){ seal.classList.add('filled'); mid.textContent=state.iso.toUpperCase(); }
-    else { seal.classList.remove('filled'); mid.textContent='01'; }
-  }
-
   function show(i){
     CUR=i;
     var key=SEQ[i];
@@ -151,7 +129,6 @@
     if(pill) pill.textContent='Step '+(i+1)+' of '+SEQ.length;
     var backEl=key==='country'?document.getElementById('hf5backc'):(key==='contact'?document.getElementById('hf5back'):null);
     if(backEl) backEl.classList.toggle('show',i>0);
-    setSeal();
   }
 
   window.hf5pickNeed=function(need){
@@ -276,7 +253,6 @@
     if(state.dest){ document.getElementById('hf5sntSummary').innerHTML='<div class=row><span class=k>Destination</span><span class=v>'+state.dest+'</span></div>'; }
     document.getElementById('hf5sntWa').href=web;
     document.getElementById('hf5sent').classList.add('active');
-    setSeal('done');
 
     var went=false;
     function go(){

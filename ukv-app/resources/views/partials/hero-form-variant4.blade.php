@@ -1,10 +1,8 @@
 {{-- Hero form VARIANT 4 (premium design pass): same 2-step flow as variant 2 (Country ->
      Name + Phone) and the exact same lead pipeline/JS/validation, built on top of variant 2's
      already-reviewed markup rather than written from scratch. Only the visual layer is new:
-     the card reads as a visa-file dossier, with a wax-seal stamp pinned to its top-right
-     corner that fills in as the visitor progresses (UK -> destination ISO -> OK) — the one
-     deliberate signature element, everything else stays disciplined and reuses the real brand
-     tokens (--navy/--gold/--serif/--sans from lp-gold.css), no new fonts or CSS files.
+     a "Start my Schengen visa application" label banner above the card, reusing the real
+     brand tokens (--navy/--gold/--serif/--sans from lp-gold.css), no new fonts or CSS files.
      Design exploration — default OFF, only active when config('ukv.hero_form.variant')==='4'.
      See memory [[hero-form-variants]] for the variant-switch history. --}}
 @php
@@ -12,11 +10,6 @@
 @endphp
 <div class=hf4wrap>
  <div class=hf4label>Start my Schengen visa application</div>
- <div class=hf4seal id=hf4seal>
-  <span class=hf4sealtop>UK</span>
-  <span class=hf4sealmid id=hf4sealmid>01</span>
-  <span class=hf4sealbot>File</span>
- </div>
 
 <div id=hf4-step1>
   <div class=htoprow><span class=pill>Step 1 of 2</span></div>
@@ -74,16 +67,7 @@
 @once
 <style>
 .hf4wrap{position:relative}
-.hf4label{display:block;background:var(--gold);color:#3d2b08;font:800 14.5px var(--sans);text-align:center;border-radius:13px;padding:14px 90px 14px 20px;margin:0 0 18px;box-shadow:0 10px 24px -12px rgba(197,150,58,.5)}
-.hf4seal{position:absolute;top:-34px;right:16px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 28px -10px rgba(11,21,40,.35);transform:rotate(-8deg);transition:transform .3s ease,background .3s ease,border-color .3s ease;z-index:3;pointer-events:none}
-.hf4seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(197,150,58,.55)}
-.hf4sealtop{font:700 7px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:8px}
-.hf4sealmid{font-family:var(--serif);font-weight:400;font-size:15px;color:var(--navy);line-height:1;margin:1px 0}
-.hf4sealbot{font:700 6.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.hf4seal.filled{background:var(--navy);border-color:var(--gold)}
-.hf4seal.filled .hf4sealtop{color:#E6C885}
-.hf4seal.filled .hf4sealmid{color:#fff}
-.hf4seal.filled .hf4sealbot{color:rgba(255,255,255,.7)}
+.hf4label{display:block;background:var(--gold);color:#3d2b08;font:800 14.5px var(--sans);text-align:center;border-radius:13px;padding:14px 20px;margin:0 0 18px;box-shadow:0 10px 24px -12px rgba(197,150,58,.5)}
 .hf4-input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:14px 15px;font:500 15px var(--sans);color:var(--navy);background:#fff;margin-bottom:4px;box-sizing:border-box}
 .hf4-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,150,58,.14)}
 #hf4-step1 .tile,#hf4-step2{animation:hf4in .18s ease}
@@ -93,7 +77,7 @@
 .cta-ghost:hover{border-color:var(--gold);background:#fffdf8}
 .cta-ghost svg{width:17px;height:17px;flex:none;color:var(--gold)}
 .cb-timer{font:800 13px var(--sans);color:var(--gold);min-width:28px;text-align:left}
-@media(prefers-reduced-motion:reduce){.hf4seal{transition:none}#hf4-step1 .tile,#hf4-step2{animation:none}}
+@media(prefers-reduced-motion:reduce){#hf4-step1 .tile,#hf4-step2{animation:none}}
 </style>
 @endonce
 
@@ -101,14 +85,6 @@
 (function(){
   var WA={!! json_encode($bpWa) !!};
   var state={dest:null,iso:null};
-
-  function setSeal(step){
-    var seal=document.getElementById('hf4seal'), mid=document.getElementById('hf4sealmid');
-    if(!seal||!mid)return;
-    if(step===1){ seal.classList.remove('filled'); mid.textContent='01'; }
-    else if(step===2){ seal.classList.add('filled'); mid.textContent=state.iso?state.iso.toUpperCase():'02'; }
-    else { seal.classList.add('filled'); mid.textContent='OK'; }
-  }
 
   function hf4NormalizePhone(raw){
     return (raw||'').replace(/[^0-9]/g,'').replace(/^0+/,'');
@@ -156,7 +132,6 @@
       document.getElementById('hf4-step1').style.display='none';
       document.getElementById('hf4-step2').style.display='block';
       document.getElementById('hf4back').classList.add('show');
-      setSeal(2);
     }
   }
 
@@ -166,13 +141,11 @@
     document.getElementById('hf4-step1').style.display='none';
     document.getElementById('hf4-step2').style.display='block';
     document.getElementById('hf4back').classList.add('show');
-    setSeal(2);
   };
   window.hf4back=function(){
     document.getElementById('hf4-step2').style.display='none';
     document.getElementById('hf4-step1').style.display='block';
     document.getElementById('hf4back').classList.remove('show');
-    setSeal(1);
   };
 
   window.hf4startCallback=function(btn){
@@ -229,7 +202,6 @@
     if(state.dest){ document.getElementById('hf4sntSummary').innerHTML='<div class=row><span class=k>Destination</span><span class=v>'+state.dest+'</span></div>'; }
     document.getElementById('hf4sntWa').href=web;
     document.getElementById('hf4sent').classList.add('active');
-    setSeal(3);
 
     var went=false;
     function go(){
