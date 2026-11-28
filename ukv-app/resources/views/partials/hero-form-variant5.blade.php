@@ -87,7 +87,7 @@
 @once
 <style>
 .hf5wrap{position:relative}
-.hf5label{font:700 14.5px var(--sans);color:var(--navy);text-align:left;margin:-4px 0 16px;padding:2px 86px 14px 0;border-bottom:1.5px solid var(--border)}
+.hf5label{display:block;background:var(--gold);color:#3d2b08;font:800 14.5px var(--sans);text-align:center;border-radius:13px;padding:14px 90px 14px 20px;margin:0 0 18px;box-shadow:0 10px 24px -12px rgba(197,150,58,.5)}
 .hf5seal{position:absolute;top:-34px;right:16px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 28px -10px rgba(11,21,40,.35);transform:rotate(-8deg);transition:transform .3s ease,background .3s ease,border-color .3s ease;z-index:3;pointer-events:none}
 .hf5seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(197,150,58,.55)}
 .hf5sealtop{font:700 7px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:8px}
