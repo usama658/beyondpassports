@@ -11,6 +11,7 @@
   $bpWa = config('ukv.whatsapp') ?: '447882747584';
 @endphp
 <div class=hf4wrap>
+ <div class=hf4label>Start my Schengen visa application</div>
  <div class=hf4seal id=hf4seal>
   <span class=hf4sealtop>UK</span>
   <span class=hf4sealmid id=hf4sealmid>01</span>
@@ -73,6 +74,7 @@
 @once
 <style>
 .hf4wrap{position:relative}
+.hf4label{font:700 14.5px var(--sans);color:var(--navy);text-align:center;margin:-4px 0 16px;padding-bottom:14px;border-bottom:1.5px solid var(--border)}
 .hf4seal{position:absolute;top:-34px;right:16px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 28px -10px rgba(11,21,40,.35);transform:rotate(-8deg);transition:transform .3s ease,background .3s ease,border-color .3s ease;z-index:3;pointer-events:none}
 .hf4seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(197,150,58,.55)}
 .hf4sealtop{font:700 7px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:8px}
@@ -240,23 +242,10 @@
     setTimeout(go,3300);
   };
 
-  // The hero's own primary CTA (static markup OUTSIDE this partial) still calls mOpenAny(),
-  // opening the separate, older shared modal (partials.lp-flow) instead of this dossier form
-  // sitting right next to it. Rebind just that one CTA (identified by its existing onclick) to
-  // scroll here instead, relabelled to match. The header nav CTA is left untouched - only the
-  // hero's own button, which sits directly beside/above the form, changes. Scoped to this
-  // script only.
-  function hf4RouteTopCtas(){
-    var heroCta=document.querySelector('.heroctas a[onclick*="mOpenAny"]');
-    if(!heroCta) return;
-    var label='Start my Schengen visa application';
-    var svg=heroCta.querySelector('svg');
-    heroCta.removeAttribute('onclick');
-    heroCta.innerHTML=(svg?svg.outerHTML+' ':'')+label;
-    heroCta.href='#hf4wrap';
-    heroCta.addEventListener('click',function(e){ e.preventDefault(); var el=document.getElementById('hf4wrap'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); });
-  }
+  // Nothing outside this partial is touched — the page's own header CTA and the hero's own
+  // left-column CTA are left exactly as they are. The form's own "Start my Schengen visa
+  // application" label sits directly above the card itself (.hf4label, pure markup, no JS).
 
-  document.addEventListener('DOMContentLoaded', function(){ lockToFlowDest(); hf4RouteTopCtas(); });
+  document.addEventListener('DOMContentLoaded', lockToFlowDest);
 })();
 </script>

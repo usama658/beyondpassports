@@ -13,6 +13,7 @@
   $bpWa = config('ukv.whatsapp') ?: '447882747584';
 @endphp
 <div class=hf5wrap>
+ <div class=hf5label>Start my Schengen visa application</div>
  <div class=hf5seal id=hf5seal>
   <span class=hf5sealtop>UK</span>
   <span class=hf5sealmid id=hf5sealmid>01</span>
@@ -86,6 +87,7 @@
 @once
 <style>
 .hf5wrap{position:relative}
+.hf5label{font:700 14.5px var(--sans);color:var(--navy);text-align:center;margin:-4px 0 16px;padding-bottom:14px;border-bottom:1.5px solid var(--border)}
 .hf5seal{position:absolute;top:-34px;right:16px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 28px -10px rgba(11,21,40,.35);transform:rotate(-8deg);transition:transform .3s ease,background .3s ease,border-color .3s ease;z-index:3;pointer-events:none}
 .hf5seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(197,150,58,.55)}
 .hf5sealtop{font:700 7px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:8px}
@@ -306,25 +308,9 @@
   // knows the destination, the doors step still shows first — intent is an orthogonal question
   // to destination, not something a country page should skip. hf5pickNeed reads BP_FLOW_DEST
   // itself once a door is chosen and jumps straight to contact, skipping only the country step.
-
-  // The hero's own primary CTA (static markup OUTSIDE this partial, between it and the header
-  // not swapped by the HERO_FORM_V1 markers) still calls mOpenAny(), opening the separate,
-  // older shared modal (partials.lp-flow) instead of the dossier form sitting right next to it.
-  // Rebind just that one CTA (identified by its existing onclick, not by guessing class names
-  // that might change) to scroll to this form instead, relabelled to match its own CTA
-  // language. The header nav CTA is left exactly as it is (still opens the general modal) -
-  // only the hero's own button, which sits directly beside/above the form, changes. Scoped to
-  // this script only, so it has no effect on any other hero-form variant.
-  function hf5RouteTopCtas(){
-    var heroCta=document.querySelector('.heroctas a[onclick*="mOpenAny"]');
-    if(!heroCta) return;
-    var label='Start my Schengen visa application';
-    var svg=heroCta.querySelector('svg');
-    heroCta.removeAttribute('onclick');
-    heroCta.innerHTML=(svg?svg.outerHTML+' ':'')+label;
-    heroCta.href='#hf5wrap';
-    heroCta.addEventListener('click',function(e){ e.preventDefault(); var el=document.getElementById('hf5wrap'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); });
-  }
-  document.addEventListener('DOMContentLoaded', hf5RouteTopCtas);
+  //
+  // Nothing outside this partial is touched — the page's own header CTA and the hero's own
+  // left-column CTA are left exactly as they are. The form's own "Start my Schengen visa
+  // application" label sits directly above the card itself (.hf5label, pure markup, no JS).
 })();
 </script>
