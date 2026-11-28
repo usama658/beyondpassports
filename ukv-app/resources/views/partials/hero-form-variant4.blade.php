@@ -12,7 +12,6 @@
  <div class=hf4label>Start my Schengen visa application</div>
 
 <div id=hf4-step1>
-  <div class=htoprow><span class=pill>Step 1 of 2</span></div>
   <h2 class=q>Where are you going?</h2>
   <div class=grid id=hf4hcgrid style="grid-template-columns:repeat(2,1fr)">
     <button type=button class=tile onclick="hf4pick('Spain','es')"><img class=hflag src="https://flagcdn.com/w80/es.png" width="26" height="19" alt=""><span class=cn>Spain</span></button>
@@ -29,7 +28,6 @@
 </div>
 
 <div id=hf4-step2 style="display:none">
-  <div class=htoprow><button type=button class=back id=hf4back aria-label=Back onclick="hf4back()"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M15 18l-6-6 6-6"/></svg></button><span class=pill>Step 2 of 2</span></div>
   <h2 class=q>Where should we contact you<span id=hf4destq></span>?</h2>
   <div class="v-flabel" style="margin-top:2px">Full name</div>
   <input type=text id=hf4name class=hf4-input placeholder="Your name" autocomplete=name>
@@ -72,7 +70,7 @@
 .hf4-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,150,58,.14)}
 #hf4-step1 .tile,#hf4-step2{animation:hf4in .18s ease}
 @keyframes hf4in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-#hf4-step1 .df-close,#hf4-step2 .df-close{display:none!important}
+#hf4-step1 .df-close,#hf4-step2 .df-close,.card>.df-close{display:none!important}
 .cta-ghost{margin-top:10px;width:100%;background:#fff;color:var(--navy);border:1.5px solid var(--border);border-radius:13px;padding:14px;font:700 14px var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
 .cta-ghost:hover{border-color:var(--gold);background:#fffdf8}
 .cta-ghost svg{width:17px;height:17px;flex:none;color:var(--gold)}
@@ -131,7 +129,6 @@
       document.getElementById('hf4destq').textContent=' for your '+state.dest+' visa';
       document.getElementById('hf4-step1').style.display='none';
       document.getElementById('hf4-step2').style.display='block';
-      document.getElementById('hf4back').classList.add('show');
     }
   }
 
@@ -140,12 +137,6 @@
     document.getElementById('hf4destq').textContent='';
     document.getElementById('hf4-step1').style.display='none';
     document.getElementById('hf4-step2').style.display='block';
-    document.getElementById('hf4back').classList.add('show');
-  };
-  window.hf4back=function(){
-    document.getElementById('hf4-step2').style.display='none';
-    document.getElementById('hf4-step1').style.display='block';
-    document.getElementById('hf4back').classList.remove('show');
   };
 
   window.hf4startCallback=function(btn){

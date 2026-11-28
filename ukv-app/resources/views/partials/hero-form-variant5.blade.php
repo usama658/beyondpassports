@@ -16,7 +16,6 @@
  <div class=hf5label>Start my Schengen visa application</div>
 
 <div id=hf5-step-need>
-  <div class=htoprow><span class=pill id=hf5pillneed>Step 1 of 3</span></div>
   <h2 class=q>What do you need?</h2>
   <button type=button class=door onclick="hf5pickNeed('date')">
     <span class=doortxt><b>I need an appointment date</b><small>Stuck on the booking site? Start here.</small></span>
@@ -29,7 +28,6 @@
 </div>
 
 <div id=hf5-step-country style="display:none">
-  <div class=htoprow><button type=button class=back id=hf5backc aria-label=Back onclick="hf5back()"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M15 18l-6-6 6-6"/></svg></button><span class=pill id=hf5pillcountry>Step 2 of 3</span></div>
   <h2 class=q>Where are you going?</h2>
   <div class=grid id=hf5hcgrid style="grid-template-columns:repeat(2,1fr)">
     <button type=button class=tile onclick="hf5pick('Spain','es')"><img class=hflag src="https://flagcdn.com/w80/es.png" width="26" height="19" alt=""><span class=cn>Spain</span></button>
@@ -46,7 +44,6 @@
 </div>
 
 <div id=hf5-step-contact style="display:none">
-  <div class=htoprow><button type=button class=back id=hf5back aria-label=Back onclick="hf5back()"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M15 18l-6-6 6-6"/></svg></button><span class=pill id=hf5pillcontact>Step 3 of 3</span></div>
   <h2 class=q>Where should we contact you<span id=hf5destq></span>?</h2>
   <div class="v-flabel" style="margin-top:2px">Full name</div>
   <input type=text id=hf5name class=hf5-input placeholder="Your name" autocomplete=name>
@@ -87,7 +84,7 @@
 .hf5-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,150,58,.14)}
 #hf5-step-need .door,#hf5-step-country .tile,#hf5-step-contact{animation:hf5in .18s ease}
 @keyframes hf5in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-#hf5-step-need .df-close,#hf5-step-country .df-close,#hf5-step-contact .df-close{display:none!important}
+#hf5-step-need .df-close,#hf5-step-country .df-close,#hf5-step-contact .df-close,.card>.df-close{display:none!important}
 .cta-ghost{margin-top:10px;width:100%;background:#fff;color:var(--navy);border:1.5px solid var(--border);border-radius:13px;padding:14px;font:700 14px var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
 .cta-ghost:hover{border-color:var(--gold);background:#fffdf8}
 .cta-ghost svg{width:17px;height:17px;flex:none;color:var(--gold)}
@@ -114,21 +111,14 @@
   var WA={!! json_encode($bpWa) !!};
   var state={need:null,dest:null,iso:null};
   var SEQ=['need','country','contact'];
-  var CUR=0;
   var STEP_IDS={need:'hf5-step-need',country:'hf5-step-country',contact:'hf5-step-contact'};
-  var PILL_IDS={need:'hf5pillneed',country:'hf5pillcountry',contact:'hf5pillcontact'};
 
   function show(i){
-    CUR=i;
     var key=SEQ[i];
     Object.keys(STEP_IDS).forEach(function(k){
       var el=document.getElementById(STEP_IDS[k]);
       if(el) el.style.display=(k===key)?'block':'none';
     });
-    var pill=document.getElementById(PILL_IDS[key]);
-    if(pill) pill.textContent='Step '+(i+1)+' of '+SEQ.length;
-    var backEl=key==='country'?document.getElementById('hf5backc'):(key==='contact'?document.getElementById('hf5back'):null);
-    if(backEl) backEl.classList.toggle('show',i>0);
   }
 
   window.hf5pickNeed=function(need){
@@ -149,10 +139,6 @@
     document.getElementById('hf5destq').textContent='';
     updateCtaLabel();
     show(SEQ.indexOf('contact'));
-  };
-
-  window.hf5back=function(){
-    if(CUR>0) show(CUR-1);
   };
 
   function hf5NormalizePhone(raw){
