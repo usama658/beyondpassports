@@ -240,6 +240,27 @@
     setTimeout(go,3300);
   };
 
-  document.addEventListener('DOMContentLoaded', lockToFlowDest);
+  // The page's own header CTA and the hero's primary CTA (static markup OUTSIDE this partial)
+  // still call mOpenAny(), opening the separate, older shared modal (partials.lp-flow) instead
+  // of this dossier form sitting right next to them. Rebind just that above-the-fold pair
+  // (identified by their existing onclick, the page has 14 mOpenAny() CTAs in total and the
+  // rest — FAQ/refusal sections etc. — legitimately still belong to the general modal) to
+  // scroll here instead, relabelled to match. Scoped to this script only.
+  function hf4RouteTopCtas(){
+    var label='Start my Schengen visa application';
+    function rebind(a){
+      var svg=a.querySelector('svg');
+      a.removeAttribute('onclick');
+      a.innerHTML=(svg?svg.outerHTML+' ':'')+label;
+      a.href='#hf4wrap';
+      a.addEventListener('click',function(e){ e.preventDefault(); var el=document.getElementById('hf4wrap'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); });
+    }
+    var header=document.querySelector('nav a[onclick*="mOpenAny"]');
+    if(header) rebind(header);
+    var heroCta=document.querySelector('.heroctas a[onclick*="mOpenAny"]');
+    if(heroCta) rebind(heroCta);
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){ lockToFlowDest(); hf4RouteTopCtas(); });
 })();
 </script>

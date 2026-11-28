@@ -306,5 +306,31 @@
   // knows the destination, the doors step still shows first — intent is an orthogonal question
   // to destination, not something a country page should skip. hf5pickNeed reads BP_FLOW_DEST
   // itself once a door is chosen and jumps straight to contact, skipping only the country step.
+
+  // The page's own header CTA and the hero's primary CTA (both static markup OUTSIDE this
+  // partial, between them not swapped by the HERO_FORM_V1 markers) still call mOpenAny(),
+  // which opens the separate, older shared modal (partials.lp-flow) - a visitor clicking either
+  // would completely bypass the dossier form sitting right next to them. Rebind just those two
+  // (identified by their existing onclick, not by guessing class names that might change) to
+  // scroll to this form instead, and relabel them to match its own CTA language. Scoped to this
+  // script only, so it has no effect on any other hero-form variant.
+  function hf5RouteTopCtas(){
+    var label='Start my Schengen visa application';
+    function rebind(a){
+      var svg=a.querySelector('svg');
+      a.removeAttribute('onclick');
+      a.innerHTML=(svg?svg.outerHTML+' ':'')+label;
+      a.href='#hf5wrap';
+      a.addEventListener('click',function(e){ e.preventDefault(); var el=document.getElementById('hf5wrap'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); });
+    }
+    // Only the above-the-fold pair (header nav CTA + hero's own primary CTA) are rebound — the
+    // page has 14 mOpenAny() CTAs in total, the rest (FAQ/refusal sections etc.) legitimately
+    // still belong to the general modal and are left untouched.
+    var header=document.querySelector('nav a[onclick*="mOpenAny"]');
+    if(header) rebind(header);
+    var heroCta=document.querySelector('.heroctas a[onclick*="mOpenAny"]');
+    if(heroCta) rebind(heroCta);
+  }
+  document.addEventListener('DOMContentLoaded', hf5RouteTopCtas);
 })();
 </script>
