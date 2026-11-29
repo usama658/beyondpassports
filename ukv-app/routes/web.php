@@ -198,6 +198,10 @@ Route::get('/schengen-visa-application-help', [\App\Http\Controllers\LpVariantCo
 Route::get('/schengen-visa-agents-uk', [\App\Http\Controllers\LpVariantController::class, 'show'])->defaults('variant', 'agents-uk')->name('schengen-visa-agents-uk');
 // Consultancy slug now serves the lp-v2 template (replaced the retired lp-bold page, which moved to -old).
 Route::get('/schengen-visa-consultancy', [\App\Http\Controllers\LpVariantController::class, 'show'])->defaults('variant', 'consultancy')->name('schengen-visa-consultancy');
+// Frozen snapshot of /schengen-visa-consultancy as it stood on 2026-11-29 (before further hero-section
+// work on the live slug), kept at its own URL so the "before" version stays reachable and comparable.
+// Static file, served as-is — NOT routed through LpAssembler, so it never drifts with later changes.
+Route::get('/schengen-visa-consultancy-new', fn () => response(file_get_contents(public_path('schengen-visa-consultancy-new.html')), 200)->header('Content-Type', 'text/html; charset=UTF-8'))->name('schengen-visa-consultancy-new');
 // Country money pages (premium france-gold template, identity-swapped per country). Served like the
 // lp-v2 variants: static public file (public/lp-<country>.html) + injected analytics/consent head.
 // Indexable. Whitelisted so it never shadows other routes. Copy refined per country post-launch.
