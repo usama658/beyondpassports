@@ -574,7 +574,7 @@ html,body{max-width:100%;overflow-x:clip}
     <span class=doortxt><b>I need my application done</b><small>Not sure what's needed, or if it's strong enough? Start here.</small></span>
     <svg class=doorarrow viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M9 6l6 6-6 6"/></svg>
   </button>
-  <button type=button class=door onclick="hf5pickNeed('refusal')">
+  <button type=button class="door door-dark" onclick="hf5pickNeed('refusal')">
     <span class=doortxt><b>I need my refusal handled</b><small>Refused once? We'll help you reapply or appeal.</small></span>
     <svg class=doorarrow viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M9 6l6 6-6 6"/></svg>
   </button>
@@ -767,6 +767,10 @@ html,body{max-width:100%;overflow-x:clip}
 .door .doorarrow{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .16s,color .16s}
 .door:hover .doorarrow{transform:translateX(3px);color:var(--navy)}
 .door-main{background:#E8CB8E;border-color:#E8CB8E}
+.door-dark{background:linear-gradient(160deg,#0B1528,#12224a);border-color:rgba(255,255,255,.12)}
+.door-dark .doortxt b{color:#fff}
+.door-dark .doortxt small{color:rgba(255,255,255,.6)}
+.door-dark .doorarrow{color:#fff}
 .door-main .doortxt b{color:var(--gold-ink,#3d2b08)}
 .door-main .doortxt small{color:rgba(61,43,8,.72)}
 .door-main .doorarrow{color:var(--gold-ink,#3d2b08)}
