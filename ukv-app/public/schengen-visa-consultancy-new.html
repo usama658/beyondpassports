@@ -567,16 +567,16 @@ html,body{max-width:100%;overflow-x:clip}
 <div id=hf5-step-need>
   <h2 class=q>What do you need?</h2>
   <button type=button class=door onclick="hf5pickNeed('date')">
+    <span class=door-ic style="background:#EFF6FF;color:#3B82F6"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
     <span class=doortxt><b>I need an appointment date</b><small>No slots, long waitlist, or account blocked? Start here.</small></span>
-    <svg class=doorarrow viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M9 6l6 6-6 6"/></svg>
   </button>
   <button type=button class="door door-main" onclick="hf5pickNeed('application')">
+    <span class=door-ic style="background:rgba(255,255,255,.4);color:#3d2b08"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
     <span class=doortxt><b>I need my application done</b><small>Not sure what's needed, or if it's strong enough? Start here.</small></span>
-    <svg class=doorarrow viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M9 6l6 6-6 6"/></svg>
   </button>
   <button type=button class="door door-dark" onclick="hf5pickNeed('refusal')">
+    <span class=door-ic style="background:rgba(197,150,58,.18);color:var(--gold)"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M12 2 19 6v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></span>
     <span class=doortxt><b>I need my refusal handled</b><small>Refused once? We'll help you reapply or appeal.</small></span>
-    <svg class=doorarrow viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M9 6l6 6-6 6"/></svg>
   </button>
 </div>
 
@@ -758,11 +758,12 @@ html,body{max-width:100%;overflow-x:clip}
 .cta-ghost:hover{border-color:var(--gold);background:#fffdf8}
 .cta-ghost svg{width:17px;height:17px;flex:none;color:var(--gold)}
 .cb-timer{font:800 13px var(--sans);color:var(--gold);min-width:28px;text-align:left}
-.door{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:68px;padding:15px 16px;border-radius:14px;border:1.5px solid var(--border);background:#fff;color:var(--navy);cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .16s,background .16s,transform .16s,box-shadow .16s;margin-bottom:11px}
+.door{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:20px;border-radius:16px;border:1.5px solid var(--border);background:#fff;color:var(--navy);cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .16s,background .16s,transform .16s,box-shadow .16s;margin-bottom:14px}
+.door-ic{width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center}
 .door:hover{border-color:var(--gold);background:#fffdf8;transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(11,21,40,.3)}
 .door:last-of-type{margin-bottom:0}
 .door .doortxt{display:flex;flex-direction:column;gap:3px}
-.door .doortxt b{font:700 15px var(--sans);color:var(--navy)}
+.door .doortxt b{font:700 16px var(--sans);color:var(--navy)}
 .door .doortxt small{font:500 12.5px var(--sans);color:var(--muted)}
 .door .doorarrow{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .16s,color .16s}
 .door:hover .doorarrow{transform:translateX(3px);color:var(--navy)}
