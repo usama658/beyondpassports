@@ -767,9 +767,11 @@ html,body{max-width:100%;overflow-x:clip}
 .cta-ghost svg{width:17px;height:17px;flex:none;color:var(--gold)}
 .cb-timer{font:800 13px var(--sans);color:var(--gold);min-width:28px;text-align:left}
 .door{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:20px;border-radius:16px;border:1.5px solid var(--border);background:#fff;color:var(--navy);cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .16s,background .16s,transform .16s,box-shadow .16s;margin-bottom:14px;position:relative;overflow:hidden}
-.door::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .5s ease;pointer-events:none}
-.door:hover::before{left:120%}
+.door::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);pointer-events:none;animation:doorSheen 3.2s ease-in-out infinite}
 .door-light::before{width:30%;background:linear-gradient(100deg,transparent,rgba(11,21,40,.07),transparent)}
+.door-main::before{animation-delay:.35s}
+.door-dark::before{animation-delay:.7s}
+@keyframes doorSheen{0%,58%{left:-60%}100%{left:120%}}
 .door-ic{width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
 .door:hover{border-color:var(--gold);background:#fffdf8;transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(11,21,40,.3)}
 .door:last-of-type{margin-bottom:0}
