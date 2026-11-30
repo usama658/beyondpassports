@@ -574,6 +574,10 @@ html,body{max-width:100%;overflow-x:clip}
     <span class=doortxt><b>I need my application done</b><small>Not sure what's needed, or if it's strong enough? Start here.</small></span>
     <svg class=doorarrow viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M9 6l6 6-6 6"/></svg>
   </button>
+  <button type=button class=door onclick="hf5pickNeed('refusal')">
+    <span class=doortxt><b>I need my refusal handled</b><small>Refused once? We'll help you reapply or appeal.</small></span>
+    <svg class=doorarrow viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M9 6l6 6-6 6"/></svg>
+  </button>
 </div>
 
 <div id=hf5-step-country style="display:none">
@@ -938,6 +942,8 @@ html,body{max-width:100%;overflow-x:clip}
       cta.textContent=state.dest?('Find my '+state.dest+' appointment date'):'Find me an appointment date';
     } else if(state.need==='application'){
       cta.textContent=state.dest?('Start my '+state.dest+' visa application'):'Start my Schengen visa application';
+    } else if(state.need==='refusal'){
+      cta.textContent=state.dest?('Get help with my '+state.dest+' refusal'):'Get my refusal assessed';
     } else {
       cta.textContent='Get urgent visa help';
     }
