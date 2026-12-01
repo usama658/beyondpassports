@@ -1427,7 +1427,16 @@ html,body{max-width:100%;overflow-x:clip}
   .apptxcmp-h{font-size:42px}
   @media(max-width:820px){.apptxcmp-h{font-size:34px}}
   .cmp-grid{display:grid;grid-template-columns:1fr 1fr}
-  @media(max-width:700px){.cmp-grid{grid-template-columns:1fr}.cmp-col-l{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}}
+  .cmp-tabs{display:none}
+  @media(max-width:700px){
+    .cmp-grid{grid-template-columns:1fr}
+    .cmp-col-l{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .cmp-tabs{display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:3px;margin:16px 16px 0}
+    .cmp-tab{flex:1;text-align:center;padding:9px 6px;border-radius:8px;border:0;background:none;color:rgba(255,255,255,.6);font:700 12px var(--sans);cursor:pointer}
+    .cmp-tab.on{background:var(--gold);color:#3d2b08}
+    .cmp-grid:not(.show-own) .cmp-col-l{display:none!important}
+    .cmp-grid.show-own .cmp-col-r{display:none!important}
+  }
 </style>
 <section id=apptx-cmp style="background:radial-gradient(ellipse at 50% 0%,#16264f,#0B1528 62%);padding:76px 0;color:#fff">
 <div class=wrap>
@@ -1436,14 +1445,18 @@ html,body{max-width:100%;overflow-x:clip}
   <h2 class=apptxcmp-h style="font-family:var(--serif);font-weight:400;color:#fff;margin:12px 0 34px;line-height:1.1">Doing it yourself is free. Getting it wrong costs <span style="font-style:italic;color:var(--gold)">&euro;90 and your trip.</span></h2>
  </div>
  <div style="border-radius:16px;overflow:hidden;border-top:3px solid var(--gold);background:rgba(255,255,255,.04)">
-  <div class=cmp-grid>
+  <div class=cmp-tabs id=cmpTabs>
+   <button type=button class=cmp-tab onclick="document.getElementById('cmpGrid').classList.add('show-own');document.querySelectorAll('.cmp-tab').forEach(function(t){t.classList.remove('on')});this.classList.add('on')">On my own</button>
+   <button type=button class="cmp-tab on" onclick="document.getElementById('cmpGrid').classList.remove('show-own');document.querySelectorAll('.cmp-tab').forEach(function(t){t.classList.remove('on')});this.classList.add('on')">With us</button>
+  </div>
+  <div class=cmp-grid id=cmpGrid>
    <div class=cmp-col-l style="padding:32px 34px;display:flex;flex-direction:column;gap:20px;border-right:1px solid rgba(255,255,255,.1)">
     <div style="font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)">On your own</div>
     <div class=crow><span class=rwm style="color:rgba(248,113,113,.3)">&times;</span><div style="font-family:var(--serif);font-weight:400;font-size:19px;color:#fff;margin-bottom:4px;line-height:1.22">Application form</div><div style="font-size:14.5px;color:rgba(255,255,255,.55);line-height:1.55">Fill it in online and hope every field is right</div></div>
     <div class=crow><span class=rwm style="color:rgba(248,113,113,.3)">&times;</span><div style="font-family:var(--serif);font-weight:400;font-size:19px;color:#fff;margin-bottom:4px;line-height:1.22">Checklist</div><div style="font-size:14.5px;color:rgba(255,255,255,.55);line-height:1.55">Guess which list fits your passport and UK status</div></div>
     <div class=crow><span class=rwm style="color:rgba(248,113,113,.3)">&times;</span><div style="font-family:var(--serif);font-weight:400;font-size:19px;color:#fff;margin-bottom:4px;line-height:1.22">Appointment</div><div style="font-size:14.5px;color:rgba(255,255,255,.55);line-height:1.55">Refresh the booking site for days and take what's left</div></div>
    </div>
-   <div style="padding:32px 34px;display:flex;flex-direction:column;gap:20px">
+   <div class=cmp-col-r style="padding:32px 34px;display:flex;flex-direction:column;gap:20px">
     <div style="font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)">With Beyond Passports</div>
     <div class=crow><span class=rwm style="color:rgba(197,150,58,.4)">&check;</span><div style="font-family:var(--serif);font-weight:400;font-size:19px;color:#fff;margin-bottom:4px;line-height:1.22">Application form</div><div style="font-size:14.5px;color:rgba(255,255,255,.78);line-height:1.55">We fill it. You check and sign.</div></div>
     <div class=crow><span class=rwm style="color:rgba(197,150,58,.4)">&check;</span><div style="font-family:var(--serif);font-weight:400;font-size:19px;color:#fff;margin-bottom:4px;line-height:1.22">Checklist</div><div style="font-size:14.5px;color:rgba(255,255,255,.78);line-height:1.55">One built for your passport, job and trip</div></div>
