@@ -112,12 +112,20 @@ details summary::-webkit-details-marker{display:none}
 .dform .card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:30px;box-shadow:0 40px 90px -46px rgba(11,21,40,.55)}
 body.hf5popup-open{overflow:hidden}
 body.hf5popup-open #eligibility-check{position:fixed;inset:0;z-index:400;padding:0;background:rgba(11,21,40,.68);scroll-margin-top:0}
+body.hf5popup-open .wafab{display:none!important}
 body.hf5popup-open #eligibility-check>*:not(.card){display:none}
 body.hf5popup-open #eligibility-check .card{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:401;width:min(460px,calc(100vw - 40px));max-height:88vh;overflow:auto;margin:0;animation:hf5popIn .22s ease}
 .hf5-close{display:none}
 body.hf5popup-open #eligibility-check .hf5-close{display:flex;align-items:center;justify-content:center;position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;z-index:1}
 .hf5-close:hover{border-color:var(--gold);color:var(--navy)}
 @keyframes hf5popIn{from{opacity:0;transform:translate(-50%,-50%) translateY(10px) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1)}}
+@media(max-width:700px){
+  body.hf5popup-open #eligibility-check{background:#fff}
+  body.hf5popup-open #eligibility-check .card{top:0!important;left:0!important;transform:none!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;border-radius:0!important;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:center;padding:24px!important;box-shadow:none!important;margin:0!important;animation:hf5popInMobile .22s ease}
+  body.hf5popup-open #eligibility-check .hf5-close{top:16px;left:16px;right:auto}
+  .hf5wrap{max-width:420px;width:100%;margin:0 auto}
+}
+@keyframes hf5popInMobile{from{opacity:0}to{opacity:1}}
 .dform .pill{display:inline-flex;align-items:center;gap:7px;font:800 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(197,150,58,.12);padding:6px 12px;border-radius:999px}
 .dform .bars{display:flex;gap:6px;margin:14px 0 22px}
 .dform .bar{height:5px;flex:1;border-radius:3px;background:var(--border);transition:background .3s}
