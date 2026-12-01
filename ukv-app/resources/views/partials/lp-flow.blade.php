@@ -312,7 +312,7 @@ h3.mq{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.18;c
 (function(){
 var WA='447882747584',ST={},SEQ=[],CUR=0,CFG=null;
 var FD=(window.BP_FLOW_DEST&&window.BP_FLOW_DEST.dest)?window.BP_FLOW_DEST:null;
-var PREF={p40:'£49 upfront, appointment booking only',p85:'£49 to start, then £249 for the full service',p140:'£49 to start, then £109 for the full service',notsure:'Not sure yet'};
+var PREF={p40:'£49 upfront, appointment booking only',p85:'£49 to start, then £128 for the full service',p140:'£49 to start, then £89 for the full service',notsure:'Not sure yet'};
 var RLOOP={'Travel plan':'which part of my trip looked unconvincing?','Funds':'was it the money, or how I showed it?','Return':'how do I prove I will come back?','Insurance':'what cover do they actually require?','Documents':'which document did they distrust?','Overstay':'can a past overstay be explained away?','Not sure':'what actually went wrong? I can send the refusal letter.'};
 var INT={
  eligibility:{seq:['country','purpose','tim','details','close'],wa:'I would like to check my eligibility for a Schengen visa.',cq:'Which country are you applying for?',head:'Tell us where to reach you.'},
@@ -322,10 +322,10 @@ var INT={
  priority:{seq:['country','purpose','flex','tim','details','close'],wa:'my trip is close - is it still doable, and what has to happen now?',cq:'Which country are you applying for?',head:'Tell us where to reach you.'},
  timeline:{seq:['country','purpose','tim','details','close'],wa:'do my dates still leave enough time? When must I start?',cq:'Which country are you applying for?',head:'Tell us where to reach you.'},
  refused:{seq:['country','refreason','details','close'],wa:'I was refused before and need help.',cq:'Which country refused you?',head:'Where do we send your review?'},
- refusalpay:{seq:['plan','country','refreason','details','close'],plan:'refusal',wa:'I would like Refusal Recovery (£238 service fee, paid in full).',cq:'Which country refused you?',head:'Where do we send your review?'},
+ refusalpay:{seq:['plan','country','refreason','details','close'],plan:'refusal',wa:'I would like Refusal Recovery (£198 service fee, paid in full).',cq:'Which country refused you?',head:'Where do we send your review?'},
  price40:{seq:['plan','country','details','close'],plan:'start',wa:'I would like Slot Hunt (£49, you lock it).',preselect:'p40',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
- price85:{seq:['plan','country','details','close'],plan:'prime',wa:'I would like Priority Concierge (£298, £49 to start).',preselect:'p85',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
- price140:{seq:['plan','country','details','close'],plan:'full',wa:'I would like Full Service (£158, £49 to start).',preselect:'p140',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
+ price85:{seq:['plan','country','details','close'],plan:'prime',wa:'I would like Priority Concierge (£177, £49 to start).',preselect:'p85',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
+ price140:{seq:['plan','country','details','close'],plan:'full',wa:'I would like Full Service (£138, £49 to start).',preselect:'p140',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
  find:{seq:['country','purpose','flex','tim','details','close'],wa:'which appointments are actually open for me right now?',cq:'Which Schengen country do you need?',head:'Tell us where to reach you.'}
 };
 var ISOM={Spain:'es',France:'fr',Italy:'it',Germany:'de',Greece:'gr'};
@@ -375,7 +375,7 @@ var SC=[["Austria","at"],["Belgium","be"],["Bulgaria","bg"],["Croatia","hr"],["C
 var MSLOT={fr:['open','Open'],de:['open','Open'],gr:['open','Open'],es:['lim','Filling'],it:['lim','Limited'],at:['open','Open'],be:['lim','Limited'],pt:['open','Open'],nl:['open','Open']};
 window.mCrender=function(q){q=(q||'').toLowerCase();var ul=$('mclist');ul.innerHTML='';var m=SC.filter(function(c){return !q||c[0].toLowerCase().indexOf(q)>-1;});if(!m.length){ul.innerHTML='<li style="grid-column:1/-1;color:var(--muted);padding:8px">No match. Try another spelling.</li>';return;}m.forEach(function(c){var s=MSLOT[c[1]]||['chk','Check'];var li=document.createElement('li');li.innerHTML='<img class=flag src="https://flagcdn.com/w80/'+c[1]+'.png" width="24" height="17" alt=""><span class=cn2>'+c[0]+'</span><span class="cst2 '+s[0]+'"><span class=cdot2></span>'+s[1]+'</span>';li.onclick=function(){ST.dest=c[0];ST.iso=c[1];next();mCclose();};ul.appendChild(li);});};
 window.mNext=function(){var nm=$('mfname');if(document.querySelector('#mov .mstep.on').dataset.k==='details'){var ok=true;if(!nm.value.trim()){nm.style.borderColor='#dc2626';$('mename').style.display='block';ok=false;}else{nm.style.borderColor='';$('mename').style.display='none';}var ps=(window.mPcStatus&&window.mPcStatus())||'bad';if(ps!=='ok'){$('mpc').style.borderColor='#dc2626';$('mephone').style.display='block';ok=false;}else{$('mpc').style.borderColor='';$('mephone').style.display='none';}if(!ok)return;}next();};
-function msg(){var nm=$('mfname').value.trim(),ph=(window.mPcFull&&window.mPcFull())||'';var intro;if(ST.intent==='refused')intro='I was refused before and need help - '+(RLOOP[ST.refreason]||'what went wrong?');else if(ST.intent==='refusalpay')intro='I would like Refusal Recovery (£238 service fee, paid in full) - '+(RLOOP[ST.refreason]||'my refusal.');else intro=(CFG&&CFG.wa)||'I would like help with my Schengen visa.';var l=['Hi Beyond Passports, '+intro,''];
+function msg(){var nm=$('mfname').value.trim(),ph=(window.mPcFull&&window.mPcFull())||'';var intro;if(ST.intent==='refused')intro='I was refused before and need help - '+(RLOOP[ST.refreason]||'what went wrong?');else if(ST.intent==='refusalpay')intro='I would like Refusal Recovery (£198 service fee, paid in full) - '+(RLOOP[ST.refreason]||'my refusal.');else intro=(CFG&&CFG.wa)||'I would like help with my Schengen visa.';var l=['Hi Beyond Passports, '+intro,''];
  if(ST.pref&&ST.pref!=='notsure')l.push('Preference: '+PREF[ST.pref]);
  if(ST.purpose)l.push('Travelling for: '+ST.purpose);
  if(ST.refreason)l.push('Refused on: '+ST.refreason);
