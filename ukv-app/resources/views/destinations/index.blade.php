@@ -622,7 +622,7 @@
      availability is synthetic (dynamic pool / dummy backfill), where the real centre-and-time
      picker above has no data to show. This page's own tokens (--navy/--gold) already match the
      flow's expected names; it only needs --serif/--sans/--border mapped to the site's real ones. --}}
-<style>#mov{--serif:var(--display);--sans:var(--body);--border:var(--paper-edge)}</style>
+<style>#mov{--serif:var(--display);--sans:var(--body);--border:var(--paper-edge)}#mov h3.mq{font-weight:700}</style>
 <script>window.BP_FLOW_DEST=null;</script>
 @include('partials.lp-flow')
 
