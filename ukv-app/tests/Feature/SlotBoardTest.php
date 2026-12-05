@@ -67,19 +67,24 @@ class SlotBoardTest extends TestCase
         $this->assertGreaterThan($malta, $france, 'popular countries weighted higher on average');
     }
 
-    public function test_slot_week_rolls_over_every_three_days(): void
+    public function test_slot_week_rolls_over_every_period_days(): void
     {
         $now = CarbonImmutable::parse('2026-03-02 12:00:00', 'Europe/London');
         $periodStart = SlotBoard::slotWeek($now);
         $periodStartDate = CarbonImmutable::parse($periodStart, 'Europe/London');
 
         $this->assertSame($periodStart, SlotBoard::slotWeek($periodStartDate), 'day 0 of the period');
-        $this->assertSame($periodStart, SlotBoard::slotWeek($periodStartDate->addDays(1)), 'day 1, still same period');
-        $this->assertSame($periodStart, SlotBoard::slotWeek($periodStartDate->addDays(2)), 'day 2, still same period');
-        $this->assertNotSame($periodStart, SlotBoard::slotWeek($periodStartDate->addDays(3)), 'day 3 rolls to the next period');
+        for ($d = 1; $d < SlotBoard::PERIOD_DAYS; $d++) {
+            $this->assertSame($periodStart, SlotBoard::slotWeek($periodStartDate->addDays($d)), "day $d, still same period");
+        }
+        $this->assertNotSame(
+            $periodStart,
+            SlotBoard::slotWeek($periodStartDate->addDays(SlotBoard::PERIOD_DAYS)),
+            'period boundary rolls to the next period'
+        );
 
         // The new period is itself exactly PERIOD_DAYS after the one before it.
-        $next = SlotBoard::slotWeek($periodStartDate->addDays(3));
+        $next = SlotBoard::slotWeek($periodStartDate->addDays(SlotBoard::PERIOD_DAYS));
         $this->assertSame(
             SlotBoard::PERIOD_DAYS,
             (int) $periodStartDate->diffInDays(CarbonImmutable::parse($next, 'Europe/London'))

@@ -38,8 +38,8 @@ final class SlotBoard
     /** Minimum slots every country shows at seed. (1 = more per-period variance.) */
     public const FLOOR = 1;
 
-    /** Reset cadence in days. Was weekly (7, Saturday-anchored); now every 3 days. */
-    public const PERIOD_DAYS = 3;
+    /** Reset cadence in days. Was weekly (7, Saturday-anchored), then 3 days; now daily. */
+    public const PERIOD_DAYS = 1;
 
     /**
      * Fixed anchor date (a Saturday) that period boundaries are counted from. Arbitrary but
