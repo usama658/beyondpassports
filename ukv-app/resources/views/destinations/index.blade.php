@@ -400,7 +400,8 @@
           <a class="ap-tile" href="{{ url('/visa/'.$d->slug) }}"
              data-slotcountry="{{ $d->name }}"
              data-slotdate="{{ optional($a['next_available_on'])->toDateString() }}"
-             data-slotband="{{ $status }}">
+             data-slotband="{{ $status }}"
+             data-slotsynthetic="{{ isset($a['dummy_days']) ? '1' : '0' }}">
             <div class="ap-tp">
               <h4>{{ $d->name }}</h4>
               <span class="ap-st {{ $status }}"><span class="dot"></span>{{ $label }}</span>
@@ -594,7 +595,20 @@
       open(sel.value);
     });
     Array.prototype.forEach.call(document.querySelectorAll('.ap-tile[data-slotcountry]'), function (t) {
-      t.addEventListener('click', function (e) { e.preventDefault(); open(t.getAttribute('data-slotcountry'), t.getAttribute('data-slotdate'), t.getAttribute('data-slotband')); });
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        var country = t.getAttribute('data-slotcountry');
+        // Synthetic-backed tiles (dynamic pool / dummy backfill, no real CentreSlot rows behind
+        // them) have nothing for this centre-and-time picker to show. Route those straight into
+        // the shared lead-capture flow (same partials.lp-flow modal the gold LPs use) instead of
+        // opening a picker that can only degrade to "ask us" — tiles with a real ops snapshot
+        // keep the real interactive picker below.
+        if (t.getAttribute('data-slotsynthetic') === '1' && window.mOpen) {
+          window.mOpen('slots', country, '');
+          return;
+        }
+        open(country, t.getAttribute('data-slotdate'), t.getAttribute('data-slotband'));
+      });
     });
     book.addEventListener('click', function (e) { if (book.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
 
@@ -603,6 +617,14 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
   })();
 </script>
+
+{{-- Shared lead-capture flow (same partial the gold LPs use) — covers board tiles whose
+     availability is synthetic (dynamic pool / dummy backfill), where the real centre-and-time
+     picker above has no data to show. This page's own tokens (--navy/--gold) already match the
+     flow's expected names; it only needs --serif/--sans/--border mapped to the site's real ones. --}}
+<style>#mov{--serif:var(--display);--sans:var(--body);--border:var(--paper-edge)}</style>
+<script>window.BP_FLOW_DEST=null;</script>
+@include('partials.lp-flow')
 
 {{-- WHAT A SCHENGEN VISA COVERS — navy passport card, before the destinations grid --}}
 <section id="sg-covers"><div class="wrap">
