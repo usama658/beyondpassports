@@ -135,7 +135,7 @@
       @endunless
 
       @if ($showTrust)
-        <p class="tmf-grouplabel">Case type</p>
+        <p class="tmf-grouplabel" style="margin-top:10px">Case type</p>
         <div id="tmfCatList">
           @foreach ($tmfCats as $c)
             @php $o = $tmfCatColor[$c['key']]; @endphp
