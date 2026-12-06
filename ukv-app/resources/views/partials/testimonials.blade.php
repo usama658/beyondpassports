@@ -82,10 +82,12 @@
   .tm-tiles i{width:22px;height:22px;background:var(--stamp);display:flex;align-items:center;justify-content:center;border-radius:3px}
   .tm-tiles i svg{width:13px;height:13px;fill:#fff;stroke:none}
 
-  .tm-rows{display:flex;flex-direction:column}
-  .tm-row{padding:20px 0;border-bottom:1px solid var(--paper-edge);display:flex;flex-direction:column;gap:10px;margin:0;transition:opacity .25s}
-  .tm-row:first-child{padding-top:0}
+  .tm-rows{display:flex;flex-direction:column;gap:12px}
+  .tm-row{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--paper-edge);border-radius:16px;padding:20px 24px;box-shadow:0 10px 30px -24px rgba(0,0,0,.2);margin:0;transition:opacity .25s}
   .tm-row.tmf-dim{opacity:.32}
+  .tm-row .tm-flag{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  .tm-row .tm-noflag{flex:none;width:56px;height:56px;border-radius:50%;background:#eef0f2;display:flex;align-items:center;justify-content:center;font:800 10px -apple-system,Arial,sans-serif;color:var(--muted)}
+  .tm-row .tm-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
   .tm-row .tm-tiles{margin:0}.tm-row .tm-tiles i{width:18px;height:18px}.tm-row .tm-tiles i svg{width:11px;height:11px}
   .tm-row blockquote{margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.5;color:var(--navy);font-weight:500}
   .tm-row .meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;font-weight:700}
@@ -94,7 +96,7 @@
   .tm-row .who{color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
   .tm-row .tm-case{display:inline-flex;align-items:center;color:#8a5f1c;background:rgba(197,150,58,.12);border:1px solid rgba(197,150,58,.3);border-radius:999px;padding:4px 10px;letter-spacing:.01em;text-transform:none;font-weight:700}
   .tm-row .tm-date{color:var(--muted);font-weight:600;letter-spacing:.01em;text-transform:none;margin-left:auto}
-  @media (max-width:560px){.tm-row .tm-date{margin-left:0}}
+  @media (max-width:560px){.tm-row{flex-direction:column;align-items:flex-start}.tm-row .tm-date{margin-left:0}}
 
   /* Case-type / destination filter rail — tint fill (always-on identity) + select-dot */
   .tmf-rule{border-top:1px solid rgba(255,255,255,.1);margin:16px 0 0}
@@ -170,25 +172,33 @@
     <div class="tm-rows" id="tmRows">
       @foreach ($items as $t)
         <figure class="tm-row reveal" data-cat="{{ $t['cat'] ?? '' }}" data-dest="{{ $t['dest'] ?? '' }}" data-stars="{{ $t['rating'] ?? 5 }}">
-          @if (!empty($t['rating']))
-            @php $r = max(1, min(5, (int) $t['rating'])); @endphp
-            <span class="tm-tiles" role="img" aria-label="Rated {{ $r }} out of 5">
-              @for ($s = 1; $s <= $r; $s++)
-                <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5 4.7 1.4 7L12 18l-6.4 3 1.4-7-5-4.7 7-.8z"/></svg></i>
-              @endfor
-            </span>
+          @php $tFlag = $tmfFlagFor($t['dest'] ?? null); @endphp
+          @if ($tFlag)
+            <img class="tm-flag" src="https://flagcdn.com/w80/{{ $tFlag }}.png" alt="{{ $t['dest'] }}">
+          @else
+            <span class="tm-noflag">EU</span>
           @endif
-          <blockquote>“{{ $t['quote'] }}”</blockquote>
-          <figcaption class="meta">
-            <span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Verified &middot; consented</span>
-            @if (!empty($t['tag']))
-              <span class="tm-case">{{ $t['tag'] }}</span>
+          <div class="tm-body">
+            @if (!empty($t['rating']))
+              @php $r = max(1, min(5, (int) $t['rating'])); @endphp
+              <span class="tm-tiles" role="img" aria-label="Rated {{ $r }} out of 5">
+                @for ($s = 1; $s <= $r; $s++)
+                  <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5 4.7 1.4 7L12 18l-6.4 3 1.4-7-5-4.7 7-.8z"/></svg></i>
+                @endfor
+              </span>
             @endif
-            <span class="who">{{ $t['attribution'] }}</span>
-            @if (!empty($t['date']))
-              <span class="tm-date">{{ $t['date'] }}</span>
-            @endif
-          </figcaption>
+            <blockquote>“{{ $t['quote'] }}”</blockquote>
+            <figcaption class="meta">
+              <span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Verified &middot; consented</span>
+              @if (!empty($t['tag']))
+                <span class="tm-case">{{ $t['tag'] }}</span>
+              @endif
+              <span class="who">{{ $t['attribution'] }}</span>
+              @if (!empty($t['date']))
+                <span class="tm-date">{{ $t['date'] }}</span>
+              @endif
+            </figcaption>
+          </div>
         </figure>
       @endforeach
     </div>
