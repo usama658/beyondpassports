@@ -1229,8 +1229,9 @@ html,body{max-width:100%;overflow-x:clip}
 #visa-risk-check .rc-notes li{opacity:0;transform:translateX(-8px);transition:opacity .35s ease,transform .35s ease,background .16s ease,border-color .16s ease;display:flex;align-items:center;gap:12px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:11px;padding:13px 15px;cursor:default}
 #visa-risk-check .rc-notes li.show:hover{background:rgba(220,38,38,.18);border-color:rgba(220,38,38,.5);transform:translateX(2px)}
 #visa-risk-check .rc-notes li.show{opacity:1;transform:none}
-#visa-risk-check .rc-notes li::before{content:"!";flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:rgba(220,38,38,.25);color:#ff9b9b;display:flex;align-items:center;justify-content:center;font:800 12px var(--sans)}
-#visa-risk-check .rc-notes li span{font:600 13.5px var(--sans);color:#fff}
+#visa-risk-check .rc-notes li .rc-noteic{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:rgba(220,38,38,.25);color:#ff9b9b;display:flex;align-items:center;justify-content:center}
+#visa-risk-check .rc-notes li .rc-noteic svg{width:13px;height:13px}
+#visa-risk-check .rc-notes li span.rc-notetxt{font:600 13.5px var(--sans);color:#fff}
 #visa-risk-check .rc-notes .empty{font:500 14px var(--sans);color:rgba(255,255,255,.4);background:none;border:none;padding:0}
 #visa-risk-check .rc-notes .empty::before{display:none}
 #visa-risk-check .rc-cta{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
@@ -1346,9 +1347,9 @@ html,body{max-width:100%;overflow-x:clip}
     {flag:"zw", name:"Zimbabwean", notes:["UK visa doesn't waive the requirement","Scarce appointment slots","Proving ties & intent to return"]},
     {flag:"za", name:"South African", notes:["UK visa doesn't waive the requirement","Scarce appointment slots","Proving ties & intent to return"]},
     {flag:"in", name:"Indian", notes:["Doubts about returning to UK","Weak or messy financial proof","Applying to the wrong country"]},
-    {flag:"np", name:"Nepalese", notes:["Doubts about returning to UK","Unclear finances / unexplained remittances","Untranslated documents"]},
+    {flag:"np", name:"Nepalese", plural:"Nepalese", notes:["Doubts about returning to UK","Unclear finances / unexplained remittances","Untranslated documents"]},
     {flag:"pk", name:"Pakistani", notes:["Insufficient or unexplained funds","Weak ties to the UK","Inconsistent documents"]},
-    {flag:"cn", name:"Chinese", notes:["UK residency & ties","Financial proof / sudden deposits","Appointment bottlenecks"]},
+    {flag:"cn", name:"Chinese", plural:"Chinese", notes:["UK residency & ties","Financial proof / sudden deposits","Appointment bottlenecks"]},
     {flag:"id", name:"Indonesian", notes:["UK residency & ties","Financial proof / sudden deposits","Appointment bottlenecks"]},
     {flag:"th", name:"Thai", notes:["UK residency & ties","Financial proof / sudden deposits","Appointment bottlenecks"]},
     {flag:null, name:"Other country", plural:"other country", notes:["Country-specific document rules","Proof of ties & intent to return","Picking the right Schengen embassy"]}
@@ -1370,6 +1371,39 @@ html,body{max-width:100%;overflow-x:clip}
     question:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9.3a2.5 2.5 0 0 1 5 0c0 1.5-2 1.8-2 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.3" r=".65" fill="currentColor"/>'
   };
   var RC_WA_SVG = '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.2.5.2.5.4.1.1.1.8-.2 1.4z"/></svg>';
+  var RC_NOTE_ICONS = {
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg>',
+    dollar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v2M12 15v2M9.5 15a2.5 2.5 0 0 0 2.5 1.5c1.5 0 2.5-.8 2.5-2s-1-1.6-2.5-2c-1.5-.4-2.5-.8-2.5-2s1-2 2.5-2a2.5 2.5 0 0 1 2.5 1.5"/></svg>',
+    mismatch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    warning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 16.5h.01"/><path d="M10.3 3.9 2.6 17.5A1.5 1.5 0 0 0 4 19.8h16a1.5 1.5 0 0 0 1.3-2.3L13.7 3.9a1.5 1.5 0 0 0-2.6 0z"/></svg>',
+    globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.6 3.7 6 3.7 9s-1.4 6.4-3.7 9c-2.3-2.6-3.7-6-3.7-9S9.7 5.6 12 3z"/></svg>'
+  };
+  var RC_NOTE_THEME = {
+    'Doubts about returning to UK':'home',
+    'Doubts about returning':'home',
+    'Weak ties to the UK':'home',
+    'UK residency & ties':'home',
+    'Proving ties & intent to return':'home',
+    'Proof of ties & intent to return':'home',
+    'Weak or messy financial proof':'dollar',
+    'Unclear finances / unexplained remittances':'dollar',
+    'Insufficient or unexplained funds':'dollar',
+    'Unexplained deposits':'dollar',
+    'Unclear funds':'dollar',
+    'Financial proof / sudden deposits':'dollar',
+    'Untranslated documents':'mismatch',
+    'Inconsistent documents':'mismatch',
+    'Mismatched travel details':'mismatch',
+    'Country-specific document rules':'mismatch',
+    'Longer processing times':'clock',
+    'Scarce appointment slots':'clock',
+    'Appointment bottlenecks':'clock',
+    'High scrutiny on applicants':'warning',
+    "UK visa doesn't waive the requirement":'warning',
+    'Applying to the wrong country':'globe',
+    'Picking the right Schengen embassy':'globe'
+  };
   var rcDest = [
     {name:'Spain', iso:'es'},
     {name:'France', iso:'fr'},
@@ -1576,7 +1610,8 @@ html,body{max-width:100%;overflow-x:clip}
       notes.innerHTML = '';
       n.notes.forEach(function(t,j){
         var li = document.createElement('li');
-        li.innerHTML = '<span>'+t+'</span>';
+        var iconKey = RC_NOTE_THEME[t] || 'warning';
+        li.innerHTML = '<span class="rc-noteic">'+RC_NOTE_ICONS[iconKey]+'</span><span class="rc-notetxt">'+t+'</span>';
         notes.appendChild(li);
         setTimeout(function(){ li.classList.add('show'); }, 90*j);
       });
