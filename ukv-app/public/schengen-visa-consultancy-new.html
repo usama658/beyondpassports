@@ -735,6 +735,7 @@ html,body{max-width:100%;overflow-x:clip}
   }
   function initAll(){ document.querySelectorAll('[data-pc]').forEach(initOne); }
   if(document.readyState!=='loading') initAll(); else document.addEventListener('DOMContentLoaded',initAll);
+  window.initPcCombo = initAll;
 })();
 </script>
   <div class=errmsg id=hf5e_phone style="display:none">Please enter a valid phone number</div>
@@ -1328,6 +1329,7 @@ html,body{max-width:100%;overflow-x:clip}
 #visa-risk-check .rc-done h3{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--navy);margin-bottom:6px}
 #visa-risk-check .rc-done p{font:500 13px var(--sans);color:var(--muted);line-height:1.5}
 #visa-risk-check .rc-errmsg{color:#c0392b;font:600 12px var(--sans);margin:-6px 0 12px;display:none}
+#visa-risk-check .pc-combo{margin-bottom:14px}
 </style>
 
 <section id="visa-risk-check">
@@ -1497,7 +1499,15 @@ html,body{max-width:100%;overflow-x:clip}
       + '<div class="rc-step" data-n="3">'
       +   '<h2 class="rc-q">Where should we send it?</h2>'
       +   '<div class="rc-flabel">Full name</div><input class="rc-fld" id="rcName" placeholder="Your name">'
-      +   '<div class="rc-flabel">WhatsApp number</div><input class="rc-fld" id="rcPhone" placeholder="+44 7xxx xxxxxx">'
+      +   '<div class="rc-flabel">WhatsApp number</div>'
+      +   '<div class="pc-combo" data-pc data-pc-default="GB">'
+      +     '<button type="button" class="pc-btn" data-pc-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="Select country dialling code">'
+      +       '<span class="pc-fl" data-pc-fl><img class="pc-fl-img" src="https://beyondpassports.co.uk/assets/flags/gb.svg" alt="" width="20" height="15"></span><span class="pc-dc" data-pc-dc>+44</span><span class="pc-car" aria-hidden="true">&#9662;</span>'
+      +     '</button>'
+      +     '<input type="tel" id="rcPhone" class="pc-input" placeholder="7911 123456" inputmode="tel" autocomplete="tel">'
+      +     '<input type="hidden" id="rcPhoneDial" value="+44" data-pc-dial>'
+      +     '<div class="pc-pop" data-pc-pop role="listbox" aria-label="Country" hidden></div>'
+      +   '</div>'
       +   '<div class="rc-errmsg" id="rcErr">Please enter your WhatsApp number</div>'
       +   '<button type="button" class="rc-wabtn" id="rcSend"><span>Handle my <span class="rc-btnnat">application</span></span></button>'
       +   '<p class="rc-reassure">Nothing is charged. It comes back within 30 minutes.</p>'
@@ -1513,6 +1523,7 @@ html,body{max-width:100%;overflow-x:clip}
 
   function rcInitForm(){
     formEl.innerHTML = rcFormHtml();
+    if(window.initPcCombo) window.initPcCombo();
     var pill = formEl.querySelector('[data-pill]');
     var bars = formEl.querySelectorAll('[data-bar]');
     var steps = formEl.querySelectorAll('.rc-step');
@@ -1586,9 +1597,16 @@ html,body{max-width:100%;overflow-x:clip}
 
     var sendBtn = formEl.querySelector('#rcSend');
     var waAlt = formEl.querySelector('#rcWaAlt');
+    function rcFullPhone(){
+      var raw = (formEl.querySelector('#rcPhone')||{}).value || '';
+      var dial = (formEl.querySelector('#rcPhoneDial')||{}).value || '+44';
+      raw = raw.trim();
+      if(!raw) return '';
+      return raw.charAt(0)==='+' ? raw : dial+' '+raw.replace(/^0+/,'');
+    }
     function rcMsg(){
       var nm = (formEl.querySelector('#rcName')||{}).value || '';
-      var ph = (formEl.querySelector('#rcPhone')||{}).value || '';
+      var ph = rcFullPhone();
       var lines = ['Hi Beyond Passports, I would like help with my Schengen visa risk check.'];
       if(rcState.nat) lines.push('Nationality: '+rcState.nat);
       if(rcState.statusLabel) lines.push('UK status: '+rcState.statusLabel);
@@ -1600,8 +1618,8 @@ html,body{max-width:100%;overflow-x:clip}
     function rcWaUrl(){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(rcMsg()); }
     var errEl = formEl.querySelector('#rcErr');
     sendBtn.addEventListener('click', function(){
-      var ph = (formEl.querySelector('#rcPhone')||{}).value || '';
-      if(ph.replace(/\D/g,'').length < 7){
+      var raw = (formEl.querySelector('#rcPhone')||{}).value || '';
+      if(raw.replace(/\D/g,'').length < 6){
         if(errEl) errEl.style.display = 'block';
         return;
       }
