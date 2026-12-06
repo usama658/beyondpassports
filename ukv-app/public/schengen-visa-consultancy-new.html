@@ -1259,7 +1259,11 @@ html,body{max-width:100%;overflow-x:clip}
 #visa-risk-check .rc-msub{font:500 13px var(--sans);color:var(--muted);margin:-8px 0 16px}
 
 #visa-risk-check .rc-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){#visa-risk-check .rc-dgrid{grid-template-columns:1fr}}
+@media(max-width:700px){
+  #visa-risk-check .rc-dgrid{grid-template-columns:1fr 1fr}
+  #visa-risk-check .rc-door{flex-direction:column;align-items:flex-start;gap:8px;padding:13px 11px}
+  #visa-risk-check .rc-doortxt b{font-size:12px;line-height:1.25}
+}
 #visa-risk-check .rc-door{display:flex;align-items:center;gap:12px;width:100%;padding:15px 30px 15px 14px;border-radius:15px;border:1.5px solid var(--border);background:#fff;color:var(--navy);cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .16s,background .16s,transform .16s,box-shadow .16s;position:relative;overflow:hidden}
 #visa-risk-check .rc-door::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);pointer-events:none;animation:rcDoorSheen 3.2s ease-in-out infinite}
 #visa-risk-check .rc-door.rc-light::before{width:30%;background:linear-gradient(100deg,transparent,rgba(11,21,40,.07),transparent)}
