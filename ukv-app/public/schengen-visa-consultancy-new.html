@@ -1197,6 +1197,395 @@ html,body{max-width:100%;overflow-x:clip}
 <div class=wrap style="text-align:center;margin-top:30px"><div style="display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center"><a href="#" onclick="fbOpen();return false" style="display:inline-flex;align-items:center;gap:8px;background:#E8CB8E;color:#3d2b08;font:800 15px var(--sans);height:52px;padding:0 30px;border-radius:13px;text-decoration:none">Reserve my spot &rarr;</a><a class=wa-alt href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20which%20appointments%20are%20actually%20open%20for%20me%20right%20now%3F" target=_blank rel=noopener><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.2.5.2.5.4.1.1.1.8-.2 1.4z"/></svg>Talk to an Expert</a></div></div>
 <p class=wrap style="text-align:center;font:500 13px var(--sans);color:var(--muted);margin-top:22px">Estimates only. We check live availability with the centre when you message us.</p>
 </section>
+<style>
+#visa-risk-check{padding:72px 0 92px;background:linear-gradient(160deg,#0B1528,#0f1d36)}
+#visa-risk-check .wrap{max-width:1080px;margin:0 auto;padding:0 24px;color:#fff}
+#visa-risk-check .eyebrow{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#E6C885;margin-bottom:10px}
+#visa-risk-check .eyebrow::before{content:'';width:26px;height:3px;border-radius:2px;background:var(--gold)}
+#visa-risk-check .rc-hero{max-width:760px;margin:0 auto 40px;text-align:center}
+#visa-risk-check h2.rc-h{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;font-size:clamp(28px,4vw,42px);line-height:1.14;margin:0 0 14px;color:#fff}
+#visa-risk-check h2.rc-h em{font-style:normal;color:#E6C885}
+#visa-risk-check .rc-micro{font:500 14px/1.6 var(--sans);color:rgba(255,255,255,.62);margin:0 auto;max-width:54ch}
+#visa-risk-check .rc-picker{display:flex;justify-content:center;margin:30px 0 40px}
+#visa-risk-check .rc-flags{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+#visa-risk-check .rc-flag{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:none;cursor:pointer;color:rgba(255,255,255,.55);font:700 12px var(--sans);opacity:.55;transition:opacity .16s ease,transform .16s ease}
+#visa-risk-check .rc-flag:hover{opacity:1;transform:translateY(-3px)}
+#visa-risk-check .rc-flag.on{opacity:1;color:#fff}
+#visa-risk-check .rc-flag-disc{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.14);transition:.2s;background:rgba(255,255,255,.06);box-shadow:0 12px 28px -22px rgba(0,0,0,.5)}
+#visa-risk-check .rc-flag-disc img{width:25px;height:17px;border-radius:3px;display:block;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+#visa-risk-check .rc-flag-disc.globe{font-size:19px;line-height:1}
+#visa-risk-check .rc-flag:hover .rc-flag-disc{border-color:var(--gold)}
+#visa-risk-check .rc-flag.on .rc-flag-disc{border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,150,58,.25)}
+#visa-risk-check .rc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4px;max-width:980px;margin:0 auto;align-items:stretch}
+@media(max-width:860px){#visa-risk-check .rc-grid{grid-template-columns:1fr}}
+#visa-risk-check .rc-case{position:relative;display:flex;flex-direction:column;background:radial-gradient(120% 140% at 0% 0%,rgba(197,150,58,.16),transparent 60%),#0d1a30;padding:36px 32px;border-radius:24px 0 0 24px;box-shadow:0 40px 90px -46px rgba(0,0,0,.7)}
+@media(max-width:860px){#visa-risk-check .rc-case{border-radius:24px 24px 0 0}}
+#visa-risk-check .rc-case-label{font:800 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px;display:block}
+#visa-risk-check .rc-case-title{font-family:var(--serif);font-weight:400;font-size:22px;color:#fff;margin:0 0 4px;opacity:0;transform:translateY(6px);transition:.35s}
+#visa-risk-check .rc-case-title.show{opacity:1;transform:none}
+#visa-risk-check .rc-case-sub{font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#E6C885;margin:0 0 20px;opacity:0;transition:.35s .05s}
+#visa-risk-check .rc-case-sub.show{opacity:1}
+#visa-risk-check .rc-notes{list-style:none;margin:0;padding:0;display:grid;gap:11px;align-content:center;flex:1}
+#visa-risk-check .rc-notes li{opacity:0;transform:translateX(-8px);transition:opacity .35s ease,transform .35s ease,background .16s ease,border-color .16s ease;display:flex;align-items:center;gap:12px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:11px;padding:13px 15px;cursor:default}
+#visa-risk-check .rc-notes li.show:hover{background:rgba(220,38,38,.18);border-color:rgba(220,38,38,.5);transform:translateX(2px)}
+#visa-risk-check .rc-notes li.show{opacity:1;transform:none}
+#visa-risk-check .rc-notes li::before{content:"!";flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:rgba(220,38,38,.25);color:#ff9b9b;display:flex;align-items:center;justify-content:center;font:800 12px var(--sans)}
+#visa-risk-check .rc-notes li span{font:600 13.5px var(--sans);color:#fff}
+#visa-risk-check .rc-notes .empty{font:500 14px var(--sans);color:rgba(255,255,255,.4);background:none;border:none;padding:0}
+#visa-risk-check .rc-notes .empty::before{display:none}
+#visa-risk-check .rc-cta{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+#visa-risk-check .rc-apply{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#E8CB8E;color:#3d2b08;font:800 14px var(--sans);height:46px;border:0;border-radius:12px;cursor:pointer;text-decoration:none;box-shadow:0 14px 30px -14px rgba(232,203,142,.6);transition:transform .16s,box-shadow .16s;margin-bottom:14px}
+#visa-risk-check .rc-apply:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(232,203,142,.7)}
+#visa-risk-check .rc-wa{display:flex;align-items:center;justify-content:center;gap:8px;font:700 12.5px var(--sans);color:#E6C885;text-decoration:none}
+#visa-risk-check .rc-wa svg{flex:none}
+#visa-risk-check .rc-col{background:#fff;padding:32px;display:flex;flex-direction:column;color:var(--navy);border-radius:0 24px 24px 0;box-shadow:0 40px 90px -46px rgba(11,21,40,.55)}
+@media(max-width:860px){#visa-risk-check .rc-col{border-radius:0 0 24px 24px}}
+
+#visa-risk-check .rc-htoprow{display:flex;align-items:center;gap:8px}
+#visa-risk-check .rc-htspring{flex:1}
+#visa-risk-check .rc-hthint{font:600 12px var(--sans);color:var(--muted)}
+#visa-risk-check .rc-pill{display:inline-flex;align-items:center;gap:7px;font:800 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(197,150,58,.12);padding:6px 12px;border-radius:999px}
+#visa-risk-check .rc-bars{display:flex;gap:6px;margin:14px 0 22px}
+#visa-risk-check .rc-bar{height:5px;flex:1;border-radius:3px;background:var(--border);transition:background .3s}
+#visa-risk-check .rc-bar.on{background:var(--gold)}
+#visa-risk-check .rc-step{display:none}
+#visa-risk-check .rc-step.on{display:block}
+#visa-risk-check h2.rc-q{font-family:var(--serif);font-weight:400;font-size:27px;color:var(--navy);margin:0 0 18px}
+#visa-risk-check .rc-msub{font:500 13px var(--sans);color:var(--muted);margin:-8px 0 16px}
+
+#visa-risk-check .rc-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){#visa-risk-check .rc-dgrid{grid-template-columns:1fr}}
+#visa-risk-check .rc-door{display:flex;align-items:center;gap:12px;width:100%;padding:15px 30px 15px 14px;border-radius:15px;border:1.5px solid var(--border);background:#fff;color:var(--navy);cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .16s,background .16s,transform .16s,box-shadow .16s;position:relative;overflow:hidden}
+#visa-risk-check .rc-door::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);pointer-events:none;animation:rcDoorSheen 3.2s ease-in-out infinite}
+#visa-risk-check .rc-door.rc-light::before{width:30%;background:linear-gradient(100deg,transparent,rgba(11,21,40,.07),transparent)}
+#visa-risk-check .rc-door.rc-d1::before{animation-delay:.2s}
+#visa-risk-check .rc-door.rc-d2::before{animation-delay:.4s}
+#visa-risk-check .rc-door.rc-d3::before{animation-delay:.6s}
+#visa-risk-check .rc-door.rc-d4::before{animation-delay:.8s}
+#visa-risk-check .rc-door.rc-d5::before{animation-delay:1s}
+#visa-risk-check .rc-door.rc-d6::before{animation-delay:1.2s}
+@keyframes rcDoorSheen{0%,58%{left:-60%}100%{left:120%}}
+#visa-risk-check .rc-door::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);pointer-events:none;transition:left .45s ease}
+#visa-risk-check .rc-door.rc-light::after{width:30%;background:linear-gradient(100deg,transparent,rgba(11,21,40,.07),transparent)}
+#visa-risk-check .rc-door:hover::after{left:120%}
+#visa-risk-check .rc-door:hover,#visa-risk-check .rc-door.rc-sel{border-color:var(--gold);background:#fffdf8;transform:translateY(-3px);box-shadow:0 16px 28px -16px rgba(11,21,40,.3)}
+#visa-risk-check .rc-door-ic{width:36px;height:36px;border-radius:10px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex:none}
+#visa-risk-check .rc-door-ic svg{width:20px;height:20px}
+#visa-risk-check .rc-doortxt{display:flex;flex-direction:column;gap:3px;position:relative;z-index:1;flex:1;min-width:0}
+#visa-risk-check .rc-doortxt b{font:700 14px var(--sans);color:var(--navy);line-height:1.3}
+#visa-risk-check .rc-door.rc-main{background:#E8CB8E;border-color:#E8CB8E}
+#visa-risk-check .rc-door.rc-main .rc-doortxt b{color:#3d2b08}
+#visa-risk-check .rc-door.rc-main:hover,#visa-risk-check .rc-door.rc-main.rc-sel{background:#d9a441;border-color:#d9a441;transform:translateY(-3px)}
+#visa-risk-check .rc-door.rc-dark{background:linear-gradient(160deg,#0B1528,#12224a);border-color:rgba(255,255,255,.12)}
+#visa-risk-check .rc-door.rc-dark .rc-doortxt b{color:#fff}
+#visa-risk-check .rc-door.rc-dark:hover,#visa-risk-check .rc-door.rc-dark.rc-sel{background:linear-gradient(160deg,#0B1528,#12224a);border-color:var(--gold);box-shadow:0 16px 28px -16px rgba(197,150,58,.35);transform:translateY(-3px)}
+
+#visa-risk-check .rc-ctilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#visa-risk-check .rc-ctile{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:15px 14px;cursor:pointer;text-align:left;width:100%;transition:all .16s;box-shadow:0 8px 20px -8px rgba(11,21,40,.24)}
+#visa-risk-check .rc-ctile:hover{border-color:var(--gold);background:#fffdf8;transform:translateY(-4px);box-shadow:0 24px 42px -16px rgba(11,21,40,.42)}
+#visa-risk-check .rc-ctile.rc-sel{border-color:var(--gold);background:#fffdf8;box-shadow:0 12px 26px -10px rgba(197,150,58,.5)}
+#visa-risk-check .rc-hflag{width:26px;height:19px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+#visa-risk-check .rc-ctile.rc-sel .rc-hflag{box-shadow:0 0 0 2px var(--gold),0 0 0 1px rgba(0,0,0,.08)}
+#visa-risk-check .rc-cn{flex:1;min-width:0;font:700 13.5px var(--sans);color:var(--navy)}
+#visa-risk-check .rc-csrch{flex:none;width:16px;height:16px;color:#cbd5e1}
+#visa-risk-check .rc-mhide{display:none}
+#visa-risk-check .rc-csearch-wrap{margin-top:10px}
+#visa-risk-check .rc-msearch{display:flex;align-items:center;gap:10px;border:1.5px solid var(--gold);border-radius:13px;padding:0 13px;height:50px;box-shadow:0 0 0 3px rgba(197,150,58,.14)}
+#visa-risk-check .rc-euchip{display:flex;align-items:center;gap:7px;background:#f4f7f9;border-radius:9px;padding:5px 9px 5px 6px;flex:none}
+#visa-risk-check .rc-euchip img{width:24px;height:17px}
+#visa-risk-check .rc-msearch input{flex:1;border:0;outline:none;font:500 14px var(--sans);color:var(--navy);min-width:0}
+#visa-risk-check .rc-msearch .rc-bk{border:0;background:none;color:var(--muted);font:700 15px var(--sans);cursor:pointer}
+#visa-risk-check .rc-mres{list-style:none;margin:10px 0 0;padding:0;max-height:220px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#visa-risk-check .rc-mres li{display:flex;align-items:center;gap:9px;padding:10px;border:1.5px solid var(--border);border-radius:11px;cursor:pointer;font:600 13px var(--sans);color:var(--navy)}
+#visa-risk-check .rc-mres li:hover{border-color:var(--gold);background:#fffdf8}
+#visa-risk-check .rc-mres li img{width:22px;height:16px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+#visa-risk-check .rc-cn2{flex:1;min-width:0;font:700 13px var(--sans);color:var(--navy)}
+#visa-risk-check .rc-cst2{display:inline-flex;align-items:center;gap:5px;font:700 9px var(--sans);flex:none;color:#94a3b8}
+#visa-risk-check .rc-cdot2{width:6px;height:6px;border-radius:50%;flex:none;background:#cbd5e1}
+#visa-risk-check .rc-mres .rc-nomatch{color:var(--muted);font:500 13px var(--sans);padding:10px;grid-column:1/-1}
+
+#visa-risk-check .rc-flabel{font:700 12.5px var(--sans);color:var(--navy);margin-bottom:8px}
+#visa-risk-check .rc-fld{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;color:var(--navy);font:500 15px var(--sans);margin-bottom:14px;outline:none;box-shadow:0 6px 16px -8px rgba(11,21,40,.22);transition:border-color .16s,box-shadow .16s}
+#visa-risk-check .rc-fld:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,150,58,.14)}
+#visa-risk-check .rc-wabtn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--gold);color:#3d2b08;height:54px;border:0;border-radius:13px;width:100%;font:800 15px var(--sans);cursor:pointer;box-shadow:0 14px 30px -12px rgba(197,150,58,.55);transition:transform .16s,box-shadow .16s}
+#visa-risk-check .rc-wabtn:hover{transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(197,150,58,.65)}
+#visa-risk-check .rc-reassure{font:500 12px var(--sans);color:var(--muted);text-align:center;margin-top:14px}
+#visa-risk-check .rc-wa-or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:#9aa7b5;font:600 11px var(--sans)}
+#visa-risk-check .rc-wa-or::before,#visa-risk-check .rc-wa-or::after{content:"";flex:1;height:1px;background:var(--border)}
+#visa-risk-check .rc-wa-alt{display:flex;align-items:center;justify-content:center;gap:8px;font:800 14px var(--sans);color:var(--gold);text-decoration:none}
+</style>
+
+<section id="visa-risk-check">
+<div class="wrap">
+  <div class="rc-hero">
+    <span class="eyebrow">Free risk check</span>
+    <h2 class="rc-h">Free Schengen visa risk check for <em class="rc-h1nat">your</em> application, then we handle it</h2>
+    <p class="rc-micro">No need to pay for flights, insurance or accommodation before you get your visa.</p>
+  </div>
+  <div class="rc-picker"><div class="rc-flags" id="rcFlags"></div></div>
+  <div class="rc-grid">
+    <div class="rc-case">
+      <span class="rc-case-label">Case file</span>
+      <p class="rc-case-title" id="rcTitle"></p>
+      <p class="rc-case-sub" id="rcSub">Common refusal triggers on file</p>
+      <ul class="rc-notes" id="rcNotes"><li class="empty show">Pick your nationality above to see what trips up applicants like you.</li></ul>
+      <div class="rc-cta" id="rcCta" hidden></div>
+    </div>
+    <div class="rc-col" id="rcForm"></div>
+  </div>
+</div>
+</section>
+
+<script>
+(function(){
+  var WA = '447882747584';
+  var rcNats = [
+    {flag:"dz", name:"Algerian", notes:["Longer processing times","High scrutiny on applicants","Unexplained deposits"]},
+    {flag:"eg", name:"Egyptian", notes:["Doubts about returning","Unclear funds","Mismatched travel details"]},
+    {flag:"ng", name:"Nigerian", notes:["UK visa doesn't waive the requirement","Scarce appointment slots","Proving ties & intent to return"]},
+    {flag:"zw", name:"Zimbabwean", notes:["UK visa doesn't waive the requirement","Scarce appointment slots","Proving ties & intent to return"]},
+    {flag:"za", name:"South African", notes:["UK visa doesn't waive the requirement","Scarce appointment slots","Proving ties & intent to return"]},
+    {flag:"in", name:"Indian", notes:["Doubts about returning to UK","Weak or messy financial proof","Applying to the wrong country"]},
+    {flag:"np", name:"Nepalese", notes:["Doubts about returning to UK","Unclear finances / unexplained remittances","Untranslated documents"]},
+    {flag:"pk", name:"Pakistani", notes:["Insufficient or unexplained funds","Weak ties to the UK","Inconsistent documents"]},
+    {flag:"cn", name:"Chinese", notes:["UK residency & ties","Financial proof / sudden deposits","Appointment bottlenecks"]},
+    {flag:"id", name:"Indonesian", notes:["UK residency & ties","Financial proof / sudden deposits","Appointment bottlenecks"]},
+    {flag:"th", name:"Thai", notes:["UK residency & ties","Financial proof / sudden deposits","Appointment bottlenecks"]},
+    {flag:null, name:"Other country", plural:"other country", notes:["Country-specific document rules","Proof of ties & intent to return","Picking the right Schengen embassy"]}
+  ];
+  var rcStatuses = [
+    {k:'worker', label:'Skilled Worker or work visa', ic:'briefcase'},
+    {k:'student', label:'Student or Graduate visa', ic:'cap'},
+    {k:'dependent', label:'Family Dependent visa / Spouse visa', ic:'familygroup'},
+    {k:'ilr', label:'ILR or settled status', ic:'shield'},
+    {k:'refugee', label:'Refugee / Travel Document', ic:'globe'},
+    {k:'other', label:'Other UK residence', ic:'question'}
+  ];
+  var rcICONS = {
+    briefcase:'<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13h17" stroke="#fff" stroke-width="1.4"/>',
+    cap:'<path d="M12 4 2 9l10 5 8-4v5h1.6V9z"/><path d="M6 11.8v4c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    familygroup:'<circle cx="9" cy="8" r="2.6" fill="currentColor"/><circle cx="16" cy="9.5" r="2" fill="currentColor"/><path d="M3.5 19c0-3 2.5-5.3 5.5-5.3s5.5 2.3 5.5 5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14.5 19c.2-2 1.6-3.6 3.5-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    shield:'<path d="M12 2 4 5v6c0 5 3.4 8.7 8 9.9 4.6-1.2 8-4.9 8-9.9V5z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    globe:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.3 2.6 3.7 6 3.7 9s-1.4 6.4-3.7 9c-2.3-2.6-3.7-6-3.7-9S9.7 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    question:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9.3a2.5 2.5 0 0 1 5 0c0 1.5-2 1.8-2 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.3" r=".65" fill="currentColor"/>'
+  };
+  var RC_WA_SVG = '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.2.5.2.5.4.1.1.1.8-.2 1.4z"/></svg>';
+  var rcDest = [
+    {name:'Spain', iso:'es'},
+    {name:'France', iso:'fr'},
+    {name:'Italy', iso:'it'},
+    {name:'Germany', iso:'de'},
+    {name:'Greece', iso:'gr'},
+    {name:'Other Schengen', iso:'eu', search:true}
+  ];
+  var rcOtherSchengen = [
+    ['Austria','at'],['Belgium','be'],['Bulgaria','bg'],['Croatia','hr'],['Czechia','cz'],
+    ['Denmark','dk'],['Estonia','ee'],['Finland','fi'],['Hungary','hu'],['Iceland','is'],
+    ['Latvia','lv'],['Liechtenstein','li'],['Lithuania','lt'],['Luxembourg','lu'],['Malta','mt'],
+    ['Netherlands','nl'],['Norway','no'],['Poland','pl'],['Portugal','pt'],['Romania','ro'],
+    ['Slovakia','sk'],['Slovenia','si'],['Sweden','se'],['Switzerland','ch']
+  ];
+
+  var root = document.getElementById('visa-risk-check');
+  if(!root) return;
+  var flagsEl = document.getElementById('rcFlags');
+  var formEl = document.getElementById('rcForm');
+  if(!flagsEl || !formEl) return;
+
+  function flagHtml(n){
+    return n.flag ? '<span class="rc-flag-disc"><img src="https://flagcdn.com/w40/'+n.flag+'.png" alt=""></span>'+n.name
+                  : '<span class="rc-flag-disc globe">&#127760;</span>'+n.name;
+  }
+  rcNats.forEach(function(n,i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rc-flag';
+    b.innerHTML = flagHtml(n);
+    b.addEventListener('click', function(){ rcPick(i); });
+    flagsEl.appendChild(b);
+  });
+
+  function rcFormHtml(){
+    var TONE = ['light','light','main','main','dark','dark'];
+    var ICBG = {
+      light: 'background:rgba(197,150,58,.12);color:var(--gold)',
+      main:  'background:rgba(255,255,255,.4);color:#3d2b08',
+      dark:  'background:rgba(197,150,58,.18);color:var(--gold)'
+    };
+    var tiles = rcStatuses.map(function(s,j){
+      var tone = TONE[j];
+      var toneClass = tone === 'light' ? 'rc-light' : (tone === 'main' ? 'rc-main' : 'rc-dark');
+      return '<button type="button" class="rc-door '+toneClass+' rc-d'+(j+1)+'" data-k="'+s.k+'">'
+        + '<span class="rc-door-ic" style="'+ICBG[tone]+'"><svg viewBox="0 0 24 24" fill="currentColor">'+rcICONS[s.ic]+'</svg></span>'
+        + '<span class="rc-doortxt"><b>'+s.label+'</b></span>'
+        + '</button>';
+    }).join('');
+    var SEARCH_SVG = '<svg class="rc-csrch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
+    var countryTiles = rcDest.map(function(c){
+      return '<button type="button" class="rc-ctile" data-k="'+c.iso+'" '+(c.search ? 'data-csearch-open' : '')+'>'
+        + '<img class="rc-hflag" src="https://flagcdn.com/w80/'+c.iso+'.png" alt="">'
+        + '<span class="rc-cn">'+c.name+'</span>'
+        + '</button>';
+    }).join('');
+    var otherList = rcOtherSchengen.map(function(c){
+      return '<li data-name="'+c[0]+'" data-iso="'+c[1]+'"><img src="https://flagcdn.com/w80/'+c[1]+'.png" width="24" height="17" alt=""><span class="rc-cn2">'+c[0]+'</span><span class="rc-cst2"><span class="rc-cdot2"></span>Check</span></li>';
+    }).join('');
+    return ''
+      + '<div class="rc-htoprow"><span class="rc-pill" data-pill>Step 1 of 3</span><span class="rc-htspring"></span><span class="rc-hthint">30-sec check</span></div>'
+      + '<div class="rc-bars"><div class="rc-bar on" data-bar></div><div class="rc-bar" data-bar></div><div class="rc-bar" data-bar></div></div>'
+      + '<div class="rc-step on" data-n="1">'
+      +   '<h2 class="rc-q">What\'s your UK status?</h2>'
+      +   '<p class="rc-msub">This decides which documents actually apply to you.</p>'
+      +   '<div class="rc-dgrid">'+tiles+'</div>'
+      + '</div>'
+      + '<div class="rc-step" data-n="2">'
+      +   '<h2 class="rc-q">Which country are you applying for?</h2>'
+      +   '<p class="rc-msub">Requirements and appointment waits differ by country.</p>'
+      +   '<div class="rc-ctilegrid" data-cgrid>'+countryTiles+'</div>'
+      +   '<div class="rc-csearch-wrap rc-mhide" data-csearchwrap>'
+      +     '<div class="rc-msearch"><span class="rc-euchip"><img src="https://flagcdn.com/w80/eu.png" alt=""><span>Schengen</span></span><input type="text" placeholder="Search countries" data-csearch-input autocomplete="off"><button type="button" class="rc-bk" data-csearch-close>&#10005;</button></div>'
+      +     '<ul class="rc-mres" data-csearch-list>'+otherList+'</ul>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="rc-step" data-n="3">'
+      +   '<h2 class="rc-q">Where should we send it?</h2>'
+      +   '<div class="rc-flabel">Full name</div><input class="rc-fld" id="rcName" placeholder="Your name">'
+      +   '<div class="rc-flabel">WhatsApp number</div><input class="rc-fld" id="rcPhone" placeholder="+44 7xxx xxxxxx">'
+      +   '<button type="button" class="rc-wabtn" id="rcSend"><span>Handle my <span class="rc-btnnat">application</span></span></button>'
+      +   '<p class="rc-reassure">Nothing is charged. It comes back within 30 minutes.</p>'
+      +   '<div class="rc-wa-or"><span>or</span></div>'
+      +   '<a class="rc-wa-alt" id="rcWaAlt" href="#">'+RC_WA_SVG+'Or chat on WhatsApp</a>'
+      + '</div>';
+  }
+
+  var rcState = {nat:null, status:null, statusLabel:null, country:null};
+
+  function rcInitForm(){
+    formEl.innerHTML = rcFormHtml();
+    var pill = formEl.querySelector('[data-pill]');
+    var bars = formEl.querySelectorAll('[data-bar]');
+    var steps = formEl.querySelectorAll('.rc-step');
+    var total = steps.length;
+    var cur = 1;
+    function show(n){
+      cur = n;
+      steps.forEach(function(s){ s.classList.toggle('on', +s.dataset.n === n); });
+      bars.forEach(function(b,i){ b.classList.toggle('on', i < n); });
+      pill.textContent = 'Step '+n+' of '+total;
+    }
+    formEl.rcOpenAt = show;
+
+    formEl.querySelector('.rc-step[data-n="1"]').querySelectorAll('.rc-door').forEach(function(t){
+      t.addEventListener('click', function(){
+        formEl.querySelector('.rc-step[data-n="1"]').querySelectorAll('.rc-door').forEach(function(x){ x.classList.remove('rc-sel'); });
+        t.classList.add('rc-sel');
+        rcState.status = t.getAttribute('data-k');
+        var lbl = t.querySelector('b'); rcState.statusLabel = lbl ? lbl.textContent : '';
+        setTimeout(function(){ show(2); }, 180);
+      });
+    });
+
+    var countryStep = formEl.querySelector('.rc-step[data-n="2"]');
+    var cgrid = countryStep.querySelector('[data-cgrid]');
+    var csearchwrap = countryStep.querySelector('[data-csearchwrap]');
+    var csearchInput = countryStep.querySelector('[data-csearch-input]');
+    var csearchList = countryStep.querySelector('[data-csearch-list]');
+    var csearchClose = countryStep.querySelector('[data-csearch-close]');
+    function openSearch(){ cgrid.classList.add('rc-mhide'); csearchwrap.classList.remove('rc-mhide'); renderSearch(''); csearchInput.focus(); }
+    function closeSearch(){ csearchwrap.classList.add('rc-mhide'); cgrid.classList.remove('rc-mhide'); csearchInput.value=''; }
+    function renderSearch(q){
+      q = (q||'').toLowerCase();
+      var items = csearchList.querySelectorAll('li');
+      var any = false;
+      items.forEach(function(li){
+        if(li.classList.contains('rc-nomatch')) return;
+        var match = !q || li.dataset.name.toLowerCase().indexOf(q) > -1;
+        li.style.display = match ? '' : 'none';
+        if(match) any = true;
+      });
+      var nomatch = csearchList.querySelector('.rc-nomatch');
+      if(!any){
+        if(!nomatch){ nomatch = document.createElement('li'); nomatch.className = 'rc-nomatch'; nomatch.textContent = 'No match. Try another spelling.'; csearchList.appendChild(nomatch); }
+      } else if(nomatch){ nomatch.remove(); }
+    }
+    csearchInput.addEventListener('input', function(){ renderSearch(csearchInput.value); });
+    csearchClose.addEventListener('click', closeSearch);
+    csearchList.querySelectorAll('li').forEach(function(li){
+      li.addEventListener('click', function(){
+        rcState.country = li.dataset.name;
+        closeSearch();
+        setTimeout(function(){ show(3); }, 180);
+      });
+    });
+    cgrid.querySelectorAll('.rc-ctile').forEach(function(t){
+      t.addEventListener('click', function(){
+        if(t.hasAttribute('data-csearch-open')){ openSearch(); return; }
+        cgrid.querySelectorAll('.rc-ctile').forEach(function(x){ x.classList.remove('rc-sel'); });
+        t.classList.add('rc-sel');
+        rcState.country = t.querySelector('.rc-cn').textContent;
+        setTimeout(function(){ show(3); }, 180);
+      });
+    });
+
+    var sendBtn = formEl.querySelector('#rcSend');
+    var waAlt = formEl.querySelector('#rcWaAlt');
+    function rcMsg(){
+      var nm = (formEl.querySelector('#rcName')||{}).value || '';
+      var ph = (formEl.querySelector('#rcPhone')||{}).value || '';
+      var lines = ['Hi Beyond Passports, I would like help with my Schengen visa risk check.'];
+      if(rcState.nat) lines.push('Nationality: '+rcState.nat);
+      if(rcState.statusLabel) lines.push('UK status: '+rcState.statusLabel);
+      if(rcState.country) lines.push('Destination: '+rcState.country);
+      if(nm) lines.push('Name: '+nm);
+      if(ph) lines.push('Number: '+ph);
+      return lines.join('\n');
+    }
+    function rcWaUrl(){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(rcMsg()); }
+    sendBtn.addEventListener('click', function(){ window.open(rcWaUrl(), '_blank'); });
+    waAlt.addEventListener('click', function(e){ e.preventDefault(); window.open(rcWaUrl(), '_blank'); });
+  }
+  rcInitForm();
+
+  function rcPick(i){
+    Array.prototype.forEach.call(flagsEl.children, function(c){ c.classList.remove('on'); });
+    flagsEl.children[i].classList.add('on');
+    var n = rcNats[i];
+    rcState.nat = n.name;
+    root.querySelectorAll('.rc-h1nat').forEach(function(el){ el.textContent = n.plural || (n.name+'s'); });
+    root.querySelectorAll('.rc-btnnat').forEach(function(el){ el.textContent = n.name+' application'; });
+    var title = document.getElementById('rcTitle');
+    if(title){ title.textContent = n.name+' applicants, UK'; title.classList.add('show'); }
+    var sub = document.getElementById('rcSub');
+    if(sub) sub.classList.add('show');
+    var cta = document.getElementById('rcCta');
+    if(cta){
+      cta.hidden = false;
+      var applyLabel = n.flag ? 'Apply with '+n.name+' passport' : 'Apply now';
+      cta.innerHTML = '<button type="button" class="rc-apply">'+applyLabel+' &rarr;</button><a class="rc-wa" id="rcTalkExpert" href="#">'+RC_WA_SVG+'Talk to an expert</a>';
+      cta.querySelector('.rc-apply').addEventListener('click', function(){
+        if(formEl.rcOpenAt) formEl.rcOpenAt(2);
+        formEl.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+      cta.querySelector('#rcTalkExpert').addEventListener('click', function(e){
+        e.preventDefault();
+        var text = 'Hi Beyond Passports, I would like help with my Schengen visa.'+(rcState.nat ? ' Nationality: '+rcState.nat+'.' : '');
+        window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text), '_blank');
+      });
+    }
+    var notes = document.getElementById('rcNotes');
+    if(notes){
+      notes.innerHTML = '';
+      n.notes.forEach(function(t,j){
+        var li = document.createElement('li');
+        li.innerHTML = '<span>'+t+'</span>';
+        notes.appendChild(li);
+        setTimeout(function(){ li.classList.add('show'); }, 90*j);
+      });
+    }
+  }
+  rcPick(0);
+})();
+</script>
+
 <section id=visa-refusal-risk style="background:linear-gradient(160deg,#0B1528,#12224a);padding:76px 0;color:#fff">
 <div class=wrap style="text-align:center;max-width:660px;margin:0 auto 34px">
  <span class=eyebrow>What's at stake</span>
