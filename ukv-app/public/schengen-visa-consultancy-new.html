@@ -1328,6 +1328,9 @@ html,body{max-width:100%;overflow-x:clip}
 #visa-risk-check .rc-done .rc-seal svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #visa-risk-check .rc-done h3{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--navy);margin-bottom:6px}
 #visa-risk-check .rc-done p{font:500 13px var(--sans);color:var(--muted);line-height:1.5}
+#visa-risk-check .rc-done .rc-cnt{margin-top:16px;font:600 12.5px var(--sans);color:var(--muted)}
+#visa-risk-check .rc-done .rc-cnt b{color:var(--navy)}
+#visa-risk-check .rc-done .rc-wabtn{margin-top:14px;text-decoration:none}
 #visa-risk-check .rc-errmsg{color:#c0392b;font:600 12px var(--sans);margin:-6px 0 12px;display:none}
 #visa-risk-check .pc-combo{margin-bottom:14px}
 </style>
@@ -1515,7 +1518,10 @@ html,body{max-width:100%;overflow-x:clip}
       +   '<a class="rc-wa-alt" id="rcWaAlt" href="#">'+RC_WA_SVG+'Or chat on WhatsApp</a>'
       + '</div>'
       + '<div class="rc-step" data-n="4">'
-      +   '<div class="rc-done"><div class="rc-seal"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><h3>You\'re all set.</h3><p>A UK-based specialist reads your answers and replies, usually within 30 minutes. Opening WhatsApp now.</p></div>'
+      +   '<div class="rc-done"><div class="rc-seal"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><h3>You\'re all set.</h3><p>A UK-based specialist reads your answers and replies, usually within 30 minutes.</p>'
+      +     '<p class="rc-cnt" id="rcCnt">The chat opens in <b>3</b> seconds, prefilled with your details.</p>'
+      +     '<a class="rc-wabtn" id="rcOpenNow" href="#" target="_blank" rel="noopener">Open now</a>'
+      +   '</div>'
       + '</div>';
   }
 
@@ -1617,6 +1623,28 @@ html,body{max-width:100%;overflow-x:clip}
     }
     function rcWaUrl(){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(rcMsg()); }
     var errEl = formEl.querySelector('#rcErr');
+    function rcRedirect(){
+      var web = rcWaUrl();
+      var app = 'whatsapp://send?phone='+WA+'&text='+encodeURIComponent(rcMsg());
+      var mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      var openNow = formEl.querySelector('#rcOpenNow');
+      if(openNow) openNow.href = web;
+      var w = false;
+      function go(){
+        if(w) return; w = true;
+        if(mob){ try{ location.href = app; }catch(e){} setTimeout(function(){ location.href = web; }, 1500); }
+        else { window.open(web, '_blank'); }
+      }
+      if(openNow) openNow.addEventListener('click', function(e){ e.preventDefault(); go(); });
+      var cntEl = formEl.querySelector('#rcCnt b');
+      var c = 3;
+      var t = setInterval(function(){
+        c--;
+        if(cntEl) cntEl.textContent = c < 0 ? 0 : c;
+        if(c <= 0){ clearInterval(t); go(); }
+      }, 1000);
+      setTimeout(go, 3300);
+    }
     sendBtn.addEventListener('click', function(){
       var raw = (formEl.querySelector('#rcPhone')||{}).value || '';
       if(raw.replace(/\D/g,'').length < 6){
@@ -1624,9 +1652,8 @@ html,body{max-width:100%;overflow-x:clip}
         return;
       }
       if(errEl) errEl.style.display = 'none';
-      var url = rcWaUrl();
       show(4);
-      window.open(url, '_blank');
+      rcRedirect();
     });
     waAlt.addEventListener('click', function(e){ e.preventDefault(); window.open(rcWaUrl(), '_blank'); });
   }
