@@ -202,7 +202,7 @@
   var rows = document.querySelectorAll('#tmRows .tm-row');
   var catList = document.getElementById('tmfCatList');
   var destList = document.getElementById('tmfDestList');
-  var starBars = document.querySelectorAll('#tprBars .tpr-bar');
+  var starBars = document.querySelectorAll('#tprBars .tprp-bar');
   var state = { cat: 'all', dest: 'All', stars: [] };
 
   function apply(){

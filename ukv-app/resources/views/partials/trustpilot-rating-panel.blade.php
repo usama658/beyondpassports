@@ -32,22 +32,22 @@
     $tprStarPath = 'M12 2l3 6.5 7 .8-5 4.7 1.4 7L12 18l-6.4 3 1.4-7-5-4.7 7-.8z';
 @endphp
 @if ($tprRating > 0 && $tprCount > 0)
-<div class="tpr-panel" id="tprPanel">
-  <div class="tpr-row">
-    <span class="tpr-score">{{ number_format($tprRating, 1) }}</span>
-    <span class="tpr-mid">
-      <span class="tpr-stars" aria-hidden="true">
+<div class="tprp-panel" id="tprPanel">
+  <div class="tprp-row">
+    <span class="tprp-score">{{ number_format($tprRating, 1) }}</span>
+    <span class="tprp-mid">
+      <span class="tprp-stars" aria-hidden="true">
         @for ($s = 1; $s <= 5; $s++)<i class="{{ $s <= $tprFilled ? 'on' : '' }}"><svg viewBox="0 0 24 24"><path d="{{ $tprStarPath }}"/></svg></i>@endfor
       </span>
-      <span class="tpr-n">All reviews ({{ $tprCount }})</span>
+      <span class="tprp-n">All reviews ({{ $tprCount }})</span>
     </span>
   </div>
-  @if ($tprRecent)<p class="tpr-fresh">{{ $tprRecent }} reviews in the last 12 months</p>@endif
+  @if ($tprRecent)<p class="tprp-fresh">{{ $tprRecent }} reviews in the last 12 months</p>@endif
   @if (!empty($tprBreakdown))
-    <div class="tpr-bars" id="tprBars">
+    <div class="tprp-bars" id="tprBars">
       @foreach ([5,4,3,2,1] as $star)
         @php $pct = (int) ($tprBreakdown[$star] ?? 0); @endphp
-        <div class="tpr-bar{{ $pct === 0 ? ' disabled' : '' }}" data-star="{{ $star }}">
+        <div class="tprp-bar{{ $pct === 0 ? ' disabled' : '' }}" data-star="{{ $star }}">
           <span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
           <span class="lab">{{ $star }}-star</span>
           <span class="track"><i style="width:{{ $pct }}%"></i></span>
@@ -56,14 +56,14 @@
       @endforeach
     </div>
   @endif
-  <div class="tpr-write-wrap">
+  <div class="tprp-write-wrap">
     <div class="trustpilot-widget" data-locale="en-GB"
          data-template-id="{{ config('ukv.trustpilot.template_id') }}"
          data-businessunit-id="{{ config('ukv.trustpilot.business_unit_id') }}"
          data-style-height="52px" data-style-width="100%">
       <a href="{{ $tprWriteUrl }}" target="_blank" rel="noopener">Trustpilot</a>
     </div>
-    <a class="tpr-write" id="tprWriteBtn" href="{{ $tprWriteUrl }}" target="_blank" rel="noopener">
+    <a class="tprp-write" id="tprWriteBtn" href="{{ $tprWriteUrl }}" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Write a review
     </a>
   </div>
@@ -71,34 +71,34 @@
 @once
 @push('head')
 <style>
-  .tpr-panel{--tp:#00b67a}
-  .tpr-row{display:flex;align-items:center;gap:10px}
-  .tpr-score{font:800 40px/1 var(--display,-apple-system,Arial,sans-serif);color:#fff;letter-spacing:-.02em}
-  .tpr-mid{display:flex;flex-direction:column;gap:4px}
-  .tpr-stars{display:flex;gap:2px}
-  .tpr-stars i{width:14px;height:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;border-radius:2px}
-  .tpr-stars i.on{background:var(--tp)}
-  .tpr-stars i svg{width:9px;height:9px;fill:#fff;stroke:none}
-  .tpr-n{font:600 11.5px var(--sans,-apple-system,Arial,sans-serif);color:rgba(255,255,255,.55)}
-  .tpr-fresh{font:600 10.5px var(--sans,-apple-system,Arial,sans-serif);color:rgba(255,255,255,.4);margin:10px 0 0}
-  .tpr-bars{display:flex;flex-direction:column;gap:5px;margin-top:14px}
-  .tpr-bar{display:flex;align-items:center;gap:8px;font:600 10.5px var(--sans,-apple-system,Arial,sans-serif);color:rgba(255,255,255,.5);cursor:pointer;border-radius:7px;padding:3px 5px;margin:0 -5px;transition:background .15s}
-  .tpr-bar:hover{background:rgba(255,255,255,.06)}
-  .tpr-bar.disabled{cursor:default;pointer-events:none;opacity:.4}
-  .tpr-bar.on{background:rgba(0,182,122,.18)}
-  .tpr-bar.on .lab,.tpr-bar.on .pct{color:#fff;font-weight:700}
-  .tpr-bar .chk{width:13px;height:13px;border-radius:3px;border:1.5px solid rgba(255,255,255,.28);flex:none;display:flex;align-items:center;justify-content:center;transition:all .15s}
-  .tpr-bar .chk svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:all .15s}
-  .tpr-bar.on .chk{background:var(--tp);border-color:var(--tp)}
-  .tpr-bar.on .chk svg{opacity:1;transform:scale(1)}
-  .tpr-bar .lab{width:38px;flex:none}
-  .tpr-bar .track{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
-  .tpr-bar .track i{display:block;height:100%;background:var(--tp);border-radius:3px}
-  .tpr-bar .pct{width:30px;text-align:right;flex:none;color:rgba(255,255,255,.4)}
-  .tpr-write-wrap{margin-top:16px}
-  .tpr-write{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--tp);color:#fff;font:700 12.5px var(--sans,-apple-system,Arial,sans-serif);text-decoration:none;transition:all .18s}
-  .tpr-write:hover{background:#00a06c;transform:translateY(-1px)}
-  .tpr-write svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tprp-panel{--tp:#00b67a}
+  .tprp-row{display:flex;align-items:center;gap:10px}
+  .tprp-score{font:800 40px/1 var(--display,-apple-system,Arial,sans-serif);color:#fff;letter-spacing:-.02em}
+  .tprp-mid{display:flex;flex-direction:column;gap:4px}
+  .tprp-stars{display:flex;gap:2px}
+  .tprp-stars i{width:14px;height:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;border-radius:2px}
+  .tprp-stars i.on{background:var(--tp)}
+  .tprp-stars i svg{width:9px;height:9px;fill:#fff;stroke:none}
+  .tprp-n{font:600 11.5px var(--sans,-apple-system,Arial,sans-serif);color:rgba(255,255,255,.55)}
+  .tprp-fresh{font:600 10.5px var(--sans,-apple-system,Arial,sans-serif);color:rgba(255,255,255,.4);margin:10px 0 0}
+  .tprp-bars{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+  .tprp-bar{display:flex;align-items:center;gap:8px;font:600 10.5px var(--sans,-apple-system,Arial,sans-serif);color:rgba(255,255,255,.5);cursor:pointer;border-radius:7px;padding:3px 5px;margin:0 -5px;transition:background .15s}
+  .tprp-bar:hover{background:rgba(255,255,255,.06)}
+  .tprp-bar.disabled{cursor:default;pointer-events:none;opacity:.4}
+  .tprp-bar.on{background:rgba(0,182,122,.18)}
+  .tprp-bar.on .lab,.tprp-bar.on .pct{color:#fff;font-weight:700}
+  .tprp-bar .chk{width:13px;height:13px;border-radius:3px;border:1.5px solid rgba(255,255,255,.28);flex:none;display:flex;align-items:center;justify-content:center;transition:all .15s}
+  .tprp-bar .chk svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:all .15s}
+  .tprp-bar.on .chk{background:var(--tp);border-color:var(--tp)}
+  .tprp-bar.on .chk svg{opacity:1;transform:scale(1)}
+  .tprp-bar .lab{width:38px;flex:none}
+  .tprp-bar .track{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+  .tprp-bar .track i{display:block;height:100%;background:var(--tp);border-radius:3px}
+  .tprp-bar .pct{width:30px;text-align:right;flex:none;color:rgba(255,255,255,.4)}
+  .tprp-write-wrap{margin-top:16px}
+  .tprp-write{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--tp);color:#fff;font:700 12.5px var(--sans,-apple-system,Arial,sans-serif);text-decoration:none;transition:all .18s}
+  .tprp-write:hover{background:#00a06c;transform:translateY(-1px)}
+  .tprp-write svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 @endpush
 @endonce
