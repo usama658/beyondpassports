@@ -1322,6 +1322,12 @@ html,body{max-width:100%;overflow-x:clip}
 #visa-risk-check .rc-wa-or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:#9aa7b5;font:600 11px var(--sans)}
 #visa-risk-check .rc-wa-or::before,#visa-risk-check .rc-wa-or::after{content:"";flex:1;height:1px;background:var(--border)}
 #visa-risk-check .rc-wa-alt{display:flex;align-items:center;justify-content:center;gap:8px;font:800 14px var(--sans);color:var(--gold);text-decoration:none}
+#visa-risk-check .rc-done{text-align:center;padding:10px 4px}
+#visa-risk-check .rc-done .rc-seal{width:54px;height:54px;border-radius:50%;background:rgba(197,150,58,.14);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+#visa-risk-check .rc-done .rc-seal svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#visa-risk-check .rc-done h3{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--navy);margin-bottom:6px}
+#visa-risk-check .rc-done p{font:500 13px var(--sans);color:var(--muted);line-height:1.5}
+#visa-risk-check .rc-errmsg{color:#c0392b;font:600 12px var(--sans);margin:-6px 0 12px;display:none}
 </style>
 
 <section id="visa-risk-check">
@@ -1492,10 +1498,14 @@ html,body{max-width:100%;overflow-x:clip}
       +   '<h2 class="rc-q">Where should we send it?</h2>'
       +   '<div class="rc-flabel">Full name</div><input class="rc-fld" id="rcName" placeholder="Your name">'
       +   '<div class="rc-flabel">WhatsApp number</div><input class="rc-fld" id="rcPhone" placeholder="+44 7xxx xxxxxx">'
+      +   '<div class="rc-errmsg" id="rcErr">Please enter your WhatsApp number</div>'
       +   '<button type="button" class="rc-wabtn" id="rcSend"><span>Handle my <span class="rc-btnnat">application</span></span></button>'
       +   '<p class="rc-reassure">Nothing is charged. It comes back within 30 minutes.</p>'
       +   '<div class="rc-wa-or"><span>or</span></div>'
       +   '<a class="rc-wa-alt" id="rcWaAlt" href="#">'+RC_WA_SVG+'Or chat on WhatsApp</a>'
+      + '</div>'
+      + '<div class="rc-step" data-n="4">'
+      +   '<div class="rc-done"><div class="rc-seal"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><h3>You\'re all set.</h3><p>A UK-based specialist reads your answers and replies, usually within 30 minutes. Opening WhatsApp now.</p></div>'
       + '</div>';
   }
 
@@ -1506,13 +1516,19 @@ html,body{max-width:100%;overflow-x:clip}
     var pill = formEl.querySelector('[data-pill]');
     var bars = formEl.querySelectorAll('[data-bar]');
     var steps = formEl.querySelectorAll('.rc-step');
-    var total = steps.length;
+    var total = 3;
     var cur = 1;
     function show(n){
       cur = n;
       steps.forEach(function(s){ s.classList.toggle('on', +s.dataset.n === n); });
-      bars.forEach(function(b,i){ b.classList.toggle('on', i < n); });
-      pill.textContent = 'Step '+n+' of '+total;
+      if(n > total){
+        pill.style.display = 'none';
+        bars.forEach(function(b){ b.style.display = 'none'; });
+      } else {
+        pill.style.display = '';
+        bars.forEach(function(b,i){ b.style.display = ''; b.classList.toggle('on', i < n); });
+        pill.textContent = 'Step '+n+' of '+total;
+      }
     }
     formEl.rcOpenAt = show;
 
@@ -1582,7 +1598,18 @@ html,body{max-width:100%;overflow-x:clip}
       return lines.join('\n');
     }
     function rcWaUrl(){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(rcMsg()); }
-    sendBtn.addEventListener('click', function(){ window.open(rcWaUrl(), '_blank'); });
+    var errEl = formEl.querySelector('#rcErr');
+    sendBtn.addEventListener('click', function(){
+      var ph = (formEl.querySelector('#rcPhone')||{}).value || '';
+      if(ph.replace(/\D/g,'').length < 7){
+        if(errEl) errEl.style.display = 'block';
+        return;
+      }
+      if(errEl) errEl.style.display = 'none';
+      var url = rcWaUrl();
+      show(4);
+      window.open(url, '_blank');
+    });
     waAlt.addEventListener('click', function(e){ e.preventDefault(); window.open(rcWaUrl(), '_blank'); });
   }
   rcInitForm();
