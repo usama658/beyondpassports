@@ -271,6 +271,7 @@ return [
         'pinterest' => env('UKV_SOCIAL_PINTEREST', 'https://www.pinterest.com/beyondpassports/'),
         'reddit'    => env('UKV_SOCIAL_REDDIT_SHOW', false) ? env('UKV_SOCIAL_REDDIT', 'https://www.reddit.com/r/beyondpassports/') : null,
         'quora'     => env('UKV_SOCIAL_QUORA_SHOW', false) ? env('UKV_SOCIAL_QUORA', 'https://www.quora.com/profile/Beyond-Passports') : null,
+        'trustpilot' => env('UKV_SOCIAL_TRUSTPILOT', 'https://www.trustpilot.com/review/beyondpassports.co.uk'),
     ],
 
     // Pinterest domain-verify token (Settings > Claim > add HTML tag). Renders the
@@ -387,8 +388,18 @@ return [
         // Leave blank and the site shows the "Review us on Trustpilot" CTA instead.
         // Update by hand whenever your Trustpilot profile changes (manual sync).
         // ONLY enter true figures — fake ratings are illegal (DMCCA 2024).
-        'rating'        => env('UKV_TRUSTPILOT_RATING', '3.7'),       // out of 5 (real, manual)
-        'reviews_count' => env('UKV_TRUSTPILOT_REVIEWS_COUNT', '1'),  // real count (manual)
+        // Last synced 2026-12-07 from the live Trustpilot profile.
+        'rating'        => env('UKV_TRUSTPILOT_RATING', '4.6'),        // out of 5 (real, manual)
+        'reviews_count' => env('UKV_TRUSTPILOT_REVIEWS_COUNT', '21'),  // real count (manual)
+        'recent_12mo'   => env('UKV_TRUSTPILOT_RECENT_12MO', '20'),    // reviews in the last 12 months (real, manual)
+        // Star breakdown, must sum to 100 (real, manual — from the Trustpilot profile's own chart).
+        'rating_breakdown' => [
+            5 => (int) env('UKV_TRUSTPILOT_PCT_5', 90),
+            4 => (int) env('UKV_TRUSTPILOT_PCT_4', 10),
+            3 => (int) env('UKV_TRUSTPILOT_PCT_3', 0),
+            2 => (int) env('UKV_TRUSTPILOT_PCT_2', 0),
+            1 => (int) env('UKV_TRUSTPILOT_PCT_1', 0),
+        ],
         // Optional: a few real, verbatim reviews to feature (cards). Keep them genuine.
         //   ['name' => 'Aisha K.', 'stars' => 5, 'title' => 'Visa sorted fast',
         //    'text' => 'They checked everything and...', 'date' => 'Jun 2026']

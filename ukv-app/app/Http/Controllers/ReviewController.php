@@ -42,7 +42,10 @@ class ReviewController extends Controller
      * the page reads as recent + varied rather than one dated batch. Quotes below are
      * paraphrased from our own real, dated Trustpilot reviews — never invented.
      *
-     * @var array<int, array{quote: string, attribution: string, rating?: int, date?: string, tag?: string}>
+     * `cat` and `dest` drive the /reviews page's filter UI: cat is one of
+     * refusal|turnaround|support, dest is one of Spain|France|Greece|Luxembourg|Other.
+     *
+     * @var array<int, array{quote: string, attribution: string, rating?: int, date?: string, tag?: string, cat?: string, dest?: string}>
      */
     private const TESTIMONIALS = [
         [
@@ -51,6 +54,8 @@ class ReviewController extends Controller
             'rating'      => 5,
             'date'        => 'Dec 2026',
             'tag'         => 'Spain visa · smooth process',
+            'cat'         => 'turnaround',
+            'dest'        => 'Spain',
         ],
         [
             'quote'       => "I'd been refused once already. They went through my documents properly, found what was missing, and this time it went through.",
@@ -58,6 +63,8 @@ class ReviewController extends Controller
             'rating'      => 5,
             'date'        => 'Dec 2026',
             'tag'         => 'Visa refusal · recovery',
+            'cat'         => 'refusal',
+            'dest'        => 'Other',
         ],
         [
             'quote'       => 'My uncle passed away and I needed a Greek visa within days. They got me an embassy appointment inside 24 hours.',
@@ -65,6 +72,8 @@ class ReviewController extends Controller
             'rating'      => 5,
             'date'        => 'Nov 2026',
             'tag'         => 'Greece visa · urgent appointment',
+            'cat'         => 'turnaround',
+            'dest'        => 'Greece',
         ],
         [
             'quote'       => "Applying for Luxembourg, I messaged on a weekend not expecting a reply. Someone answered within the hour and had my appointment sorted fast.",
@@ -72,6 +81,8 @@ class ReviewController extends Controller
             'rating'      => 5,
             'date'        => 'Nov 2026',
             'tag'         => 'Luxembourg visa · fast turnaround',
+            'cat'         => 'turnaround',
+            'dest'        => 'Luxembourg',
         ],
         [
             'quote'       => 'Filling the France form myself felt impossible. They walked me through every section and it was approved.',
@@ -79,6 +90,8 @@ class ReviewController extends Controller
             'rating'      => 5,
             'date'        => 'Sep 2026',
             'tag'         => 'France visa · application support',
+            'cat'         => 'support',
+            'dest'        => 'France',
         ],
         [
             'quote'       => "I'd had a UK refusal before and was nervous. They reviewed exactly what went wrong last time, fixed it, and I ended up with a multiple-entry visa.",
@@ -86,6 +99,8 @@ class ReviewController extends Controller
             'rating'      => 5,
             'date'        => 'Jul 2026',
             'tag'         => 'Multiple-entry visa · refusal recovery',
+            'cat'         => 'refusal',
+            'dest'        => 'Other',
         ],
         [
             'quote'       => "I'd been stuck on my visa status since 2023 with no progress. They finally got it moving and resolved it.",
@@ -93,6 +108,17 @@ class ReviewController extends Controller
             'rating'      => 5,
             'date'        => 'Aug 2026',
             'tag'         => 'Long-pending case · resolved',
+            'cat'         => 'support',
+            'dest'        => 'Other',
+        ],
+        [
+            'quote'       => 'I was stranded and needed help fast. The team stayed professional throughout and I was genuinely grateful for the support.',
+            'attribution' => 'UK traveller',
+            'rating'      => 4,
+            'date'        => 'Oct 2026',
+            'tag'         => 'Personal support · stranded traveller',
+            'cat'         => 'support',
+            'dest'        => 'Other',
         ],
     ];
 

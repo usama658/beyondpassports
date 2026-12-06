@@ -59,6 +59,7 @@
     'eyebrow'      => 'In our travellers’ words',
     'heading'      => 'Reviews from UK travellers',
     'showAll'      => false,
+    'showTrust'    => true,
 ])
 
 {{-- COMPLIANCE / TRANSPARENCY CALLOUT --}}
