@@ -135,10 +135,7 @@
       @endunless
 
       @if ($showTrust)
-        <div class="tmf-rule"></div>
-        <div style="margin-top:16px">@include('partials.trustpilot-rating-panel')</div>
-
-        <p class="tmf-grouplabel">Case type</p>
+        <p class="tmf-grouplabel" style="margin-top:4px">Case type</p>
         <div id="tmfCatList">
           @foreach ($tmfCats as $c)
             @php $o = $tmfCatColor[$c['key']]; @endphp

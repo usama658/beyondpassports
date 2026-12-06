@@ -8,16 +8,19 @@
 <style>
   /* reviews — page-local layout only. Design system lives in assets/ukv.css */
 
-  /* HERO — honest-promise split (pick C) */
+  /* HERO — honest-promise split (pick C), trust panel as 2nd column */
   .rv-hero{background:var(--white);padding:56px 0;border-bottom:1px solid var(--paper-edge)}
+  .rv-hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  @media (max-width:860px){.rv-hero-grid{grid-template-columns:1fr}}
   .rv-hero .eyebrow{color:var(--cta)}
-  .rv-hero h1{font-size:clamp(30px,4.2vw,48px);font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.05;margin:0;max-width:20ch}
+  .rv-hero h1{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.08;margin:0;max-width:20ch}
   .rv-hero h1 em{font-style:normal;color:var(--cta)}
-  .rv-hero .lede{font-size:17px;line-height:1.6;color:#46505a;max-width:54ch;margin:16px 0 0}
-  .rv-promise{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+  .rv-hero .lede{font-size:16px;line-height:1.6;color:#46505a;max-width:54ch;margin:16px 0 0}
+  .rv-promise{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
   .rv-promise .p{display:inline-flex;align-items:center;gap:8px;background:#E2F1EE;border:1px solid #cfe6e0;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--stamp-text)}
   .rv-promise .p svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:var(--stamp);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .rv-hero .micro{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;letter-spacing:.01em}
+  .rv-hero .micro{font-family:var(--mono);font-size:12px;color:var(--muted);margin:16px 0 0;letter-spacing:.01em}
+  .rv-hero-trust{background:var(--navy);color:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 24px 60px -36px rgba(0,0,0,.5)}
 
   /* About-these-reviews — navy shield panel (pick B) */
   .rv-about{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;box-shadow:0 24px 60px -42px rgba(0,0,0,.6)}
@@ -38,18 +41,20 @@
 
 @section('content')
 
-{{-- HERO — honest-promise split (pick C) --}}
-<section class="rv-hero"><div class="wrap">
-  <p class="eyebrow">Traveller reviews</p>
-  <h1>We won't promise an approval. <em>Here's what we do promise.</em></h1>
-  <p class="lede">Every decision is the authorities' to make. What our travellers keep telling us is simpler: we check carefully, we explain plainly, and a real UK team picks up.</p>
-  <div class="rv-promise">
-    <span class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Every document checked</span>
-    <span class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plain-English answers</span>
-    <span class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A UK team you can reach</span>
+{{-- HERO — honest-promise split (pick C), real Trustpilot trust panel as 2nd column --}}
+<section class="rv-hero"><div class="wrap rv-hero-grid">
+  <div>
+    <p class="eyebrow">Traveller reviews</p>
+    <h1>We won't promise an approval. <em>Here's what we do promise.</em></h1>
+    <p class="lede">Every decision is the authorities' to make. What our travellers keep telling us is simpler: we check carefully, we explain plainly, and a real UK team picks up.</p>
+    <div class="rv-promise">
+      <span class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Every document checked</span>
+      <span class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plain-English answers</span>
+      <span class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A UK team you can reach</span>
+    </div>
+    <p class="micro">Consented &amp; anonymised · independent service · not a government website</p>
   </div>
-  @include('partials.trustpilot-cta', ['align' => 'left', 'margin' => '18px 0 0'])
-  <p class="micro">Consented &amp; anonymised · independent service · not a government website</p>
+  <div class="rv-hero-trust">@include('partials.trustpilot-rating-panel')</div>
 </div></section>
 
 {{-- ALL TESTIMONIALS (shared partial, full list) --}}
