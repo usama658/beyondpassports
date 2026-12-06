@@ -60,6 +60,9 @@
   .tm-row .verified{display:inline-flex;align-items:center;gap:6px;color:var(--stamp-text);letter-spacing:.03em}
   .tm-row .verified svg{width:13px;height:13px;fill:none;stroke:var(--stamp);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .tm-row .who{color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .tm-row .tm-case{display:inline-flex;align-items:center;color:#8a5f1c;background:rgba(197,150,58,.12);border:1px solid rgba(197,150,58,.3);border-radius:999px;padding:4px 10px;letter-spacing:.01em;text-transform:none;font-weight:700}
+  .tm-row .tm-date{color:var(--muted);font-weight:600;letter-spacing:.01em;text-transform:none;margin-left:auto}
+  @media (max-width:560px){.tm-row .tm-date{margin-left:0}}
 </style>
 @endpush
 @endonce
@@ -93,7 +96,13 @@
           <blockquote>“{{ $t['quote'] }}”</blockquote>
           <figcaption class="meta">
             <span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Verified &middot; consented</span>
+            @if (!empty($t['tag']))
+              <span class="tm-case">{{ $t['tag'] }}</span>
+            @endif
             <span class="who">{{ $t['attribution'] }}</span>
+            @if (!empty($t['date']))
+              <span class="tm-date">{{ $t['date'] }}</span>
+            @endif
           </figcaption>
         </figure>
       @endforeach

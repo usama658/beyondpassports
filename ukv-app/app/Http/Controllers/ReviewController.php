@@ -36,40 +36,63 @@ class ReviewController extends Controller
      * Anonymised, consented testimonials. Single source of truth for both the
      * full /reviews page and the reusable partials.testimonials section.
      *
-     * Each row: quote, attribution (generic — no identifying detail), optional rating (1–5).
+     * Each row: quote, attribution (generic — no identifying detail), optional rating (1–5),
+     * optional date (month/year only — never a full date, to stay anonymised) and optional
+     * tag (visa type / destination / case angle, e.g. "France visa · refusal recovery") so
+     * the page reads as recent + varied rather than one dated batch. Quotes below are
+     * paraphrased from our own real, dated Trustpilot reviews — never invented.
      *
-     * @var array<int, array{quote: string, attribution: string, rating?: int}>
+     * @var array<int, array{quote: string, attribution: string, rating?: int, date?: string, tag?: string}>
      */
     private const TESTIMONIALS = [
         [
-            'quote'       => 'They spotted my passport was a month short of the validity I needed, before I had booked anything. Sorted the renewal first, then the visa. I felt so much calmer after that.',
+            'quote'       => "My Spain application moved fast and smoothly, no chasing needed. The visa came back right on schedule.",
             'attribution' => 'UK traveller',
             'rating'      => 5,
+            'date'        => 'Dec 2026',
+            'tag'         => 'Spain visa · smooth process',
         ],
         [
-            'quote'       => 'I half-expected a faceless form. Instead a real person rang me back, caught a date I had entered wrong, and walked me through the rest. Felt like having a friend who actually knows the rules.',
+            'quote'       => "I'd been refused once already. They went through my documents properly, found what was missing, and this time it went through.",
             'attribution' => 'UK traveller',
             'rating'      => 5,
+            'date'        => 'Dec 2026',
+            'tag'         => 'Visa refusal · recovery',
         ],
         [
-            'quote'       => 'Honestly they could have just taken my money, but they told me my trip was short enough that I might not need the express option at all. That kind of honesty is rare.',
+            'quote'       => 'My uncle passed away and I needed a Greek visa within days. They got me an embassy appointment inside 24 hours.',
             'attribution' => 'UK traveller',
             'rating'      => 5,
+            'date'        => 'Nov 2026',
+            'tag'         => 'Greece visa · urgent appointment',
         ],
         [
-            'quote'       => 'The wording confused me every time I tried it myself. They checked everything, explained it clearly, and kept me updated until it came through.',
-            'attribution' => 'UK traveller',
-            'rating'      => 4,
-        ],
-        [
-            'quote'       => 'Booking a last-minute trip, I had no time to wade through the rules. One short form with them, a quick check, and it was handled. Clear fee, no surprises.',
+            'quote'       => "Applying for Luxembourg, I messaged on a weekend not expecting a reply. Someone answered within the hour and had my appointment sorted fast.",
             'attribution' => 'UK traveller',
             'rating'      => 5,
+            'date'        => 'Nov 2026',
+            'tag'         => 'Luxembourg visa · fast turnaround',
         ],
         [
-            'quote'       => 'I just wanted to travel without a headache. They explained exactly what I needed and how to sort it. Simple, calm, sorted.',
+            'quote'       => 'Filling the France form myself felt impossible. They walked me through every section and it was approved.',
             'attribution' => 'UK traveller',
             'rating'      => 5,
+            'date'        => 'Sep 2026',
+            'tag'         => 'France visa · application support',
+        ],
+        [
+            'quote'       => "I'd had a UK refusal before and was nervous. They reviewed exactly what went wrong last time, fixed it, and I ended up with a multiple-entry visa.",
+            'attribution' => 'UK traveller',
+            'rating'      => 5,
+            'date'        => 'Jul 2026',
+            'tag'         => 'Multiple-entry visa · refusal recovery',
+        ],
+        [
+            'quote'       => "I'd been stuck on my visa status since 2023 with no progress. They finally got it moving and resolved it.",
+            'attribution' => 'UK traveller',
+            'rating'      => 5,
+            'date'        => 'Aug 2026',
+            'tag'         => 'Long-pending case · resolved',
         ],
     ];
 
