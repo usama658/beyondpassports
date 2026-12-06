@@ -48,7 +48,7 @@
     ];
     $tmfDestIcon = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
     $tmfFlagFor = fn ($d) => match ($d) {
-        'Spain' => 'es', 'France' => 'fr', 'Greece' => 'gr', 'Luxembourg' => 'lu', default => null,
+        'Spain' => 'es', 'France' => 'fr', 'Greece' => 'gr', 'Luxembourg' => 'lu', 'Other' => 'eu', default => null,
     };
     $tmfCatColor = [
         'all'        => ['tint' => 'rgba(255,255,255,.08)', 'ink' => 'rgba(255,255,255,.65)', 'tint2' => 'rgba(255,255,255,.06)', 'solid' => 'rgba(255,255,255,.4)'],
