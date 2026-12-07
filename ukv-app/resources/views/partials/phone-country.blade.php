@@ -111,9 +111,26 @@
     function status(){
       var raw=(input.value||'').trim();
       if(!raw){ return input.hasAttribute('required') ? 'req' : 'ok'; }
-      var digits=raw.replace(/[^\d]/g,'').replace(/^0+/,''), rng=cur[4]||[6,15];
+      var digits=raw.replace(/[^\d]/g,'');
+      if(digits.slice(0,2)==='44'&&digits.length>10) digits=digits.slice(2);
+      digits=digits.replace(/^0+/,'');
+      if(cur[1]==='GB') return /^7\d{9}$/.test(digits) ? 'ok' : 'bad';
+      var rng=cur[4]||[6,15];
       return (digits.length>=rng[0] && digits.length<=rng[1]) ? 'ok' : 'bad';
     }
+    function fullNumber(){
+      var v=(input.value||'').trim();
+      if(!v) return '';
+      if(v.charAt(0)==='+') return v;
+      var d=v.replace(/[^\d]/g,'');
+      if(d.slice(0,2)==='44'&&d.length>10) d=d.slice(2);
+      return cur[3]+' '+d.replace(/^0+/,'');
+    }
+    // Exposed so forms without a native <form> element (the button-driven hf2/hf3 steps) can
+    // gate their own send/callback actions on the real per-country check instead of a loose
+    // fallback — see hero-form-variant2/3's hf2PhoneOk/hf3PhoneOk for the caller side.
+    root.pcStatus=status;
+    root.pcFull=fullNumber;
     input.addEventListener('input', clearErr);
     input.addEventListener('blur', function(){ if(status()==='bad'){ showErr('Enter a valid '+cur[0]+' phone number.'); } });
     // Validate + normalise to full-international on submit. Capture phase + stopPropagation so an

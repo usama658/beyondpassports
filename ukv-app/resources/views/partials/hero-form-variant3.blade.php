@@ -120,17 +120,13 @@
 (function(){
   var WA={!! json_encode($bpWa) !!};
 
-  // Generic phone normalizer. The shared partials.phone-country combo now owns the real
-  // per-country digit-length validation (shown as its own pc-err on blur/submit) and the
-  // dial-code picker UI; this just strips non-digits/leading zero for our own loose gate and
-  // reads the user-selected dial code from the combo's hidden {name}_dialcode field.
-  function hf3NormalizePhone(raw){
-    return (raw||'').replace(/[^0-9]/g,'').replace(/^0+/,'');
-  }
-  function hf3PhoneOk(d){ return d.length>=6 && d.length<=15; }
-  function hf3DialCode(){
-    var dc=document.querySelector('[name="hf3phone_dialcode"]');
-    return dc?dc.value:'+44';
+  // The shared partials.phone-country combo exposes its real per-country validator + formatter
+  // on the combo's root element (root.pcStatus/root.pcFull) specifically so button-driven steps
+  // like these — no native <form>, so the partial's own submit listener never fires — can gate
+  // on the actual check instead of a loose fallback.
+  function hf3PcRoot(){
+    var inp=document.getElementById('hf3phone');
+    return inp && inp.closest('[data-pc]');
   }
   var HSC=[['Austria','at'],['Belgium','be'],['Croatia','hr'],['Czechia','cz'],['Denmark','dk'],
   ['Estonia','ee'],['Finland','fi'],['France','fr'],['Germany','de'],['Greece','gr'],['Hungary','hu'],
@@ -199,16 +195,15 @@
     if(btn.dataset.running)return;
 
     var name=(document.getElementById('hf3name').value||'').trim();
-    var phoneRaw=(document.getElementById('hf3phone').value||'').trim();
-    var phoneDigits=hf3NormalizePhone(phoneRaw);
-    var okDest=!!state.dest, okName=name.length>=2, okPhone=hf3PhoneOk(phoneDigits);
+    var pcRoot=hf3PcRoot();
+    var okDest=!!state.dest, okName=name.length>=2, okPhone=!!(pcRoot && pcRoot.pcStatus && pcRoot.pcStatus()==='ok');
     document.getElementById('hf3e_dest').style.display=okDest?'none':'block';
     document.getElementById('hf3e_name').style.display=okName?'none':'block';
     document.getElementById('hf3e_phone').style.display=okPhone?'none':'block';
     if(!okDest||!okName||!okPhone)return;
 
     btn.dataset.running='1';
-    var fullPhone=hf3DialCode()+' '+phoneDigits;
+    var fullPhone=pcRoot.pcFull();
     try{ if(window.postLead) window.postLead(name, fullPhone, state.dest||'', 'case-callback'); }catch(e){}
 
     var n=60,label=document.getElementById('hf3cbLabel');
@@ -227,15 +222,14 @@
 
   window.hf3send=function(){
     var name=(document.getElementById('hf3name').value||'').trim();
-    var phoneRaw=(document.getElementById('hf3phone').value||'').trim();
-    var phoneDigits=hf3NormalizePhone(phoneRaw);
-    var okDest=!!state.dest, okName=name.length>=2, okPhone=hf3PhoneOk(phoneDigits);
+    var pcRoot=hf3PcRoot();
+    var okDest=!!state.dest, okName=name.length>=2, okPhone=!!(pcRoot && pcRoot.pcStatus && pcRoot.pcStatus()==='ok');
     document.getElementById('hf3e_dest').style.display=okDest?'none':'block';
     document.getElementById('hf3e_name').style.display=okName?'none':'block';
     document.getElementById('hf3e_phone').style.display=okPhone?'none':'block';
     if(!okDest||!okName||!okPhone)return;
 
-    var fullPhone=hf3DialCode()+' '+phoneDigits;
+    var fullPhone=pcRoot.pcFull();
     try{ if(window.postLead) window.postLead(name, fullPhone, state.dest||'', 'case-single'); }catch(e){}
 
     var text='Hi Beyond Passports, I would like help with my Schengen visa.'
