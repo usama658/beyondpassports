@@ -53,6 +53,18 @@
 </style>
 <script>
 (function(){
+  // Real phone-number validation (libphonenumber-js, max metadata build, ~64KB gzip — the min
+  // build can't type-detect FIXED_LINE vs MOBILE outside GB, tested) — loaded once, async, only
+  // on pages that include this partial. Falls back to the plain digit-length check below if it
+  // hasn't loaded yet (slow network, blocked, etc.) so validation never breaks. Rejects confirmed
+  // landlines for every country, not just GB, since every form here routes to WhatsApp.
+  if(!window.__pcLibLoading && !window.libphonenumber){
+    window.__pcLibLoading=1;
+    var s=document.createElement('script');
+    s.src='/assets/vendor/libphonenumber.js?v=1';
+    s.async=true;
+    document.head.appendChild(s);
+  }
   // [name, iso2, emoji, dialcode, [minDigits, maxDigits]] — national significant digits (leading 0 dropped)
   var C=[
    ["United Kingdom","GB","🇬🇧","+44",[10,10]],["Ireland","IE","🇮🇪","+353",[7,9]],["France","FR","🇫🇷","+33",[9,9]],
@@ -114,6 +126,17 @@
       var digits=raw.replace(/[^\d]/g,'');
       if(digits.slice(0,2)==='44'&&digits.length>10) digits=digits.slice(2);
       digits=digits.replace(/^0+/,'');
+      if(window.libphonenumber){
+        var full=raw.charAt(0)==='+' ? raw : cur[3]+' '+digits;
+        if(!window.libphonenumber.isValidPhoneNumber(full, cur[1])) return 'bad';
+        var parsed=window.libphonenumber.parsePhoneNumberFromString(full, cur[1]);
+        // Reject only confirmed landlines — FIXED_LINE_OR_MOBILE (ambiguous in some countries)
+        // and unknown types are let through rather than risk false-rejecting a real mobile.
+        if(parsed && parsed.getType && parsed.getType()==='FIXED_LINE') return 'bad';
+        return 'ok';
+      }
+      // Fallback while the library is still loading (or failed to load): plain digit-length,
+      // with the one GB-specific mobile-shape check that predates the library.
       if(cur[1]==='GB') return /^7\d{9}$/.test(digits) ? 'ok' : 'bad';
       var rng=cur[4]||[6,15];
       return (digits.length>=rng[0] && digits.length<=rng[1]) ? 'ok' : 'bad';
