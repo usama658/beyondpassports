@@ -101,6 +101,11 @@
   .tprp-write svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 @endpush
+{{-- Load the TrustBox bootstrap script only here (not sitewide) — independent of
+     config('ukv.trustpilot.enabled'), which gates the global toggle in the layout.
+     This keeps the real interactive widget scoped to wherever this panel renders
+     (currently just /reviews) without switching Trustpilot on for the rest of the site. --}}
+<script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
 @endonce
 <script>
 (function(){
