@@ -65,6 +65,7 @@
     'heading'      => 'Reviews from UK travellers',
     'showAll'      => false,
     'showTrust'    => true,
+    'pageSize'     => 5,
 ])
 
 {{-- COMPLIANCE / TRANSPARENCY CALLOUT --}}

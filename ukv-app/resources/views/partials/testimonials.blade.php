@@ -18,6 +18,9 @@
     $showTrust    bool   — render the real Trustpilot rating panel + case-type/
                            destination/star filters (default false; /reviews
                            turns it on — see trustpilot-rating-panel)
+    $pageSize     int    — show only this many rows up front, rest behind a sticky
+                           "Load more" bar (default 0 = show every row in $items,
+                           no pagination; /reviews passes 5)
 
   Include (home.blade.php / about.blade.php):
     @include('partials.testimonials')
@@ -28,9 +31,11 @@
     $heading      = $heading      ?? 'In our travellers’ words';
     $showAll      = $showAll      ?? true;
     $showTrust    = $showTrust    ?? false;
+    $pageSize     = $pageSize     ?? 0;
 
     $source = $testimonials ?? \App\Http\Controllers\ReviewController::all();
     $items  = ($limit > 0) ? array_slice($source, 0, $limit) : $source;
+    $hasMore = $pageSize > 0 && count($items) > $pageSize;
 
     // Filter vocab for the case-type / destination rail (only rendered when $showTrust).
     $tmfCats = [
@@ -115,6 +120,14 @@
   .tmf-item.on .tmf-dot{opacity:1;transform:scale(1);box-shadow:0 0 8px -1px rgba(197,150,58,.9)}
   .tmf-item.on .l{color:#fff;font-weight:700}
   .tmf-item.on .c{color:var(--tmf-solid,var(--gold))}
+
+  /* Pagination — sticky "Load more" bar */
+  .tm-row.tmf-hidden{display:none}
+  .tmf-stickywrap{position:relative}
+  .tmf-stickybar{position:sticky;bottom:14px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--paper-edge);border-radius:14px;padding:12px 18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.3)}
+  .tmf-stickybar span{font:600 12.5px -apple-system,Arial,sans-serif;color:var(--muted)}
+  .tmf-stickybar button{display:flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;background:var(--navy);color:#fff;font:700 13px -apple-system,Arial,sans-serif;border:0;cursor:pointer}
+  .tmf-stickybar button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 @endpush
 @endonce
@@ -166,9 +179,10 @@
     </aside>
 
     {{-- Review rows --}}
+    <div class="tmf-stickywrap">
     <div class="tm-rows" id="tmRows">
-      @foreach ($items as $t)
-        <figure class="tm-row reveal" data-cat="{{ $t['cat'] ?? '' }}" data-dest="{{ $t['dest'] ?? '' }}" data-stars="{{ $t['rating'] ?? 5 }}">
+      @foreach ($items as $i => $t)
+        <figure class="tm-row reveal{{ ($pageSize > 0 && $i >= $pageSize) ? ' tmf-hidden' : '' }}" data-cat="{{ $t['cat'] ?? '' }}" data-dest="{{ $t['dest'] ?? '' }}" data-stars="{{ $t['rating'] ?? 5 }}">
           @php $tFlag = $tmfFlagFor($t['dest'] ?? null); @endphp
           @if ($tFlag)
             <img class="tm-flag" src="https://flagcdn.com/w80/{{ $tFlag }}.png" alt="{{ $t['dest'] }}">
@@ -200,8 +214,29 @@
       @endforeach
     </div>
 
+    @if ($hasMore)
+      <div class="tmf-stickybar" id="tmfStickyBar">
+        <span id="tmfStickyLabel">Showing {{ $pageSize }} of {{ count($items) }} reviews</span>
+        <button type="button" id="tmfLoadMore">Load more <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    @endif
+    </div>
+
   </div>
 </div></section>
+
+@if ($hasMore)
+<script>
+(function(){
+  var btn = document.getElementById('tmfLoadMore');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#tmRows .tmf-hidden').forEach(function(row){ row.classList.remove('tmf-hidden'); });
+    document.getElementById('tmfStickyBar').remove();
+  });
+})();
+</script>
+@endif
 
 @if ($showTrust)
 <script>
