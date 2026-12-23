@@ -293,6 +293,15 @@ if (config('ukv.track.enabled')) {
 // Auth is handled inside the controller so guests land on the Filament admin login.
 Route::get('/cms/preview/{page}', [\App\Http\Controllers\CmsController::class, 'preview'])->name('cms.preview');
 
+// Appointment hub (Portugal) — STAGING. Live and reachable so the team can review it on the real
+// site chrome, but kept out of search: X-Robots-Tag noindex,nofollow on every response, and the
+// /staging prefix in the URL so nobody mistakes it for the production path (which will be
+// /schengen-appointments-uk/portugal/). Also excluded from sitemap.xml by virtue of not being
+// listed there. Registered BEFORE the CMS catch-all so the slug is never swallowed.
+Route::get('/staging/schengen-appointments-uk/portugal', fn () => response(view('public.appointments-portugal'))
+    ->header('X-Robots-Tag', 'noindex, nofollow'))
+    ->name('staging.appointments.portugal');
+
 // --- CMS catch-all (MUST be last). Only fires for slugs no coded route claimed, and only when
 // UKV_CMS_ENABLED is on and the page is a published cms page. Otherwise 404 -> nothing changes.
 Route::get('/{slug}', [\App\Http\Controllers\CmsController::class, 'show'])
