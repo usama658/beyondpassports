@@ -2532,6 +2532,11 @@ if(document.readyState!=='loading') initStatCarouselDots(); else document.addEve
    page is served from a local preview host. The final crumb is the current
    page and correctly omits "item", per schema.org. */
 (function(){
+  // Schema.org context/type keys start with an at-sign, and an at-sign followed
+  // by a word in a Blade template is read as a directive. Building those keys
+  // from a char code keeps the emitted JSON-LD byte-identical while leaving
+  // nothing in the source for Blade to parse.
+  var AT = String.fromCharCode(64);
   function buildBreadcrumbSchema(){
     var nav = document.querySelector('.bcrumb');
     var existing = document.getElementById('breadcrumbSchema');
@@ -2547,7 +2552,7 @@ if(document.readyState!=='loading') initStatCarouselDots(); else document.addEve
     items.forEach(function(li, idx){
       var name = li.textContent.replace(/\s+/g, ' ').trim();
       if (!name) return;
-      var entry = { '@type': 'ListItem', position: list.length + 1, name: name };
+      var entry = { [AT + 'type']: 'ListItem', position: list.length + 1, name: name };
       var a = li.querySelector('a[href]');
       var isLast = idx === items.length - 1;
       // The current page carries no "item"; every ancestor does.
@@ -2559,8 +2564,8 @@ if(document.readyState!=='loading') initStatCarouselDots(); else document.addEve
     if (!list.length) { if (existing) existing.remove(); return; }
 
     var json = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
+      [AT + 'context']: 'https://schema.org',
+      [AT + 'type']: 'BreadcrumbList',
       itemListElement: list
     }).replace(/</g, '\\u003c');
 
@@ -2579,6 +2584,8 @@ if(document.readyState!=='loading') initStatCarouselDots(); else document.addEve
 })();
 
 (function(){
+  // Separate IIFE from the breadcrumb builder, so this needs its own copy.
+  var AT = String.fromCharCode(64);
   function buildFaqSchema(){
     var panel = document.querySelector('.tr-faqpanel');
     if (!panel) return;
@@ -2596,18 +2603,20 @@ if(document.readyState!=='loading') initStatCarouselDots(); else document.addEve
         .replace(/\s+/g, ' ').trim();
       var question = summary.textContent.replace(/\s+/g, ' ').trim();
       if (!question || !answer) return null;
-      return {
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer }
-      };
+      var qEntry = {};
+      qEntry[AT + 'type'] = 'Question';
+      qEntry.name = question;
+      qEntry.acceptedAnswer = {};
+      qEntry.acceptedAnswer[AT + 'type'] = 'Answer';
+      qEntry.acceptedAnswer.text = answer;
+      return qEntry;
     }).filter(Boolean);
 
     if (!qa.length) { if (existing) existing.remove(); return; }
 
     var json = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
+      [AT + 'context']: 'https://schema.org',
+      [AT + 'type']: 'FAQPage',
       mainEntity: qa
     });
     // Escape "<" so a closing script tag inside an answer can never end this
