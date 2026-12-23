@@ -18,7 +18,8 @@
 @section('ogImage', asset('assets/img/destinations/portugal.jpg'))
 
 @push('head')
-{{-- @verbatim: the section CSS holds 53 @media rules and one @keyframes.
+{{-- The section CSS below is fenced (see the directive on the next line):
+     it holds 53 CSS at-rules and one keyframes block.
      Blade leaves unregistered directives alone, but a future custom directive
      named after a CSS at-rule would silently rewrite this stylesheet. The CSS
      contains no Blade echoes, so fencing it costs nothing. --}}
