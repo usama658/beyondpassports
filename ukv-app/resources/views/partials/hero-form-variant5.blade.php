@@ -157,13 +157,13 @@
     show(SEQ.indexOf('contact'));
   };
 
-  function hf5NormalizePhone(raw){
-    return (raw||'').replace(/[^0-9]/g,'').replace(/^0+/,'');
-  }
-  function hf5PhoneOk(d){ return d.length>=6 && d.length<=15; }
-  function hf5DialCode(){
-    var dc=document.querySelector('[name="hf5phone_dialcode"]');
-    return dc?dc.value:'+44';
+  // The shared partials.phone-country combo exposes its real per-country validator + formatter
+  // on the combo's root element (root.pcStatus/root.pcFull) specifically so button-driven steps
+  // like these — no native <form>, so the partial's own submit listener never fires — can gate
+  // on the actual check instead of a loose fallback.
+  function hf5PcRoot(){
+    var inp=document.getElementById('hf5phone');
+    return inp && inp.closest('[data-pc]');
   }
 
   var HF5_HSC=[["Austria","at"],["Belgium","be"],["Bulgaria","bg"],["Croatia","hr"],["Czechia","cz"],["Denmark","dk"],["Estonia","ee"],["Finland","fi"],["France","fr"],["Germany","de"],["Greece","gr"],["Hungary","hu"],["Iceland","is"],["Italy","it"],["Latvia","lv"],["Liechtenstein","li"],["Lithuania","lt"],["Luxembourg","lu"],["Malta","mt"],["Netherlands","nl"],["Norway","no"],["Poland","pl"],["Portugal","pt"],["Romania","ro"],["Slovakia","sk"],["Slovenia","si"],["Spain","es"],["Sweden","se"],["Switzerland","ch"]];
@@ -199,15 +199,14 @@
     if(btn.dataset.running)return;
 
     var name=(document.getElementById('hf5name').value||'').trim();
-    var phoneRaw=(document.getElementById('hf5phone').value||'').trim();
-    var phoneDigits=hf5NormalizePhone(phoneRaw);
-    var okName=name.length>=2, okPhone=hf5PhoneOk(phoneDigits);
+    var pcRoot=hf5PcRoot();
+    var okName=name.length>=2, okPhone=!!(pcRoot && pcRoot.pcStatus && pcRoot.pcStatus()==='ok');
     document.getElementById('hf5e_name').style.display=okName?'none':'block';
     document.getElementById('hf5e_phone').style.display=okPhone?'none':'block';
     if(!okName||!okPhone)return;
 
     btn.dataset.running='1';
-    var fullPhone=hf5DialCode()+' '+phoneDigits;
+    var fullPhone=pcRoot.pcFull();
     try{ if(window.postLead) window.postLead(name, fullPhone, state.dest||'', 'case-callback'); }catch(e){}
 
     var n=60,label=document.getElementById('hf5cbLabel');
@@ -226,14 +225,13 @@
 
   window.hf5send=function(){
     var name=(document.getElementById('hf5name').value||'').trim();
-    var phoneRaw=(document.getElementById('hf5phone').value||'').trim();
-    var phoneDigits=hf5NormalizePhone(phoneRaw);
-    var okName=name.length>=2, okPhone=hf5PhoneOk(phoneDigits);
+    var pcRoot=hf5PcRoot();
+    var okName=name.length>=2, okPhone=!!(pcRoot && pcRoot.pcStatus && pcRoot.pcStatus()==='ok');
     document.getElementById('hf5e_name').style.display=okName?'none':'block';
     document.getElementById('hf5e_phone').style.display=okPhone?'none':'block';
     if(!okName||!okPhone)return;
 
-    var fullPhone=hf5DialCode()+' '+phoneDigits;
+    var fullPhone=pcRoot.pcFull();
     var intentTag=state.need==='date'?'case-date':(state.need==='application'?'case-application':'case-short');
     try{ if(window.postLead) window.postLead(name, fullPhone, state.dest||'', intentTag); }catch(e){}
 

@@ -202,6 +202,11 @@ Route::get('/schengen-visa-consultancy', [\App\Http\Controllers\LpVariantControl
 // work on the live slug), kept at its own URL so the "before" version stays reachable and comparable.
 // Static file, served as-is — NOT routed through LpAssembler, so it never drifts with later changes.
 Route::get('/schengen-visa-consultancy-new', fn () => response(file_get_contents(public_path('schengen-visa-consultancy-new.html')), 200)->header('Content-Type', 'text/html; charset=UTF-8'))->name('schengen-visa-consultancy-new');
+// Frozen snapshot of the original (18 Nov) hero quiz, for team review before any decision to
+// restore it. Same pattern as -new above: static passthrough, NOT routed through LpAssembler,
+// so this stays the true original and never drifts. Lead-capture buttons won't submit (no
+// injected lp-flow/analytics/UTM shim on a frozen file, by design) - visual/copy review only.
+Route::get('/schengen-visa-consultancy-original', fn () => response(file_get_contents(public_path('lp-v2-preview-old.html')), 200)->header('Content-Type', 'text/html; charset=UTF-8'))->name('schengen-visa-consultancy-original');
 // Country money pages (premium france-gold template, identity-swapped per country). Served like the
 // lp-v2 variants: static public file (public/lp-<country>.html) + injected analytics/consent head.
 // Indexable. Whitelisted so it never shadows other routes. Copy refined per country post-launch.
