@@ -34,7 +34,13 @@ class SchengenCentreSeeder extends Seeder
     /** Country slug => city keys with a centre. Anything not listed uses DEFAULT_CITIES. */
     private const PER_COUNTRY = [
         'belgium'     => ['london', 'edinburgh'],
-        'spain'       => ['london', 'manchester'],
+        // BLS runs three UK centres, not two. Spain's consular division (Real Decreto,
+        // 5 Apr 2019) gives Edinburgh all of Scotland, Northern Ireland, Cumbria, Durham,
+        // Northumberland, Tyne & Wear and Tees Valley, and the division is strict: an
+        // applicant cannot lodge outside their own jurisdiction. Without this node a
+        // Scottish applicant has no centre to be matched to and ops has no row to record
+        // Edinburgh availability against. Centre: 6 Dock Place, Suite 1A, EH6 6LU.
+        'spain'       => ['london', 'manchester', 'edinburgh'],
         'netherlands' => ['london', 'manchester', 'edinburgh', 'birmingham'],
         'lithuania'   => ['london', 'manchester', 'edinburgh', 'cardiff'],
         // Embassy-direct: a single consular office (London) — no operator centre network.

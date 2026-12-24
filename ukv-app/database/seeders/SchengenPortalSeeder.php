@@ -48,9 +48,12 @@ class SchengenPortalSeeder extends Seeder
         'romania'       => ['Embassy direct (eViza)', 'https://eviza.mae.ro/', 'NOT VFS. Online eViza then consulate appointment.'],
         'slovakia'      => ['Embassy direct', 'https://ezov.mzv.sk', 'NOT outsourced. e-application then email for appointment.'],
         'slovenia'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/svn', 'London/Manchester/Edinburgh; or embassy direct.'],
-        'spain'         => ['BLS International', 'https://uk.blsspainvisa.com/london/', 'Sole partner since Oct 2023. London + Manchester.'],
+        'spain'         => ['BLS International', 'https://uk.blsspainvisa.com/london/', 'Sole partner since Oct 2023. London/Manchester/Edinburgh. Strict jurisdiction, no cross-centre lodging.'],
         'sweden'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/swe/', 'London + Edinburgh. EUR20 VFS fee.'],
-        'switzerland'   => ['TLScontact', 'https://ch.tlscontact.com/gb/lon/index.php', 'London/Manchester/Edinburgh.'],
+        // Switzerland moved TLScontact -> VFS in Jul 2025 (the docblock above already said
+        // so; this row had not been updated to match). Confirmed VFS and sweepable on
+        // 2026-10-03. Liechtenstein is represented by Switzerland and shares this VAC.
+        'switzerland'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/che', 'London/Manchester/Edinburgh. Shared VAC with Liechtenstein.'],
     ];
 
     public function run(): void
