@@ -1415,22 +1415,22 @@
          the only defensible state. --}}
     <div class="centregridN3">
       <div class="cardN3">
-        <div class="cnrow"><p class="cn">London</p><span class="rate none">No score</span></div>
-        <p class="chrs">Mon&ndash;Fri</p>
+        <div class="cnrow"><p class="cn">London</p><span class="rate"><span class="st">&#9733;</span> 3.5 <small>(8,521)</small></span></div>
+        <p class="chrs">Mon&ndash;Fri 7:30am&ndash;3:30pm</p>
         <p class="addr">18 Ryeland Boulevard, Ram Quarter, Wandsworth, London SW18 1UN</p>
         <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>Open to any UK resident</b><span>No assigned region, pick whichever centre suits you</span></span></div>
-        <p class="note">✓ Paid Saturday slot available here only, via TLScontact's £60 Prime Time add-on</p>
+        <p class="note">✓ Saturdays 9:30am&ndash;1:30pm, but only on TLScontact's paid £60 Prime Time add-on</p>
       </div>
       <div class="cardN3">
-        <div class="cnrow"><p class="cn">Manchester</p><span class="rate none">No score</span></div>
-        <p class="chrs">Mon&ndash;Fri</p>
+        <div class="cnrow"><p class="cn">Manchester</p><span class="rate"><span class="st">&#9733;</span> 3.8 <small>(2,485)</small></span></div>
+        <p class="chrs">Mon&ndash;Fri 7:30am&ndash;4pm</p>
         <p class="addr">1 Portland Street, Manchester M1 3BE</p>
         <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>Open to any UK resident</b><span>No assigned region, pick whichever centre suits you</span></span></div>
-        <p class="note">✓ Same queue, same fees, same consulate as the other two</p>
+        <p class="note">✓ Saturdays 8:30am&ndash;3pm, also on the paid £60 Prime Time add-on</p>
       </div>
       <div class="cardN3">
-        <div class="cnrow"><p class="cn">Edinburgh</p><span class="rate none">No score</span></div>
-        <p class="chrs">Mon&ndash;Fri</p>
+        <div class="cnrow"><p class="cn">Edinburgh</p><span class="rate"><span class="st">&#9733;</span> 4.1 <small>(1,026)</small></span></div>
+        <p class="chrs">Mon&ndash;Fri 8:30am&ndash;4pm</p>
         <p class="addr">Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DR</p>
         <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>Open to any UK resident</b><span>No assigned region, pick whichever centre suits you</span></span></div>
         <p class="note">✓ Shorter payment window here: 6 hours to confirm, not 12</p>
