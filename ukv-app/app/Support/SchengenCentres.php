@@ -51,7 +51,10 @@ final class SchengenCentres
         'netherlands'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nld/book-an-appointment', 'London/Manchester/Edinburgh/Birmingham.'],
         'norway'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nor/book-an-appointment', 'Apply UDI online first, then biometrics at VFS.'],
         'poland'        => ['Embassy direct (e-Konsulat)', 'https://secure.e-konsulat.gov.pl/', 'NOT VFS. London consulate closed 13-31 Aug 2026.'],
-        'portugal'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/prt/', 'Slots released weekly (Thu).'],
+        // Tuesday, not Thursday. This note said Thu for a long time; our own daily
+        // monitoring puts the great majority of releases on Tuesday morning, which is
+        // what the Portugal hub page tells visitors. Owner confirmed Tuesday 2026-12-25.
+        'portugal'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/prt/', 'Slots released weekly (Tue am).'],
         'romania'       => ['Embassy direct (eViza)', 'https://eviza.mae.ro/', 'NOT VFS. Online eViza then consulate appointment.'],
         'slovakia'      => ['Embassy direct', 'https://ezov.mzv.sk', 'NOT outsourced. e-application then email for appointment.'],
         'slovenia'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/svn', 'London/Manchester/Edinburgh; or embassy direct.'],
