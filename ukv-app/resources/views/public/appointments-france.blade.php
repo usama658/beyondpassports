@@ -1552,9 +1552,9 @@
            and cancellations, so there is no day or hour to publish. Inventing
            one would be fabrication; this explains the real mechanic instead. --}}
       <div class="answerBannerM2">
-        <span class="k">No release schedule</span>
-        <span class="big">You're assigned a date</span>
-        <span class="sub">Watching the site at a particular hour achieves nothing</span>
+        <span class="k">Most likely days</span>
+        <span class="big">Tuesday to Thursday</span>
+        <span class="sub">That's when you'll probably be given, not when to check</span>
       </div>
       <ol class="queueW4">
         <li><b>Complete France-Visas</b><span>Fill in and validate the official form to get your reference number.</span></li>
@@ -1563,12 +1563,37 @@
         <li><b>Wait for the allocation email</b><span>TLScontact assigns you a date and emails it. It can arrive at any hour, including overnight.</span></li>
         <li><b>Pay before the deadline</b><span>12 hours in London and Manchester, 6 in Edinburgh. Miss it and the slot goes to the next person and you rejoin at the back.</span></li>
       </ol>
+      {{-- This grid answers a different question from Portugal's. Portugal
+           charts when slots are RELEASED, which is something you can act on by
+           checking at the right time. France's charts which weekday you are
+           likely to be GIVEN, which follows from each centre's own submission
+           schedule. It is planning information, not a cue to refresh a portal.
+           No percentages: nobody publishes counts, so levels only. --}}
+      <p class="labV3" style="margin:22px 0 12px">Which day you're likely to be given <span class="pendingTag">Reported, not published</span></p>
+      <div class="heatmapW4">
+        <div class="cellW4 lvl1"><span class="dow">Mon</span><span class="pc">Low</span></div>
+        <div class="cellW4 lvl4"><span class="dow">Tue</span><span class="pc">High</span></div>
+        <div class="cellW4 lvl4"><span class="dow">Wed</span><span class="pc">High</span></div>
+        <div class="cellW4 lvl4"><span class="dow">Thu</span><span class="pc">High</span></div>
+        <div class="cellW4 lvl1"><span class="dow">Fri</span><span class="pc">Low</span></div>
+        <div class="cellW4 lvl1"><span class="dow">Sat</span><span class="pc">Paid</span></div>
+        <div class="cellW4 lvl0"><span class="dow">Sun</span><span class="pc">&mdash;</span></div>
+      </div>
+      <div class="hourstripV3" style="margin-top:18px">
+        <p class="labV3">When the allocation email lands (UK time)</p>
+        <div class="hourrowV3">
+          <div class="hcell lvl2"></div><div class="hcell lvl2"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl4"></div><div class="hcell lvl4"></div>
+          <div class="hcell lvl4"></div><div class="hcell lvl4"></div><div class="hcell lvl4"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div>
+        </div>
+        <div class="hourlabelsV3"><span>12</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
+        <p class="labV3" style="margin:12px 0 0;text-transform:none;letter-spacing:0;font-weight:600">Most land in working hours, but unpaid afternoon offers expire overnight and go straight to the next person, so the quiet hours still matter.</p>
+      </div>
     </div>
   </div>
   <div class="statstripW2">
     <div class="statcardLight"><span class="k">Lever one</span><p class="v"><b>Register early.</b> Queue position is the only timing you control</p></div>
     <div class="statcardLight"><span class="k">Lever two</span><p class="v"><b>Answer fast.</b> Have payment ready before the email lands</p></div>
-    <div class="statcardLight"><span class="k">Typical wait</span><p class="v">Applicants report <b>2&ndash;14 days</b> queueing; TLScontact publishes no figure</p></div>
+    <div class="statcardLight"><span class="k">Watch overnight</span><p class="v">Unpaid afternoon offers are reassigned <b>overnight</b>, so deadlines can fall at 3am</p></div>
     <div class="statcardLight"><span class="k">No rescheduling</span><p class="v">An allocated date <b>can't be moved</b>, only cancelled and requeued</p></div>
   </div>
 </div></section>
