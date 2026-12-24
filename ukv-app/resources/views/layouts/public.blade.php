@@ -22,11 +22,12 @@
   $__ogDesc  = trim($__env->yieldContent('description')) ?: 'Independent UK team that prepares and checks your travel visa or eVisa application before you go abroad. Clear fixed service fees, fast handling, every step tracked. Not a government website.';
   $__ogImg   = trim($__env->yieldContent('ogImage')) ?: asset('images/og-default.jpg').'?v='.(@filemtime(public_path('images/og-default.jpg')) ?: '1');
   $__ogUrl   = trim($__env->yieldContent('canonical')) ?: url()->current();
+  $__ogImgAlt = trim($__env->yieldContent('ogImageAlt')) ?: $__ogTitle;
 @endphp
 <title>{{ $__ogTitle }}</title>
 <meta name="description" content="{{ $__ogDesc }}">
 <link rel="canonical" href="{{ $__ogUrl }}">
-{{-- Open Graph / Twitter (defaults; pages override via @section('title'|'description'|'ogImage'|'canonical'|'ogType')) --}}
+{{-- Open Graph / Twitter (defaults; pages override via @section('title'|'description'|'ogImage'|'ogImageAlt'|'canonical'|'ogType')) --}}
 <meta property="og:site_name" content="Beyond Passports">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="@yield('ogType', 'website')">
@@ -34,12 +35,24 @@
 <meta property="og:description" content="{{ $__ogDesc }}">
 <meta property="og:url" content="{{ $__ogUrl }}">
 <meta property="og:image" content="{{ $__ogImg }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+{{-- og:image:width/height deliberately NOT emitted. They were hardcoded to
+     1200x630 for every page, but the destination images this layout actually
+     serves are 800x520 (ratio 1.54, not 1.90), so every page was declaring
+     dimensions that did not match the bytes. Crawlers read the real size from
+     the file; declaring nothing is correct, declaring the wrong numbers makes
+     cards letterbox or get rejected. If a true 1200x630 share image is ever
+     produced, re-add these two tags with the real figures at the same time. --}}
+<meta property="og:image:alt" content="{{ $__ogImgAlt }}">
 <meta name="twitter:card" content="summary_large_image">
+{{-- The handle's at-sign is written as the HTML entity on purpose. Blade's
+     statement pass reads a bare at-sign followed by a word as a directive, and
+     that has already broken compilation once on this codebase (the JSON-LD
+     at-keys). HTML decodes the entity, so crawlers still read the real handle. --}}
+<meta name="twitter:site" content="&#64;bpschengenvisa">
 <meta name="twitter:title" content="{{ $__ogTitle }}">
 <meta name="twitter:description" content="{{ $__ogDesc }}">
 <meta name="twitter:image" content="{{ $__ogImg }}">
+<meta name="twitter:image:alt" content="{{ $__ogImgAlt }}">
 {{-- Perf: preload the two font weights that render above the fold (400 body, 800 headings)
      so text paint doesn't wait on CSS parse -> font discovery. Other weights load on demand. --}}
 <link rel="preload" href="{{ asset('fonts/outfit-400.woff2') }}" as="font" type="font/woff2" crossorigin>

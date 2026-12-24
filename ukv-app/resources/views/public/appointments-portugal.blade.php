@@ -16,6 +16,7 @@
 @section('title', 'Find the Earliest Portugal Appointments | Schengen Visa from UK')
 @section('description', "Find the earliest Portugal Schengen visa appointments from the UK. Live slot checks across London, Manchester and Edinburgh, from £49.")
 @section('ogImage', asset('assets/img/destinations/portugal.jpg'))
+@section('ogImageAlt', 'Belem Tower on the Tagus in Lisbon, Portugal')
 
 @push('head')
 {{-- The section CSS below is fenced (see the directive on the next line):
