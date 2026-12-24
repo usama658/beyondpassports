@@ -1321,14 +1321,14 @@
         </svg>
         <img class="hero-rect-img" src="https://beyondpassports.co.uk/assets/img/destinations/france.jpg" alt="France destination photo">
         <div class="heroPillFF2">
-          <span class="ringwrap"><img src="https://flagcdn.com/w80/pt.png" alt="France flag"></span>
+          <span class="ringwrap"><img src="https://flagcdn.com/w80/fr.png" alt="France flag"></span>
           <div class="txt"><b>France</b><span>Schengen Visa Appointment</span></div>
         </div>
       </div>
     </div>
     <div class="formrow">
-      <div class="fieldc"><label>Nationality</label><select id="natSelect"></select></div>
-      <div class="fieldc"><label>UK status</label><select id="statusSelect"></select></div>
+      <div class="fieldc"><label>Nationality</label><select id="natSelect" data-native></select></div>
+      <div class="fieldc"><label>UK status</label><select id="statusSelect" data-native></select></div>
       <div class="fieldc"><label>Phone</label>
         <div class="pc-combo" data-pc data-pc-default="GB">
           <button type="button" class="pc-btn" data-pc-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="Select country dialling code">
