@@ -1260,7 +1260,9 @@
 @endpush
 
 @section('content')
-@php($__a = asset('assets/appointments/portugal') . '/')
+{{-- Shared across every country hub: the document photos and trust logos are
+     the same Schengen set regardless of destination. --}}
+@php($__a = asset('assets/appointments/shared') . '/')
 <nav class="bcrumb" aria-label="Breadcrumb"><div class="wrap">
   <ol>
     <li><a href="/">Home</a></li>
