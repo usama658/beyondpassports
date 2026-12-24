@@ -1354,7 +1354,7 @@
     <div class="statstrip" id="heroStatstrip">
       <div class="statcard"><span class="k">Spain jurisdiction</span><p class="v"><b>Strict.</b> Your address decides your centre, and applying outside it means being turned away</p></div>
       <div class="statcard"><span class="k">How slots are released</span><p class="v">In <b>monthly batches</b>, not a daily drip, so most of a month's slots appear at once</p></div>
-      <div class="statcard"><span class="k">Paid at the centre</span><p class="v"><b>&pound;79</b> adult visa fee, plus BLS's own &pound;14.85 service charge</p></div>
+      <div class="statcard"><span class="k">Spain refusal rate</span><p class="v"><b>6.1%</b> of UK applications refused in 2025, 8,138 across the three centres</p></div>
     </div>
     <div class="statDots" id="heroStatDots"><span class="on"></span><span></span><span></span></div>
   </div></div>
@@ -1626,7 +1626,7 @@
     <a class="btn btn--ghost" href="https://wa.me/447882747584" target="_blank" rel="noopener">Ask about discounts &rarr;</a>
   </div>
   <div class="pricenote" style="background:#f7fafb;border:1px solid var(--paper-edge);border-left:3px solid var(--gold);border-radius:8px;padding:16px 20px;margin-top:30px;font-size:14px;color:#3a4b55;max-width:900px;margin-left:auto;margin-right:auto">
-    <p style="margin:0"><strong style="color:var(--navy)">Our service fee is always separate from the government visa fee</strong> (typically £60–£80, paid directly to the consulate). Refused? 100% of your service fee back, or a free next application, your choice. No guarantee of a decision.</p>
+    <p style="margin:0"><strong style="color:var(--navy)">Our service fee is always separate from the government visa fee</strong> (£79 for an adult, £39.50 for a child aged 6 to 11, free under 6, plus BLS's £14.85 service charge). Refused? 100% of your service fee back, or a free next application, your choice. No guarantee of a decision.</p>
   </div>
 </div></section>
 
