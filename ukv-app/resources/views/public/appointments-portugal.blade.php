@@ -1427,7 +1427,7 @@
     <div class="colLeftHH6">
       <p class="eyebrow">Documents &middot; Portugal</p>
       <h2>What we actually check before you apply</h2>
-      <p class="lede">A literal deck, each card stays mostly visible, with depth read through blur and dimming instead of fading away.</p>
+      <p class="lede">We'll make sure everything's submitted in the right order.</p>
       <div class="sidebarBase">
         <div class="sbRow">
           <div class="ringcol">
