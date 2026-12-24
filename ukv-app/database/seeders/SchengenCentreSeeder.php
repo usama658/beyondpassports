@@ -7,6 +7,7 @@ namespace Database\Seeders;
 use App\Enums\SupplyNodeType;
 use App\Models\Destination;
 use App\Models\SupplyNode;
+use App\Support\SchengenCentres;
 use Illuminate\Database\Seeder;
 
 /**
@@ -59,10 +60,28 @@ class SchengenCentreSeeder extends Seeder
         $nodes = 0;
 
         foreach ($destinations as $destination) {
-            $cityKeys = self::PER_COUNTRY[$destination->slug] ?? self::DEFAULT_CITIES;
+            // Real per-centre detail where a hub page has established it, keyed by city.
+            $known = [];
+            foreach (SchengenCentres::centres($destination->slug) as $c) {
+                $known[strtolower($c['city'])] = $c;
+            }
+
+            // Countries with a hub page define their own centre list, and that list is what
+            // the page shows visitors, so it wins. PER_COUNTRY stays as the override for
+            // countries researched but not yet built; DEFAULT_CITIES catches the rest.
+            $cityKeys = $known !== []
+                ? array_keys($known)
+                : (self::PER_COUNTRY[$destination->slug] ?? self::DEFAULT_CITIES);
 
             foreach ($cityKeys as $cityKey) {
                 [$city, $lat, $lng, $postcode] = self::CITIES[$cityKey];
+
+                // Prefer the researched street address and real postcode over the city-centre
+                // approximation. The approximation stays as the fallback, and lat/lng are left
+                // alone either way: those are still city-centre points, not geocoded centres,
+                // so SlotService's nearest-centre ranking is approximate by design.
+                $address = $known[$cityKey]['address'] ?? null;
+                $postcode = $known[$cityKey]['postcode'] ?? $postcode;
 
                 // London keeps the canonical key; other cities are suffixed.
                 $nodeKey = $cityKey === 'london'
@@ -77,7 +96,7 @@ class SchengenCentreSeeder extends Seeder
                         'is_global' => false,
                         // EN DASH (–) between country name and city, not a hyphen.
                         'name' => $destination->name.' visa application centre – '.$city,
-                        'address' => null,
+                        'address' => $address,
                         'postcode' => $postcode,
                         'lat' => $lat,
                         'lng' => $lng,

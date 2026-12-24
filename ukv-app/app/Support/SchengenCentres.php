@@ -1,0 +1,158 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Support;
+
+/**
+ * Single source of truth for Schengen application-centre facts.
+ *
+ * Two kinds of data live here, and they used to live in two places that drifted apart:
+ *
+ *  - OPERATORS: who runs the UK visa application centres for each destination, the live
+ *    booking URL, and a short ops note. Previously a private const inside
+ *    SchengenPortalSeeder, so nothing outside the seeder could read it.
+ *  - CENTRES: the per-centre detail a visitor actually needs. Real street address, opening
+ *    hours, Google rating, and which UK regions that centre is allowed to serve. This was
+ *    hardcoded separately into each appointment hub Blade view, which is why the database
+ *    ended up holding city-centre placeholders (address null, postcode WC2N 5DU) while the
+ *    pages held the real thing.
+ *
+ * Both seeders and the appointment hub pages now read from here, so a correction lands in
+ * one place instead of four. CENTRES is only populated for countries with a hub page built;
+ * every other country falls back to the city list in SchengenCentreSeeder.
+ *
+ * Ratings are Google review scores captured when the page was built. They drift, so treat
+ * them as a snapshot and re-pull rather than assuming they are current.
+ */
+final class SchengenCentres
+{
+    /** @var array<string, array{0:string,1:string,2:string}> slug => [operator, bookingUrl, note] */
+    public const OPERATORS = [
+        'austria'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/aut', 'London/Manchester/Edinburgh.'],
+        'belgium'       => ['TLScontact', 'https://visas-be.tlscontact.com/visa/gb', 'London + Edinburgh.'],
+        'bulgaria'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/bgr', 'Long-stay D lodged at embassy. Slot scarcity reported.'],
+        'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'VFS sole partner. Slots open ~15th monthly.'],
+        'czechia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/cze', 'London/Manchester/Edinburgh.'],
+        'denmark'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/dnk', 'Long UK processing (45-80d).'],
+        'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/est/en/gbr', 'London/Manchester/Edinburgh.'],
+        'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'London/Manchester/Edinburgh.'],
+        'france'        => ['TLScontact', 'https://visas-fr.tlscontact.com/visa/gb', 'Apply france-visas.gouv.fr first. London = Wandsworth.'],
+        'germany'       => ['TLScontact', 'https://visas-de.tlscontact.com/en-us', 'NOT VFS. Waiting list from 01.06.2026.'],
+        'greece'        => ['Global Visa Center World (GVCW)', 'https://uk-gr.gvcworld.eu/en', 'NOT VFS/TLS. Centre by postcode.'],
+        'hungary'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hun', 'Centre allocated by UK postcode.'],
+        'iceland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/isl', 'Pre-register visa.government.is; decided by Iceland embassy.'],
+        'italy'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/ita', 'London + Manchester.'],
+        'latvia'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/lva/', 'London/Manchester/Edinburgh.'],
+        'liechtenstein' => ['VFS Global (via Switzerland)', 'https://visa.vfsglobal.com/che/en/gbr/', 'Represented by Switzerland. Swiss switched TLS->VFS Jul 2025.'],
+        'lithuania'     => ['VFS Global', 'https://www.vfsglobal.com/lithuania/uk/', 'London/Manchester/Edinburgh/Cardiff.'],
+        'luxembourg'    => ['Embassy direct', 'https://londres.mae.lu/en/service_citoyens/visa-immigration.html', 'No VFS/TLS. Book by email, appointment only.'],
+        'malta'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/mlt/book-an-appointment', 'Book directly.'],
+        'netherlands'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nld/book-an-appointment', 'London/Manchester/Edinburgh/Birmingham.'],
+        'norway'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nor/book-an-appointment', 'Apply UDI online first, then biometrics at VFS.'],
+        'poland'        => ['Embassy direct (e-Konsulat)', 'https://secure.e-konsulat.gov.pl/', 'NOT VFS. London consulate closed 13-31 Aug 2026.'],
+        'portugal'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/prt/', 'Slots released weekly (Thu).'],
+        'romania'       => ['Embassy direct (eViza)', 'https://eviza.mae.ro/', 'NOT VFS. Online eViza then consulate appointment.'],
+        'slovakia'      => ['Embassy direct', 'https://ezov.mzv.sk', 'NOT outsourced. e-application then email for appointment.'],
+        'slovenia'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/svn', 'London/Manchester/Edinburgh; or embassy direct.'],
+        'spain'         => ['BLS International', 'https://uk.blsspainvisa.com/london/', 'Sole partner since Oct 2023. London/Manchester/Edinburgh. Strict jurisdiction, no cross-centre lodging.'],
+        'sweden'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/swe/', 'London + Edinburgh. EUR20 VFS fee.'],
+        // Switzerland moved TLScontact -> VFS in Jul 2025 (the docblock above already said
+        // so; this row had not been updated to match). Confirmed VFS and sweepable on
+        // 2026-10-03. Liechtenstein is represented by Switzerland and shares this VAC.
+        'switzerland'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/che', 'London/Manchester/Edinburgh. Shared VAC with Liechtenstein.'],
+    ];
+
+    /**
+     * Per-centre detail for destinations with an appointment hub page.
+     *
+     * Ratings are strings, not floats, so the exact figure shown survives: 3.0 as a float
+     * echoes as "3" and 2.29 rounds under number_format(.., 1). The displayed score has to
+     * match the source it was taken from.
+     *
+     * @var array<string, list<array{city:string,address:string,postcode:?string,hours:string,rating:?string,reviews:?int,coversLabel:string,covers:string,note:?string,flag:?string}>>
+     */
+    public const CENTRES = [
+        // VFS Global. Regional split, and Edinburgh's files route through Manchester, which
+        // is the one thing here that costs an applicant time. Edinburgh has no Google score
+        // we could verify, so it shows "No score" rather than a borrowed number.
+        'portugal' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;1pm', 'rating' => '3.1', 'reviews' => 2800,
+                'coversLabel' => '5 regions', 'covers' => 'Greater London, East/South East/South West England, Channel Islands',
+                'note' => '✓ Also hosts Wednesday morning walk-in sessions (new since Nov 2026)', 'flag' => null],
+            ['city' => 'Manchester', 'address' => 'Manchester, UK', 'postcode' => null,
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;5:30pm', 'rating' => '2.29', 'reviews' => 2164,
+                'coversLabel' => '7 regions', 'covers' => 'Midlands, North East/West England, Yorkshire, Wales, Scotland, Northern Ireland',
+                'note' => '✓ Main hub for northern/Welsh/NI jurisdictions', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => 'Edinburgh, UK', 'postcode' => null,
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;5pm', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Shared jurisdiction', 'covers' => 'Same Scotland/NI jurisdiction as Manchester',
+                'note' => '⚠ Files route via Manchester, not London, adding ~2 days to processing', 'flag' => 'gotcha'],
+        ],
+
+        // TLScontact. France sets no consular area inside the UK, so all three are open to
+        // everyone and none is flagged. What differs is the Saturday add-on and Edinburgh's
+        // shorter payment window after the allocation email.
+        'france' => [
+            ['city' => 'London', 'address' => '18 Ryeland Boulevard, Ram Quarter, Wandsworth, London SW18 1UN', 'postcode' => 'SW18 1UN',
+                'hours' => 'Mon&ndash;Fri 7:30am&ndash;3:30pm', 'rating' => '3.5', 'reviews' => 8521,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No assigned region, pick whichever centre suits you',
+                'note' => '✓ Saturdays 9:30am&ndash;1:30pm, but only on TLScontact\'s paid £60 Prime Time add-on', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '1 Portland Street, Manchester M1 3BE', 'postcode' => 'M1 3BE',
+                'hours' => 'Mon&ndash;Fri 7:30am&ndash;4pm', 'rating' => '3.8', 'reviews' => 2485,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No assigned region, pick whichever centre suits you',
+                'note' => '✓ Saturdays 8:30am&ndash;3pm, also on the paid £60 Prime Time add-on', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => 'Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DR', 'postcode' => 'EH3 9DR',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '4.1', 'reviews' => 1026,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No assigned region, pick whichever centre suits you',
+                'note' => '✓ Shorter payment window here: 6 hours to confirm, not 12', 'flag' => null],
+        ],
+
+        // BLS International. The consular split is Spanish law (Real Decreto, 5 April 2019),
+        // not operator policy, so applying outside your own area means being turned away.
+        'spain' => [
+            ['city' => 'London', 'address' => '20 St Andrew Street, London EC4A 3AG', 'postcode' => 'EC4A 3AG',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;1:30pm', 'rating' => '2.7', 'reviews' => 1894,
+                'coversLabel' => 'Southern UK', 'covers' => 'Greater London and the City, southern England, East Anglia, South West, Channel Islands, Gibraltar, UK Overseas Territories',
+                'note' => '✓ The only centre where you can collect your passport in person instead of paying for courier return', 'flag' => null],
+            ['city' => 'Manchester', 'address' => 'Unit 1, 205 Chapel Street, Salford M3 5PF', 'postcode' => 'M3 5PF',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;1:30pm', 'rating' => '3.0', 'reviews' => 1345,
+                'coversLabel' => 'Midlands, North and Wales', 'covers' => 'Wales, Isle of Man, North West, Yorkshire, East and West Midlands',
+                'note' => '⚠ Bring a compliant photo. A retake on site is charged at £10, and passport return is by courier only (£29.99)', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => '6 Dock Place, Suite 1A, Edinburgh EH6 6LU', 'postcode' => 'EH6 6LU',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;12:30pm', 'rating' => '3.2', 'reviews' => 265,
+                'coversLabel' => 'Scotland, NI and the North East', 'covers' => 'All of Scotland, Northern Ireland, Cumbria, Durham, Northumberland, Tyne &amp; Wear, Tees Valley',
+                'note' => '⚠ Shortest submission window of the three, closing at 12:30pm, and passport return is by courier only (£29.99)', 'flag' => 'gotcha'],
+        ],
+    ];
+
+    /** Operator name for a destination, or null if we have no row for it. */
+    public static function operator(string $slug): ?string
+    {
+        return self::OPERATORS[$slug][0] ?? null;
+    }
+
+    /** Live booking URL for a destination, or null. */
+    public static function bookingUrl(string $slug): ?string
+    {
+        return self::OPERATORS[$slug][1] ?? null;
+    }
+
+    /**
+     * Centres for a destination, in display order. Empty when the country has no hub page
+     * built yet, which callers should treat as "fall back to the generic city list".
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function centres(string $slug): array
+    {
+        return self::CENTRES[$slug] ?? [];
+    }
+
+    /** City keys for a destination, for the centre seeder. Empty when none are defined. */
+    public static function cityKeys(string $slug): array
+    {
+        return array_map(static fn (array $c): string => strtolower($c['city']), self::centres($slug));
+    }
+}

@@ -1385,34 +1385,7 @@
       <p class="lede">Three BLS centres handle UK applicants, and unlike most Schengen countries you do not get to pick. Your address decides your centre, and the split is written into Spanish law. Here's the walkthrough, start to finish.</p>
       <a class="btn" href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20need%20Spain%20appointment." target="_blank" rel="noopener">I need Spain appointment →</a>
     </div>
-    <div class="s2TabsM2" id="s2TabsM2">
-      <button class="tab on" data-s2m2tab="0" type="button">London</button>
-      <button class="tab" data-s2m2tab="1" type="button">Manchester</button>
-      <button class="tab gotcha" data-s2m2tab="2" type="button">Edinburgh ⚠</button>
-    </div>
-    <div class="centregridN3">
-      <div class="cardN3">
-        <div class="cnrow"><p class="cn">London</p><span class="rate"><span class="st">&#9733;</span> 2.7 <small>(1,894)</small></span></div>
-        <p class="chrs">Mon&ndash;Fri 8:30am&ndash;1:30pm</p>
-        <p class="addr">20 St Andrew Street, London EC4A 3AG</p>
-        <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>Southern UK</b><span>Greater London and the City, southern England, East Anglia, South West, Channel Islands, Gibraltar, UK Overseas Territories</span></span></div>
-        <p class="note">✓ The only centre where you can collect your passport in person instead of paying for courier return</p>
-      </div>
-      <div class="cardN3">
-        <div class="cnrow"><p class="cn">Manchester</p><span class="rate"><span class="st">&#9733;</span> 3.0 <small>(1,345)</small></span></div>
-        <p class="chrs">Mon&ndash;Fri 8:30am&ndash;1:30pm</p>
-        <p class="addr">Unit 1, 205 Chapel Street, Salford M3 5PF</p>
-        <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>Midlands, North and Wales</b><span>Wales, Isle of Man, North West, Yorkshire, East and West Midlands</span></span></div>
-        <p class="note">⚠ Bring a compliant photo. A retake on site is charged at &pound;10, and passport return is by courier only (&pound;29.99)</p>
-      </div>
-      <div class="cardN3 gotcha">
-        <div class="cnrow"><p class="cn">Edinburgh</p><span class="rate"><span class="st">&#9733;</span> 3.2 <small>(265)</small></span></div>
-        <p class="chrs">Mon&ndash;Fri 8:30am&ndash;12:30pm</p>
-        <p class="addr">6 Dock Place, Suite 1A, Edinburgh EH6 6LU</p>
-        <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>Scotland, NI and the North East</b><span>All of Scotland, Northern Ireland, Cumbria, Durham, Northumberland, Tyne &amp; Wear, Tees Valley</span></span></div>
-        <p class="note">⚠ Shortest submission window of the three, closing at 12:30pm, and passport return is by courier only (&pound;29.99)</p>
-      </div>
-    </div>
+    @include('partials.appointment-centres', ['slug' => 'spain'])
   </div>
 
   <div class="railrowF5">

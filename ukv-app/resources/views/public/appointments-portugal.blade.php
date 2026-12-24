@@ -1375,34 +1375,7 @@
       <p class="lede">Three VFS centres handle UK applicants, each covering different regions, and one is locked into a routing rule that adds time. Here's the walkthrough, start to finish.</p>
       <a class="btn" href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20need%20Portugal%20appointment." target="_blank" rel="noopener">I need Portugal appointment →</a>
     </div>
-    <div class="s2TabsM2" id="s2TabsM2">
-      <button class="tab on" data-s2m2tab="0" type="button">London</button>
-      <button class="tab" data-s2m2tab="1" type="button">Manchester</button>
-      <button class="tab gotcha" data-s2m2tab="2" type="button">Edinburgh ⚠</button>
-    </div>
-    <div class="centregridN3">
-      <div class="cardN3">
-        <div class="cnrow"><p class="cn">London</p><span class="rate"><span class="st">&#9733;</span> 3.1 <small>(2,800)</small></span></div>
-        <p class="chrs">Mon&ndash;Fri 8:30am&ndash;1pm</p>
-        <p class="addr">66 Wilson Street, London EC2A 2BT</p>
-        <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>5 regions</b><span>Greater London, East/South East/South West England, Channel Islands</span></span></div>
-        <p class="note">✓ Also hosts Wednesday morning walk-in sessions (new since Nov 2026)</p>
-      </div>
-      <div class="cardN3">
-        <div class="cnrow"><p class="cn">Manchester</p><span class="rate"><span class="st">&#9733;</span> 2.29 <small>(2,164)</small></span></div>
-        <p class="chrs">Mon&ndash;Fri 8:30am&ndash;5:30pm</p>
-        <p class="addr">Manchester, UK</p>
-        <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>7 regions</b><span>Midlands, North East/West England, Yorkshire, Wales, Scotland, Northern Ireland</span></span></div>
-        <p class="note">✓ Main hub for northern/Welsh/NI jurisdictions</p>
-      </div>
-      <div class="cardN3 gotcha">
-        <div class="cnrow"><p class="cn">Edinburgh</p><span class="rate none">No score</span></div>
-        <p class="chrs">Mon&ndash;Fri 8:30am&ndash;5pm</p>
-        <p class="addr">Edinburgh, UK</p>
-        <div class="covrowN3"><span class="ic">🗺</span><span class="txt"><b>Shared jurisdiction</b><span>Same Scotland/NI jurisdiction as Manchester</span></span></div>
-        <p class="note">⚠ Files route via Manchester, not London, adding ~2 days to processing</p>
-      </div>
-    </div>
+    @include('partials.appointment-centres', ['slug' => 'portugal'])
   </div>
 
   <div class="railrowF5">
