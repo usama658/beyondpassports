@@ -1259,28 +1259,6 @@
   .miniDisc .mOnly{display:inline}
 }
 
-/* ===== Section 5, France only: the queue mechanic replaces Portugal's
-   day/hour heatmap. Scoped to .queueW4 so none of the heatmap rules above are
-   disturbed, they simply go unused on this page. ===== */
-.queueW4{counter-reset:qstep;list-style:none;margin:16px 0 0;padding:0}
-.queueW4 li{counter-increment:qstep;position:relative;padding:0 0 0 38px;margin-bottom:14px}
-.queueW4 li:last-child{margin-bottom:0}
-.queueW4 li::before{content:counter(qstep);position:absolute;left:0;top:1px;
-  width:26px;height:26px;border-radius:50%;background:var(--cta);color:#fff;
-  font:800 12px var(--body);display:flex;align-items:center;justify-content:center}
-.queueW4 li b{display:block;font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:2px}
-.queueW4 li span{display:block;font-size:12.5px;line-height:1.5;color:var(--muted)}
-@media(max-width:900px){
-  .queueW4{margin-top:14px}
-  .queueW4 li{padding-left:34px;margin-bottom:12px}
-  .queueW4 li::before{width:23px;height:23px;font-size:11px}
-  .queueW4 li b{font-size:13px}
-  .queueW4 li span{font-size:12px}
-}
-@media(max-width:640px){
-  .queueW4 li b{font-size:12.5px}
-  .queueW4 li span{font-size:11.5px}
-}
 </style>
 @endverbatim
 @endpush
@@ -1556,13 +1534,6 @@
         <span class="big">Tuesday to Thursday</span>
         <span class="sub">That's when you'll probably be given, not when to check</span>
       </div>
-      <ol class="queueW4">
-        <li><b>Complete France-Visas</b><span>Fill in and validate the official form to get your reference number.</span></li>
-        <li><b>Register with TLScontact</b><span>Create an account and pick any of the three centres. No region rule applies.</span></li>
-        <li><b>Enter the queue</b><span>Once your registration validates you join an automated queue. No calendar, no visible dates.</span></li>
-        <li><b>Wait for the allocation email</b><span>TLScontact assigns you a date and emails it. It can arrive at any hour, including overnight.</span></li>
-        <li><b>Pay before the deadline</b><span>12 hours in London and Manchester, 6 in Edinburgh. Miss it and the slot goes to the next person and you rejoin at the back.</span></li>
-      </ol>
       {{-- This grid answers a different question from Portugal's. Portugal
            charts when slots are RELEASED, which is something you can act on by
            checking at the right time. France's charts which weekday you are
@@ -1796,10 +1767,10 @@ document.getElementById('statusSelect').innerHTML = STATUSES.map(function(s){ re
 })();
 
 var STEPS = [
-  {st:"Check eligibility", sd:"Confirm you need a Schengen visa and which jurisdiction centre applies to your UK address."},
-  {st:"Apply within window", sd:"Book up to 6 months ahead, no later than 15 calendar days before you travel."},
-  {st:"Secure your slot", sd:"Watch for releases daily; London's Wednesday walk-ins are an extra route if you qualify."},
-  {st:"Appointment Day", sd:"Submit biometrics and documents at the correct TLScontact centre for your region."},
+  {st:"Complete France-Visas", sd:"Fill in and validate the official form to get your reference number."},
+  {st:"Register with TLScontact", sd:"Create an account and pick any of the three centres. No region rule applies."},
+  {st:"Enter the queue", sd:"You join an automated queue. No calendar, no visible dates, no day worth watching."},
+  {st:"Allocation email", sd:"A date is assigned and emailed. Pay within 12 hours, 6 in Edinburgh, or it passes on."},
   {st:"Processing", sd:"Standard decisions take around 15 calendar days from the appointment date."},
   {st:"Outcome", sd:"Collect your passport or await delivery once the consulate has decided."},
 ];
