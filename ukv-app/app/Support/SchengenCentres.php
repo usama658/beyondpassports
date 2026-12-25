@@ -39,7 +39,10 @@ final class SchengenCentres
         'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'London/Manchester/Edinburgh.'],
         'france'        => ['TLScontact', 'https://visas-fr.tlscontact.com/visa/gb', 'Apply france-visas.gouv.fr first. London = Wandsworth.'],
         'germany'       => ['TLScontact', 'https://visas-de.tlscontact.com/en-us', 'NOT VFS. Waiting list from 01.06.2026.'],
-        'greece'        => ['Global Visa Center World (GVCW)', 'https://uk-gr.gvcworld.eu/en', 'NOT VFS/TLS. Centre by postcode.'],
+        // Corrected 2026-12-26: no published postcode list exists. GVCW states only a soft
+        // "apply based on your residence address" guideline, closer to France's free-choice
+        // model than Spain's strict regional one. The old "centre by postcode" note was wrong.
+        'greece'        => ['Global Visa Center World (GVCW)', 'https://uk-gr.gvcworld.eu/en', 'NOT VFS/TLS. Soft residence guideline, no postcode lock, free choice in practice.'],
         'hungary'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hun', 'Centre allocated by UK postcode.'],
         'iceland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/isl', 'Pre-register visa.government.is; decided by Iceland embassy.'],
         // Three centres, not two: London (relocated 23 Jun 2025 to a dedicated Italy-only
