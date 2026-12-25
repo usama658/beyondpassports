@@ -21,7 +21,8 @@
   <button class="tab{{ $i === 0 ? ' on' : '' }}{{ ($c['flag'] ?? null) === 'gotcha' ? ' gotcha' : '' }}" data-s2m2tab="{{ $i }}" type="button">{{ $c['city'] }}{!! ($c['flag'] ?? null) === 'gotcha' ? ' &#9888;' : '' !!}</button>
   @endforeach
 </div>
-<div class="centregridN3">
+{{-- Four centres need a four-column grid above 1100px; the per-page rule is repeat(3). --}}
+<div class="centregridN3{{ count($__centres) === 4 ? ' centregridN3--four' : '' }}">
   @foreach ($__centres as $c)
   <div class="cardN3{{ ($c['flag'] ?? null) === 'gotcha' ? ' gotcha' : '' }}">
     <div class="cnrow"><p class="cn">{{ $c['city'] }}</p>@if ($c['rating'] !== null)<span class="rate"><span class="st">&#9733;</span> {{ $c['rating'] }} <small>({{ number_format((int) $c['reviews']) }})</small></span>@else<span class="rate none">No score</span>@endif</div>

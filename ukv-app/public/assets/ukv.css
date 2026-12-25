@@ -512,3 +512,18 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}
 .bcrumb a:hover{color:#fff;text-decoration:underline}
 .bcrumb li > span{color:rgba(255,255,255,.62)}
 .bcrumb [aria-current="page"]{color:#fff}
+
+/* ===== Four-centre countries ==========================================
+   Most destinations have three UK application centres and the per-page grid
+   is written as repeat(3,1fr). The Netherlands has four (it adds Birmingham),
+   which leaves a lone card on a second row above 1100px. Below that the page
+   rules already cope: 901-1100 is repeat(2,1fr) so four sit 2x2, 641-900
+   stacks them, and <=640 switches to one-card-at-a-time tabs.
+
+   Two classes deep on purpose. The page styles load from @stack('head'),
+   which comes after this file, so a single-class rule here would lose on
+   source order at equal specificity. Only grid-template-columns is touched,
+   so the display switches in those narrower bands still apply. */
+@media (min-width:1101px){
+  .centregridN3.centregridN3--four{grid-template-columns:repeat(4,1fr)}
+}

@@ -168,6 +168,30 @@ final class SchengenCentres
                 'note' => '⚠ Add 2 to 3 working days for the courier leg to London. Collection 2pm to 4pm', 'flag' => null],
         ],
 
+        // VFS Global, and the only four-centre country here: it adds Birmingham. Two things
+        // separate it from the rest. There is no catchment at all, so any UK resident may use
+        // whichever centre suits them, and unlike Spain that choice is worth making, because
+        // the three outside London add courier transit. Ratings are the shared buildings'
+        // again, matching Portugal's London and Italy's Manchester and Edinburgh.
+        'netherlands' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
+                'note' => '✓ The fastest of the four: no courier leg, and collection runs 4pm to 5:30pm', 'flag' => null],
+            ['city' => 'Birmingham', 'address' => '2nd Floor, 5–14 South Road, Smethwick B67 7BN', 'postcode' => 'B67 7BN',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.6', 'reviews' => 2136,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
+                'note' => '✓ Moved here from Augusta Street in July 2026, so older guides list the wrong address', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
+                'note' => '✓ Reportedly less competition for slots here than London. Collection 3pm to 4:30pm', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
+                'note' => '✓ Quietest of the four for slots. Collection 3pm to 4:30pm', 'flag' => null],
+        ],
+
         // BLS International. The consular split is Spanish law (Real Decreto, 5 April 2019),
         // not operator policy, so applying outside your own area means being turned away.
         'spain' => [
