@@ -60,6 +60,11 @@
 .bcrumb li + li::before{content:'/';color:rgba(255,255,255,.3);padding:0 8px}
 .bcrumb a{color:rgba(255,255,255,.62);text-decoration:none}
 .bcrumb a:hover{color:#fff;text-decoration:underline}
+/* An unlinked crumb (a country whose production page does not exist yet) is a bare
+   <span>, so it matched neither rule below and inherited dark ink on the navy bar,
+   i.e. invisible. Give it the same colour a linked crumb has. The aria-current rule
+   that follows is more specific, so the final crumb still renders full white. */
+.bcrumb li > span{color:rgba(255,255,255,.62)}
 .bcrumb [aria-current="page"]{color:#fff}
 
 /* padding-top:0 kills the site's generic 72px section spacing so the ribbon
