@@ -30,7 +30,7 @@
 @extends('layouts.public')
 
 @section('title', 'Find the Earliest Netherlands Appointments | Schengen Visa from UK')
-@section('description', "Find the earliest Netherlands Schengen visa appointments from the UK. Live slot checks across London, Manchester and Edinburgh, from £49.")
+@section('description', "Find the earliest Netherlands Schengen visa appointments from the UK. Live slot checks across London, Birmingham, Manchester and Edinburgh, from £49.")
 @section('ogImage', asset('assets/img/destinations/netherlands.jpg'))
 @section('ogImageAlt', "Amsterdam's canal ring from the air, the Netherlands")
 
@@ -1342,7 +1342,7 @@
       <a class="hrs-btn" href="#" id="hrsLink" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.2.5.2.5.4.1.1.1.8-.2 1.4z"/></svg>Open now</a>
     </div>
     <div class="statstrip" id="heroStatstrip">
-      <div class="statcard"><span class="k">Netherlands refusal rate</span><p class="v"><b>1.0%</b> of UK applications refused in 2025, the lowest of any Schengen country here</p></div>
+      <div class="statcard"><span class="k">Netherlands refusal rate</span><p class="v"><b>1.0%</b> of UK applications refused in 2025, the lowest here, against 17.7% worldwide</p></div>
       <div class="statcard"><span class="k">Which centre</span><p class="v"><b>Your choice.</b> No catchment area, but the three outside London add courier days</p></div>
       <div class="statcard"><span class="k">If slots run out</span><p class="v">You join a <b>waitlist</b>, then race back to the calendar when the email lands</p></div>
     </div>
