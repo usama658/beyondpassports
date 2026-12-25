@@ -144,7 +144,9 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 7:30am&ndash;4pm', 'rating' => '3.8', 'reviews' => 2485,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No assigned region, pick whichever centre suits you',
                 'note' => '✓ Saturdays 8:30am&ndash;3pm, also on the paid £60 Prime Time add-on', 'flag' => null],
-            ['city' => 'Edinburgh', 'address' => 'Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DR', 'postcode' => 'EH3 9DR',
+            // Postcode corrected: Argyle House is EH3 9DS, not EH3 9DR, confirmed independently
+            // across multiple commercial-property listings for the building itself.
+            ['city' => 'Edinburgh', 'address' => 'Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DS', 'postcode' => 'EH3 9DS',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '4.1', 'reviews' => 1026,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No assigned region, pick whichever centre suits you',
                 'note' => '✓ Shorter payment window here: 6 hours to confirm, not 12', 'flag' => null],
