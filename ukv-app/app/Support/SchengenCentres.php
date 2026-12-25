@@ -136,7 +136,7 @@ final class SchengenCentres
             ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;3:30pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Edinburgh district', 'covers' => 'Collects only. Your file is couriered to London, which decides it',
-                'note' => '⚠ Add 2 to 3 working days for the courier leg to London. Collection 2pm to 4pm', 'flag' => 'gotcha'],
+                'note' => '⚠ Add 2 to 3 working days for the courier leg to London. Collection 2pm to 4pm', 'flag' => null],
         ],
 
         // BLS International. The consular split is Spanish law (Real Decreto, 5 April 2019),
@@ -153,7 +153,7 @@ final class SchengenCentres
             ['city' => 'Edinburgh', 'address' => '6 Dock Place, Suite 1A, Edinburgh EH6 6LU', 'postcode' => 'EH6 6LU',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;12:30pm', 'rating' => '3.2', 'reviews' => 265,
                 'coversLabel' => 'Scotland, NI and the North East', 'covers' => 'All of Scotland, Northern Ireland, Cumbria, Durham, Northumberland, Tyne &amp; Wear, Tees Valley',
-                'note' => '⚠ Shortest submission window of the three, closing at 12:30pm, and passport return is by courier only (£29.99)', 'flag' => 'gotcha'],
+                'note' => '⚠ Shortest submission window of the three, closing at 12:30pm, and passport return is by courier only (£29.99)', 'flag' => null],
         ],
     ];
 
