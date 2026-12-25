@@ -205,6 +205,19 @@ final class SchengenCentres
 
         // BLS International. The consular split is Spanish law (Real Decreto, 5 April 2019),
         // not operator policy, so applying outside your own area means being turned away.
+        //
+        // Checked 2026-12-26 for the fault that broke all three Portugal centres, where an
+        // address named the visa centre and the rating beside it named the consulate. All
+        // three clear: the consulates are at 20 Draycott Place (London), 70 Spring Gardens
+        // (Manchester) and 63 North Castle Street (Edinburgh), none of them these buildings.
+        //
+        // The ratings themselves are unverified rather than verified. Nothing found beat
+        // them, but nothing corroborated them either: the aggregator that cleanly confirmed
+        // France's London figure returned a smaller, conflicting sample here. Spain is the
+        // hardest set to confirm because BLS uses its own buildings, so unlike the shared
+        // VFS hubs there is no second country's listing to cross-check against. Treat a
+        // future challenger the same way: replace these only for a figure whose star
+        // breakdown sums to its own review count, which is the test France's 3.9 passed.
         'spain' => [
             ['city' => 'London', 'address' => '20 St Andrew Street, London EC4A 3AG', 'postcode' => 'EC4A 3AG',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;1:30pm', 'rating' => '2.7', 'reviews' => 1894,
