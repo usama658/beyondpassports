@@ -84,8 +84,15 @@ final class SchengenCentres
         // is the one thing here that costs an applicant time. Edinburgh has no Google score
         // we could verify, so it shows "No score" rather than a borrowed number.
         'portugal' => [
+            // 3.6 is the VFS centre at 66 Wilson Street, which is the address shown and the
+            // place an applicant actually attends. The 3.1 (2,848) this used to carry belongs
+            // to the Consulate General at 3 Portland Place, a different building doing a
+            // different job: passports, citizen cards and civil registry for Portuguese
+            // nationals, not Schengen visa submission. Rating and address have to name the
+            // same place. (The Embassy at 11 Belgrave Square is a third listing, 1.8 (312),
+            // and is not where anyone applies either.)
             ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
-                'hours' => 'Mon&ndash;Fri 8:30am&ndash;1pm', 'rating' => '3.1', 'reviews' => 2800,
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;1pm', 'rating' => '3.6', 'reviews' => 4706,
                 'coversLabel' => '5 regions', 'covers' => 'Greater London, East/South East/South West England, Channel Islands',
                 'note' => '✓ Also hosts Wednesday morning walk-in sessions (new since Nov 2026)', 'flag' => null],
             ['city' => 'Manchester', 'address' => 'Manchester, UK', 'postcode' => null,
