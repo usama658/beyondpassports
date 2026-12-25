@@ -131,8 +131,13 @@ final class SchengenCentres
         // everyone and none is flagged. What differs is the Saturday add-on and Edinburgh's
         // shorter payment window after the allocation email.
         'france' => [
+            // 3.9/3,748 corroborated independently across multiple aggregators (Chamber of
+            // Commerce UK's breakdown sums to exactly 3,748, individual reviews attributed
+            // "on Google"). A rival 3.5/8,521 figure turned up nowhere independently and
+            // doesn't survive the same check Portugal's Manchester rating needed: pick the
+            // corroborated number, don't trust the confident-sounding unsourced one.
             ['city' => 'London', 'address' => '18 Ryeland Boulevard, Ram Quarter, Wandsworth, London SW18 1UN', 'postcode' => 'SW18 1UN',
-                'hours' => 'Mon&ndash;Fri 7:30am&ndash;3:30pm', 'rating' => '3.5', 'reviews' => 8521,
+                'hours' => 'Mon&ndash;Fri 7:30am&ndash;3:30pm', 'rating' => '3.9', 'reviews' => 3748,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No assigned region, pick whichever centre suits you',
                 'note' => '✓ Saturdays 9:30am&ndash;1:30pm, but only on TLScontact\'s paid £60 Prime Time add-on', 'flag' => null],
             ['city' => 'Manchester', 'address' => '1 Portland Street, Manchester M1 3BE', 'postcode' => 'M1 3BE',
