@@ -491,3 +491,24 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}
 @media (max-width:900px){
   .tr-hero .tr-form{margin-left:-24px;margin-right:-24px;border-radius:0;border-left:0;border-right:0}
 }
+
+/* ===== Appointment hub breadcrumb =====================================
+   Shared by partials/breadcrumbs.blade.php. Lived in three per-page copies
+   before; identical in Portugal and France, and Spain had diverged by one
+   rule. Global so a fix lands once.
+
+   The li > span rule matters: a crumb with no page to link to yet renders as
+   a bare span, which matched neither the anchor nor the aria-current rule and
+   so inherited dark ink on the navy bar, i.e. was invisible. aria-current is
+   more specific and still wins for the final crumb. */
+.bcrumb{background:var(--navy)}
+.bcrumb ol{list-style:none;margin:0;padding:9px 0;display:flex;align-items:center;
+  white-space:nowrap;overflow-x:auto;scrollbar-width:none;
+  font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.bcrumb ol::-webkit-scrollbar{display:none}
+.bcrumb li{display:flex;align-items:center}
+.bcrumb li + li::before{content:'/';color:rgba(255,255,255,.3);padding:0 8px}
+.bcrumb a{color:rgba(255,255,255,.62);text-decoration:none}
+.bcrumb a:hover{color:#fff;text-decoration:underline}
+.bcrumb li > span{color:rgba(255,255,255,.62)}
+.bcrumb [aria-current="page"]{color:#fff}

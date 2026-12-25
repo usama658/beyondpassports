@@ -44,16 +44,7 @@
    the header and the hero, set in the mono face in small caps so it reads as a
    path rather than prose. Same at every width - the trail never wraps to two
    lines; below ~420px it scrolls sideways instead. ===== */
-.bcrumb{background:var(--navy)}
-.bcrumb ol{list-style:none;margin:0;padding:9px 0;display:flex;align-items:center;
-  white-space:nowrap;overflow-x:auto;scrollbar-width:none;
-  font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.bcrumb ol::-webkit-scrollbar{display:none}
-.bcrumb li{display:flex;align-items:center}
-.bcrumb li + li::before{content:'/';color:rgba(255,255,255,.3);padding:0 8px}
-.bcrumb a{color:rgba(255,255,255,.62);text-decoration:none}
-.bcrumb a:hover{color:#fff;text-decoration:underline}
-.bcrumb [aria-current="page"]{color:#fff}
+/* .bcrumb now lives in ukv.css, shared with partials/breadcrumbs.blade.php. */
 
 /* padding-top:0 kills the site's generic 72px section spacing so the ribbon
    sits flush under the breadcrumb; the hero's own .body keeps its 44px. */
@@ -1264,14 +1255,7 @@
 {{-- Shared across every country hub: the document photos and trust logos are
      the same Schengen set regardless of destination. --}}
 @php($__a = asset('assets/appointments/shared') . '/')
-<nav class="bcrumb" aria-label="Breadcrumb"><div class="wrap">
-  <ol>
-    <li><a href="/">Home</a></li>
-    <li><a href="/schengen-visa">Schengen visa</a></li>
-    <li><a href="/schengen-appointments-uk/portugal/">Portugal</a></li>
-    <li><span aria-current="page">Appointments</span></li>
-  </ol>
-</div></nav>
+@include('partials.breadcrumbs', ['crumbs' => [['name' => 'Home', 'url' => '/'], ['name' => 'Schengen visa', 'url' => '/schengen-visa'], ['name' => 'Portugal', 'url' => null], ['name' => 'Appointments', 'url' => null]]])
 
 <main id="main">
 
@@ -2501,66 +2485,13 @@ if(document.readyState!=='loading') initStatCarouselDots(); else document.addEve
   window.syncOpenGraph = syncOpenGraph;
 })();
 
-/* ===== BreadcrumbList structured data, generated from the breadcrumb nav ===
-   Read straight off the .bcrumb trail so the markup stays the single source
-   of truth. Relative hrefs are resolved against the CANONICAL's origin, not
-   location.origin, so the emitted URLs are the production ones even when the
-   page is served from a local preview host. The final crumb is the current
-   page and correctly omits "item", per schema.org. */
-(function(){
-  // Schema.org context/type keys start with an at-sign, and an at-sign followed
-  // by a word in a Blade template is read as a directive. Building those keys
-  // from a char code keeps the emitted JSON-LD byte-identical while leaving
-  // nothing in the source for Blade to parse.
-  var AT = String.fromCharCode(64);
-  function buildBreadcrumbSchema(){
-    var nav = document.querySelector('.bcrumb');
-    var existing = document.getElementById('breadcrumbSchema');
-    if (!nav) { if (existing) existing.remove(); return; }
-
-    var canonical = document.querySelector('link[rel="canonical"]');
-    var base;
-    try { base = canonical ? new URL(canonical.href).origin : location.origin; }
-    catch (e) { base = location.origin; }
-
-    var items = [].slice.call(nav.querySelectorAll('li'));
-    var list = [];
-    items.forEach(function(li, idx){
-      var name = li.textContent.replace(/\s+/g, ' ').trim();
-      if (!name) return;
-      var entry = { [AT + 'type']: 'ListItem', position: list.length + 1, name: name };
-      var a = li.querySelector('a[href]');
-      var isLast = idx === items.length - 1;
-      // The current page carries no "item"; every ancestor does.
-      if (a && !isLast) {
-        try { entry.item = new URL(a.getAttribute('href'), base).href; } catch (e) {}
-      }
-      list.push(entry);
-    });
-    if (!list.length) { if (existing) existing.remove(); return; }
-
-    var json = JSON.stringify({
-      [AT + 'context']: 'https://schema.org',
-      [AT + 'type']: 'BreadcrumbList',
-      itemListElement: list
-    }).replace(/</g, '\\u003c');
-
-    var el = existing || document.createElement('script');
-    el.type = 'application/ld+json';
-    el.id = 'breadcrumbSchema';
-    el.textContent = json;
-    if (!existing) document.head.appendChild(el);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', buildBreadcrumbSchema);
-  } else {
-    buildBreadcrumbSchema();
-  }
-  window.buildBreadcrumbSchema = buildBreadcrumbSchema;
-})();
+/* BreadcrumbList is emitted server-side by partials/breadcrumbs.blade.php now.
+   It used to be rebuilt here from the rendered nav, which meant any crawler that
+   does not run JavaScript saw no breadcrumb at all. */
 
 (function(){
-  // Separate IIFE from the breadcrumb builder, so this needs its own copy.
+  // Schema.org keys start with an at-sign, and an at-sign followed by a word is
+  // read as a directive by Blade, so the keys are built from a char code instead.
   var AT = String.fromCharCode(64);
   function buildFaqSchema(){
     var panel = document.querySelector('.tr-faqpanel');
