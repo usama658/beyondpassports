@@ -1264,7 +1264,8 @@
 @php($__a = asset('assets/appointments/shared') . '/')
 @include('partials.breadcrumbs', ['crumbs' => [['name' => 'Home', 'url' => '/'], ['name' => 'Schengen visa', 'url' => '/schengen-visa'], ['name' => 'Spain', 'url' => null], ['name' => 'Appointments', 'url' => null]]])
 
-<main id="main">
+{{-- No <main> here: layouts.public already wraps @yield('content') in one, and a
+     second nested main with the same id is invalid HTML and a duplicate landmark. --}}
 
 <!-- ===================== SECTION 1: HERO (E2, locked) ===================== -->
 <section class="apt-hero-c" id="appt-hero">
@@ -1648,7 +1649,6 @@
     </div>
   </div>
 </div></section>
-</main>
 
 {{-- The layout exposes no scripts stack, so the page's own scripts stay with
      its markup, after the content they drive. --}}
