@@ -80,9 +80,20 @@ final class SchengenCentres
      * @var array<string, list<array{city:string,address:string,postcode:?string,hours:string,rating:?string,reviews:?int,coversLabel:string,covers:string,note:?string,flag:?string}>>
      */
     public const CENTRES = [
-        // VFS Global. Regional split, and Edinburgh's files route through Manchester, which
-        // is the one thing here that costs an applicant time. Edinburgh has no Google score
-        // we could verify, so it shows "No score" rather than a borrowed number.
+        // VFS Global, using the shared joint centres: 66 Wilson Street in London, Ardwick in
+        // Manchester, Leith in Edinburgh. All three are the same buildings Italy and the
+        // Netherlands use, which is why the ratings here match theirs.
+        //
+        // All three figures were wrong until 2026-12-25 and every one failed the same way:
+        // the address field and the rating named different places. London carried the
+        // Consulate General's score, Manchester carried something matching neither the centre
+        // nor the consulate, and Edinburgh had no score because its address was the literal
+        // string "Edinburgh, UK". If an address here is not a real street address, assume
+        // whatever sits beside it is unverified too.
+        //
+        // OPEN: the Edinburgh card still says files route via Manchester. A later source says
+        // Edinburgh couriers to London and adds 2 to 5 working days. Not changed yet, because
+        // that routing claim also appears in the hero stat and an FAQ answer on the live page.
         'portugal' => [
             // 3.6 is the VFS centre at 66 Wilson Street, which is the address shown and the
             // place an applicant actually attends. The 3.1 (2,848) this used to carry belongs
@@ -95,12 +106,20 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;1pm', 'rating' => '3.6', 'reviews' => 4706,
                 'coversLabel' => '5 regions', 'covers' => 'Greater London, East/South East/South West England, Channel Islands',
                 'note' => '✓ Also hosts Wednesday morning walk-in sessions (new since Nov 2026)', 'flag' => null],
-            ['city' => 'Manchester', 'address' => 'Manchester, UK', 'postcode' => null,
-                'hours' => 'Mon&ndash;Fri 8:30am&ndash;5:30pm', 'rating' => '2.29', 'reviews' => 2164,
+            // Shared VFS joint centre in Ardwick, the same building Italy and the Netherlands
+            // use. The old 2.29 (2,164) matched neither real facility: not this centre, and
+            // not the Portuguese Consulate-General at 1 Portland Street (3.6, 721). It was
+            // almost certainly scraped against the "Manchester, UK" placeholder that sat in
+            // the address field. Submission runs to noon even though the building closes later.
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;12pm', 'rating' => '3.5', 'reviews' => 2439,
                 'coversLabel' => '7 regions', 'covers' => 'Midlands, North East/West England, Yorkshire, Wales, Scotland, Northern Ireland',
                 'note' => '✓ Main hub for northern/Welsh/NI jurisdictions', 'flag' => null],
-            ['city' => 'Edinburgh', 'address' => 'Edinburgh, UK', 'postcode' => null,
-                'hours' => 'Mon&ndash;Fri 8:30am&ndash;5pm', 'rating' => null, 'reviews' => null,
+            // Same shared VFS hub in Leith that Italy and the Netherlands use, not the
+            // separate Indian visa centre on Ponton Street. It had no score because the
+            // address was a "Edinburgh, UK" placeholder with nothing to match against.
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;12pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Shared jurisdiction', 'covers' => 'Same Scotland/NI jurisdiction as Manchester',
                 'note' => '⚠ Files route via Manchester, not London, adding ~2 days to processing', 'flag' => 'gotcha'],
         ],
@@ -137,7 +156,7 @@ final class SchengenCentres
                 'covers' => 'Decides every UK application, including those lodged in Manchester and Edinburgh',
                 'note' => '✓ Dedicated Italy-only centre since June 2025, not the shared VFS hub. Passport collection 4pm to 5:30pm', 'flag' => null],
             ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
-                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3:30pm', 'rating' => '3.5', 'reviews' => 2438,
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3:30pm', 'rating' => '3.5', 'reviews' => 2439,
                 'coversLabel' => 'Manchester district', 'covers' => 'Collects only. Your file is couriered to London, which decides it',
                 'note' => '⚠ Add 2 to 3 working days for the courier leg to London. Collection 2pm to 4pm', 'flag' => null],
             ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
