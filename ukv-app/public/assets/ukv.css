@@ -523,7 +523,13 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}
    Two classes deep on purpose. The page styles load from @stack('head'),
    which comes after this file, so a single-class rule here would lose on
    source order at equal specificity. Only grid-template-columns is touched,
-   so the display switches in those narrower bands still apply. */
+   so the display switches in those narrower bands still apply.
+
+   minmax(0,1fr), not 1fr: a bare 1fr is minmax(auto,1fr), so a column cannot
+   shrink below its content's minimum width. At three columns there is enough
+   room for that never to bite, but at four the long street addresses start
+   pushing the columns apart (measured 167/198/198/183 instead of four equal).
+   minmax(0,...) lets them shrink and the four come out even. */
 @media (min-width:1101px){
-  .centregridN3.centregridN3--four{grid-template-columns:repeat(4,1fr)}
+  .centregridN3.centregridN3--four{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
