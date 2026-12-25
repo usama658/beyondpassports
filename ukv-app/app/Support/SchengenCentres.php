@@ -116,6 +116,27 @@ final class SchengenCentres
                 'note' => '✓ Shorter payment window here: 6 hours to confirm, not 12', 'flag' => null],
         ],
 
+        // VFS Global again, but not Portugal's setup. Two things are Italy's alone. London is
+        // a dedicated Italy-only centre (relocated 23 Jun 2025), which is why its rating sits
+        // so far above the other two: Manchester and Edinburgh are shared multi-country hubs
+        // whose scores reflect every embassy in the building, not Italy's own service. And
+        // only London decides: the other two collect and courier, costing 2 to 3 days.
+        'italy' => [
+            ['city' => 'London', 'address' => 'Ground Floor, 8&ndash;20 Pocock Street, London SE1 0BW', 'postcode' => 'SE1 0BW',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;5:30pm', 'rating' => '4.5', 'reviews' => 212,
+                'coversLabel' => 'London district, and the only deciding post',
+                'covers' => 'Decides every UK application, including those lodged in Manchester and Edinburgh',
+                'note' => '✓ Dedicated Italy-only centre since June 2025, not the shared VFS hub. Passport collection 4pm to 5:30pm', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3:30pm', 'rating' => '3.5', 'reviews' => 2438,
+                'coversLabel' => 'Manchester district', 'covers' => 'Collects only. Your file is couriered to London, which decides it',
+                'note' => '⚠ Add 2 to 3 working days for the courier leg to London. Collection 2pm to 4pm', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3:30pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Edinburgh district', 'covers' => 'Collects only. Your file is couriered to London, which decides it',
+                'note' => '⚠ Add 2 to 3 working days for the courier leg to London. Collection 2pm to 4pm', 'flag' => 'gotcha'],
+        ],
+
         // BLS International. The consular split is Spanish law (Real Decreto, 5 April 2019),
         // not operator policy, so applying outside your own area means being turned away.
         'spain' => [
