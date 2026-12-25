@@ -1600,7 +1600,7 @@
     <a class="btn btn--ghost" href="https://wa.me/447882747584" target="_blank" rel="noopener">Ask about discounts &rarr;</a>
   </div>
   <div class="pricenote" style="background:#f7fafb;border:1px solid var(--paper-edge);border-left:3px solid var(--gold);border-radius:8px;padding:16px 20px;margin-top:30px;font-size:14px;color:#3a4b55;max-width:900px;margin-left:auto;margin-right:auto">
-    <p style="margin:0"><strong style="color:var(--navy)">Our service fee is always separate from the government visa fee</strong> (typically £60–£80, paid directly to the consulate). Refused? 100% of your service fee back, or a free next application, your choice. No guarantee of a decision.</p>
+    <p style="margin:0"><strong style="color:var(--navy)">Our service fee is always separate from the government visa fee</strong> (Portugal's consular fee is set in euros: €90 for an adult, €45 for a child aged 6 to 11, free under 6. It is charged in sterling at a rate the consulate resets each quarter, and VFS adds its own service fee on top). Refused? 100% of your service fee back, or a free next application, your choice. No guarantee of a decision.</p>
   </div>
 </div></section>
 
