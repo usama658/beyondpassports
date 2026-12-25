@@ -122,7 +122,9 @@ final class SchengenCentres
         // whose scores reflect every embassy in the building, not Italy's own service. And
         // only London decides: the other two collect and courier, costing 2 to 3 days.
         'italy' => [
-            ['city' => 'London', 'address' => 'Ground Floor, 8&ndash;20 Pocock Street, London SE1 0BW', 'postcode' => 'SE1 0BW',
+            // Literal en dash, not an entity: addresses are printed escaped (they are data,
+            // not markup), so an &ndash; here would render as the eight characters it is.
+            ['city' => 'London', 'address' => 'Ground Floor, 8–20 Pocock Street, London SE1 0BW', 'postcode' => 'SE1 0BW',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;5:30pm', 'rating' => '4.5', 'reviews' => 212,
                 'coversLabel' => 'London district, and the only deciding post',
                 'covers' => 'Decides every UK application, including those lodged in Manchester and Edinburgh',
