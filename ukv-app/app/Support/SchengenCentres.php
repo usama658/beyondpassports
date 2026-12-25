@@ -91,9 +91,12 @@ final class SchengenCentres
         // string "Edinburgh, UK". If an address here is not a real street address, assume
         // whatever sits beside it is unverified too.
         //
-        // OPEN: the Edinburgh card still says files route via Manchester. A later source says
-        // Edinburgh couriers to London and adds 2 to 5 working days. Not changed yet, because
-        // that routing claim also appears in the hero stat and an FAQ answer on the live page.
+        // Edinburgh really does route via Manchester, not London, and the ~2 day figure is
+        // right. Portugal is the exception among the four: it splits the UK between TWO
+        // deciding consulates, London and Manchester, and Edinburgh sits under Manchester's
+        // (Scotland, Northern Ireland, the North, much of the Midlands). Italy and the
+        // Netherlands centralise on a single post, so the instinct to "correct" Portugal to
+        // London is wrong and was checked and rejected on 2026-12-25.
         'portugal' => [
             // 3.6 is the VFS centre at 66 Wilson Street, which is the address shown and the
             // place an applicant actually attends. The 3.1 (2,848) this used to carry belongs
