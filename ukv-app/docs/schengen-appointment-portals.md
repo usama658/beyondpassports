@@ -30,7 +30,7 @@ Stored in-app on each centre (`SupplyNode.contact` = URL, `.notes` = operator) v
 | Greece | **GVCW** (Global Visa Center World) | https://uk-gr.gvcworld.eu/en | NOT VFS/TLS; centre by postcode |
 | Hungary | VFS Global | https://visa.vfsglobal.com/gbr/en/hun | Centre by UK postcode |
 | Iceland | VFS Global | https://visa.vfsglobal.com/gbr/en/isl | Pre-register visa.government.is |
-| Italy | VFS Global | https://visa.vfsglobal.com/gbr/en/ita | London + Manchester |
+| Italy | VFS Global | https://visa.vfsglobal.com/gbr/en/ita | London/Manchester/Edinburgh; London is the only deciding post, MAN/EDI couriered (+2-3 days) |
 | Latvia | VFS Global | https://visa.vfsglobal.com/gbr/en/lva/ | London/Manchester/Edinburgh |
 | Liechtenstein | VFS Global (via Switzerland) | https://visa.vfsglobal.com/che/en/gbr/ | Represented by Switzerland |
 | Lithuania | VFS Global | https://www.vfsglobal.com/lithuania/uk/ | London/Manchester/Edinburgh/Cardiff |

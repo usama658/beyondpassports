@@ -42,7 +42,11 @@ final class SchengenCentres
         'greece'        => ['Global Visa Center World (GVCW)', 'https://uk-gr.gvcworld.eu/en', 'NOT VFS/TLS. Centre by postcode.'],
         'hungary'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hun', 'Centre allocated by UK postcode.'],
         'iceland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/isl', 'Pre-register visa.government.is; decided by Iceland embassy.'],
-        'italy'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/ita', 'London + Manchester.'],
+        // Three centres, not two: London (relocated 23 Jun 2025 to a dedicated Italy-only
+        // office at 8-20 Pocock St, NOT the shared 66 Wilson Street hub Portugal uses),
+        // Manchester and Edinburgh. All three only collect; every file is couriered to the
+        // Consulate General in London, which is the sole deciding post.
+        'italy'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/ita', 'London/Manchester/Edinburgh. London decides all 3; MAN/EDI couriered, +2-3 days.'],
         'latvia'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/lva/', 'London/Manchester/Edinburgh.'],
         'liechtenstein' => ['VFS Global (via Switzerland)', 'https://visa.vfsglobal.com/che/en/gbr/', 'Represented by Switzerland. Swiss switched TLS->VFS Jul 2025.'],
         'lithuania'     => ['VFS Global', 'https://www.vfsglobal.com/lithuania/uk/', 'London/Manchester/Edinburgh/Cardiff.'],
