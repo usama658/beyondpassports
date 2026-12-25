@@ -186,6 +186,10 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
                 'note' => '✓ Reportedly less competition for slots here than London. Collection 3pm to 4:30pm', 'flag' => null],
+            // 2pm, not 2:30. The building's general visa intake sometimes runs to 14:30, but
+            // VFS's Dutch desk in Leith lists 08:30 to 14:00, and that is the counter this
+            // applicant is attending. Quoting the later time would send someone at 14:15 to a
+            // closed desk. Birmingham and Manchester really are 14:30; London is 16:00.
             ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
