@@ -217,13 +217,20 @@ final class SchengenCentres
         // They carry the gotcha flag so the warning renders red, the same treatment
         // Portugal's Edinburgh card uses.
         //
-        // No ratings on any of the three. The figures found for Bouverie Street and Portland
-        // Place were uncorroborated, and the only cross-check was a different platform with a
-        // sample of 49, which is the kind of weak challenger we have declined before. "No
-        // score" is the honest output, as it was for Portugal's Edinburgh before it was found.
+        // London's 3.1 (1,915) is the Consular Section's own Google listing at 10 Bouverie
+        // Street, confirmed 2026-12-26: the listing names the consular section, the address
+        // matches the one published here, and the role matches too. That is the test that
+        // caught Portugal, where an address and a rating named different buildings.
+        //
+        // A second pin sits at the same address on 3.4 (78). Not used: same building, far
+        // smaller sample, and mixing two pins for one place is how the Greece sub-pinproblem
+        // started. The 2.0 (642) on Portland Place is real but stays off the card, because a
+        // score on a "do not come here" card invites it to be read as an option being
+        // compared. Its own reviews say much of that 2.0 comes from applicants who went to
+        // the wrong building, which is the warning this card exists to prevent.
         'poland' => [
             ['city' => 'London', 'address' => 'Consular Section, 10 Bouverie Street, London EC4Y 8AX', 'postcode' => 'EC4Y 8AX',
-                'hours' => 'By appointment only', 'rating' => null, 'reviews' => null,
+                'hours' => 'By appointment only', 'rating' => '3.1', 'reviews' => 1915,
                 'coversLabel' => 'The whole UK', 'covers' => 'One consulate for every UK applicant. No regional split and nothing to choose between',
                 'note' => '✓ Visas, biometrics and passport return all happen here, and the consul who takes your file is the one who decides it', 'flag' => null],
             ['city' => 'Portland Place', 'address' => 'Embassy of Poland, 47 Portland Place, London W1B 1JH', 'postcode' => 'W1B 1JH',
