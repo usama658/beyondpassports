@@ -16,12 +16,20 @@
   Both UK buildings are shared hubs Iceland also uses, so the ratings come from
   the register in SchengenCentres.
 
-  Norway is the first TWO-centre country here. Manchester does not take Norway
-  applications, so the three-centre instinct that fits most VFS countries would
-  have sent Mancunian applicants to a counter that will not serve them. Two
-  cards in the page's repeat(3) grid left a hole where the third sat, so this
-  build added a centregridN3--two modifier beside the existing --four. Both
-  resolve to the same 2-up rule; three-centre countries get neither.
+  Norway has only TWO bookable centres, the first country here with fewer than
+  three. Manchester does not take Norway applications, so the three-centre
+  instinct that fits most VFS countries would have sent Mancunian applicants to
+  a counter that will not serve them. Manchester is on the page anyway, as a
+  display-only warning card in the Poland style, because the building is the
+  shared VFS hub five other countries here use and that is exactly why someone
+  in Manchester assumes it serves them too.
+
+  That has a layout consequence worth recording. This build added a
+  centregridN3--two modifier, because two cards in the page's repeat(3) grid sat
+  at a third width each with a hole where the third belonged. The warning card
+  then made three rows, so Norway renders on the plain repeat(3) layout and does
+  not use the modifier it prompted. The modifier is still correct and still
+  needed by the next genuinely two-card country.
 
   Two things are Norway's own. The money leaves earlier: UDI's own portal takes
   the whole EUR90 government fee upfront and issues a DUF case number before VFS
@@ -1372,7 +1380,7 @@
     </div>
     <div class="statstrip" id="heroStatstrip">
       <div class="statcard"><span class="k">Norway refusal rate</span><p class="v"><b>18.8%</b> of UK applications refused in 2025, nearly double the 10.6% Schengen-wide UK average</p></div>
-      <div class="statcard"><span class="k">Which centre</span><p class="v"><b>Two only.</b> London or Edinburgh. Manchester does not take Norway applications</p></div>
+      <div class="statcard"><span class="k">Which centre</span><p class="v"><b>London or Edinburgh.</b> Manchester is a real VFS centre but takes no Norway applications</p></div>
       <div class="statcard"><span class="k">Who can refuse you</span><p class="v">London may approve, but only <b>UDI in Oslo</b> can refuse a file</p></div>
     </div>
     <div class="statDots" id="heroStatDots"><span class="on"></span><span></span><span></span></div>
@@ -1401,7 +1409,7 @@
     <div class="colLeftN3">
       <p class="eyebrow">Centres &amp; process &middot; Norway</p>
       <h2>How appointment booking works for Norway</h2>
-      <p class="lede">Two VFS centres take UK applications, London and Edinburgh, and either will take yours wherever you live. Manchester does not, which catches people out. Before either will book you, Norway's own UDI portal has to have your form and the &euro;90 government fee. Here's the walkthrough, start to finish.</p>
+      <p class="lede">Only two VFS centres take UK applications, London and Edinburgh, and either will take yours wherever you live. Manchester is listed below because it is a real VFS centre that handles other countries and turns Norway applicants away, which is the mistake worth not making. Before either of the two will book you, Norway's own UDI portal has to have your form and the &euro;90 government fee. Here's the walkthrough, start to finish.</p>
       <a class="btn" href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20need%20Norway%20appointment." target="_blank" rel="noopener">I need Norway appointment →</a>
     </div>
     @include('partials.appointment-centres', ['slug' => 'norway'])

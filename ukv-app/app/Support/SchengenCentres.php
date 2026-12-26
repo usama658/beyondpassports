@@ -294,10 +294,17 @@ final class SchengenCentres
                 'note' => '✓ Opened 1 April 2026, so guides written before then send Welsh applicants to London', 'flag' => null],
         ],
 
-        // VFS Global, and the first TWO-centre country built here. Manchester does not take
-        // Norway applications, so the three-centre instinct that fits most VFS countries is
-        // wrong and would send Mancunian applicants to a counter that will not serve them.
-        // Both buildings are shared hubs, so the ratings come from the register above.
+        // VFS Global, and the first country here with only TWO bookable centres. Manchester
+        // does not take Norway applications, so the three-centre instinct that fits most VFS
+        // countries is wrong and would send Mancunian applicants to a counter that will not
+        // serve them. Both bookable buildings are shared hubs, so the ratings come from the
+        // register above.
+        //
+        // Manchester is still listed, as a display-only warning card. Three rows therefore
+        // render but only two are bookable, and because the grid modifier keys off row count
+        // Norway lands on the plain repeat(3) layout rather than the centregridN3--two added
+        // alongside this build. That modifier is still correct and still needed by the next
+        // genuinely two-card country; Norway simply stopped being one.
         //
         // Norway and Iceland are parties to the SAME 1999 Schengen Association Agreement, not
         // two separate treaties, so the legal shape matches: Visa Code in full, a two-tier
@@ -318,6 +325,20 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, either centre will take your file',
                 'note' => '✓ No courier leg, and the Embassy that can approve your file is in the same city', 'flag' => null],
+            // Display-only warning card, the same device Poland uses for the places applicants
+            // wrongly turn up at. The building is real and busy, it is the shared VFS hub at
+            // 50 Devonshire Street North that five other countries here use, which is exactly
+            // why a Norway applicant in Manchester assumes it serves them. It does not.
+            //
+            // node => false keeps it out of SchengenCentreSeeder, so no bookable SupplyNode is
+            // created for it. Rating is deliberately null even though this building has a
+            // verified 3.5 (2,439) in the register above: a star score on a card that says you
+            // will be turned away reads as a recommendation. Poland's two cards do the same.
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => null,
+                'hours' => 'No Norway counter', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Not for Norway', 'covers' => 'A real VFS centre, but it handles other countries only. Norway is not one of them',
+                'note' => '⚠ Do not book or turn up here for Norway. The nearest centres that will take your file are London and Edinburgh',
+                'flag' => 'gotcha', 'node' => false],
             ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, either centre will take your file',
