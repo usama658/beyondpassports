@@ -1372,7 +1372,7 @@
     <div class="colLeftN3">
       <p class="eyebrow">Centres &amp; process &middot; Netherlands</p>
       <h2>How appointment booking works for Netherlands</h2>
-      <p class="lede">Four VFS centres take UK applications and you may use any of them, wherever you live. That choice is worth making: the three outside London add courier days. Here's the walkthrough, start to finish.</p>
+      <p class="lede">Four VFS centres take UK applications, weekdays only, and you may use any of them wherever you live. That choice is worth making: the three outside London add courier days. Here's the walkthrough, start to finish.</p>
       <a class="btn" href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20need%20Netherlands%20appointment." target="_blank" rel="noopener">I need Netherlands appointment →</a>
     </div>
     @include('partials.appointment-centres', ['slug' => 'netherlands'])
@@ -1498,8 +1498,8 @@
         <div class="cellW4 lvl4"><span class="dow">Wed</span><span class="pc">Best</span></div>
         <div class="cellW4 lvl4"><span class="dow">Thu</span><span class="pc">Best</span></div>
         <div class="cellW4 lvl2"><span class="dow">Fri</span><span class="pc">Open</span></div>
-        <div class="cellW4 lvl0"><span class="dow">Sat</span><span class="pc">Rare</span></div>
-        <div class="cellW4 lvl0"><span class="dow">Sun</span><span class="pc">Rare</span></div>
+        <div class="cellW4 lvl0"><span class="dow">Sat</span><span class="pc">Closed</span></div>
+        <div class="cellW4 lvl0"><span class="dow">Sun</span><span class="pc">Closed</span></div>
       </div>
       <div class="hourstripV3" style="margin-top:16px">
         <p class="labV3">Through the day, by hour (UK time) <span class="pendingTag">Applicants report</span></p>
