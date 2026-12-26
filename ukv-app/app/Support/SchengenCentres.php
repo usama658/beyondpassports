@@ -223,7 +223,7 @@ final class SchengenCentres
         // caught Portugal, where an address and a rating named different buildings.
         //
         // A second pin sits at the same address on 3.4 (78). Not used: same building, far
-        // smaller sample, and mixing two pins for one place is how the Greece sub-pinproblem
+        // smaller sample, and mixing two pins for one place is how the Greece sub-pin problem
         // started. The 2.0 (642) on Portland Place is real but stays off the card, because a
         // score on a "do not come here" card invites it to be read as an option being
         // compared. Its own reviews say much of that 2.0 comes from applicants who went to
