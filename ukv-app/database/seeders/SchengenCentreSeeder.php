@@ -61,8 +61,17 @@ class SchengenCentreSeeder extends Seeder
 
         foreach ($destinations as $destination) {
             // Real per-centre detail where a hub page has established it, keyed by city.
+            //
+            // Rows flagged node=false are display-only and skipped here. Poland's page lists
+            // the two places applicants wrongly turn up at, the chancery at Portland Place
+            // and the honorary consulates, as warning cards in the same grid, because being
+            // told where NOT to go is the most useful thing on that page. They are not
+            // application centres and must never become bookable SupplyNodes.
             $known = [];
             foreach (SchengenCentres::centres($destination->slug) as $c) {
+                if (($c['node'] ?? true) === false) {
+                    continue;
+                }
                 $known[strtolower($c['city'])] = $c;
             }
 

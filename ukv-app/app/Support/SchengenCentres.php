@@ -57,7 +57,7 @@ final class SchengenCentres
         'malta'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/mlt/book-an-appointment', 'Book directly.'],
         'netherlands'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nld/book-an-appointment', 'London/Manchester/Edinburgh/Birmingham.'],
         'norway'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nor/book-an-appointment', 'Apply UDI online first, then biometrics at VFS.'],
-        'poland'        => ['Embassy direct (e-Konsulat)', 'https://secure.e-konsulat.gov.pl/', 'NOT VFS. London consulate closed 13-31 Aug 2026.'],
+        'poland'        => ['Embassy direct (e-Konsulat)', 'https://secure.e-konsulat.gov.pl/', 'NOT VFS, no operator and no service fee. One UK consulate, London only. Tourist slots drop Sundays 11:00; other categories go to a lottery.'],
         // Tuesday, not Thursday. This note said Thu for a long time; our own daily
         // monitoring puts the great majority of releases on Tuesday morning, which is
         // what the Portugal hub page tells visitors. Owner confirmed Tuesday 2026-12-25.
@@ -80,7 +80,7 @@ final class SchengenCentres
      * echoes as "3" and 2.29 rounds under number_format(.., 1). The displayed score has to
      * match the source it was taken from.
      *
-     * @var array<string, list<array{city:string,address:string,postcode:?string,hours:string,rating:?string,reviews:?int,coversLabel:string,covers:string,note:?string,flag:?string}>>
+     * @var array<string, list<array{city:string,address:string,postcode:?string,hours:string,rating:?string,reviews:?int,coversLabel:string,covers:string,note:?string,flag:?string,node?:bool}>>
      */
     public const CENTRES = [
         // VFS Global, using the shared joint centres: 66 Wilson Street in London, Ardwick in
@@ -204,6 +204,38 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
                 'note' => '✓ Quietest of the four for slots. Collection 3pm to 4:30pm', 'flag' => null],
+        ],
+
+        // Poland is embassy-direct: no VFS, no TLScontact, no BLS, no GVCW, no service fee,
+        // and exactly one building in the whole UK that takes a visa application.
+        //
+        // Three cards, one centre. The other two are display-only (node => false, so the
+        // seeder never turns them into bookable SupplyNodes) and exist because the most
+        // useful thing this page can do is stop someone travelling to the wrong address.
+        // Poland's own guidance warns applicants away from Portland Place, and the honorary
+        // consulates handle Polish-citizen civil matters with no visa jurisdiction at all.
+        // They carry the gotcha flag so the warning renders red, the same treatment
+        // Portugal's Edinburgh card uses.
+        //
+        // No ratings on any of the three. The figures found for Bouverie Street and Portland
+        // Place were uncorroborated, and the only cross-check was a different platform with a
+        // sample of 49, which is the kind of weak challenger we have declined before. "No
+        // score" is the honest output, as it was for Portugal's Edinburgh before it was found.
+        'poland' => [
+            ['city' => 'London', 'address' => 'Consular Section, 10 Bouverie Street, London EC4Y 8AX', 'postcode' => 'EC4Y 8AX',
+                'hours' => 'By appointment only', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'The whole UK', 'covers' => 'One consulate for every UK applicant. No regional split and nothing to choose between',
+                'note' => '✓ Visas, biometrics and passport return all happen here, and the consul who takes your file is the one who decides it', 'flag' => null],
+            ['city' => 'Portland Place', 'address' => 'Embassy of Poland, 47 Portland Place, London W1B 1JH', 'postcode' => 'W1B 1JH',
+                'hours' => 'No visa counter', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Not for visas', 'covers' => 'The diplomatic chancery. Poland&rsquo;s own guidance tells visa applicants not to come here',
+                'note' => '⚠ Do not go here for an appointment. It takes no applications and no biometrics, and you will be turned away',
+                'flag' => 'gotcha', 'node' => false],
+            ['city' => 'Honorary consulates', 'address' => 'Edinburgh, Manchester and Belfast', 'postcode' => null,
+                'hours' => 'No visa counter', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Not for visas', 'covers' => 'Civil matters for Polish citizens only, such as documents and registrations',
+                'note' => '⚠ No visa jurisdiction anywhere outside London, whichever city you live in',
+                'flag' => 'gotcha', 'node' => false],
         ],
 
         // Global Visa Center World, not VFS, though GVCW rents counters inside VFS's own
