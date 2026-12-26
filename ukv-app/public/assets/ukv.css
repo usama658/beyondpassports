@@ -531,10 +531,18 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}
      >=1101   repeat(3) in the page -> 2x2 here
      901-1100 the page already does repeat(2), so four sit 2x2 unaided
      641-900  the page stacks them in a flex column; this restores 2x2
-     <=640    one card at a time behind tabs, deliberately left alone */
+     <=640    one card at a time behind tabs, deliberately left alone
+
+   --two does exactly the same job from the other direction. Norway is the first
+   two-centre country here, and two cards in a repeat(3) grid sit at a third of
+   the width each with a hole where the third would be. Same bands, same rule,
+   so both modifiers share the selectors below. A three-centre country still
+   gets neither class and is untouched. */
 @media (min-width:1101px){
-  .centregridN3.centregridN3--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .centregridN3.centregridN3--four,
+  .centregridN3.centregridN3--two{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:641px) and (max-width:900px){
-  .centregridN3.centregridN3--four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .centregridN3.centregridN3--four,
+  .centregridN3.centregridN3--two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }

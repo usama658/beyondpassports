@@ -69,7 +69,11 @@ final class SchengenCentres
         'luxembourg'    => ['Embassy direct', 'https://londres.mae.lu/en/service_citoyens/visa-immigration.html', 'No VFS/TLS. Book by email, appointment only.'],
         'malta'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/mlt/book-an-appointment', 'Book directly.'],
         'netherlands'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nld/book-an-appointment', 'London/Manchester/Edinburgh/Birmingham.'],
-        'norway'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nor/book-an-appointment', 'Apply UDI online first, then biometrics at VFS.'],
+// TWO centres, London and Edinburgh. Manchester does not take Norway, so this must
+        // not be left to DEFAULT_CITIES. The UDI step is heavier than Iceland's equivalent:
+        // it collects the whole EUR90 government fee and issues a DUF case number before VFS
+        // sees anything. Not a review of the file, so never describe it as pre-approval.
+        'norway'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nor/book-an-appointment', 'London + Edinburgh only, NOT Manchester. UDI portal takes the EUR90 fee and issues a DUF number first; VFS charges EUR27. Embassy may approve, only UDI Oslo may refuse.'],
         'poland'        => ['Embassy direct (e-Konsulat)', 'https://secure.e-konsulat.gov.pl/', 'NOT VFS, no operator and no service fee. One UK consulate, London only. Tourist slots drop Sundays 11:00; other categories go to a lottery.'],
         // Tuesday, not Thursday. This note said Thu for a long time; our own daily
         // monitoring puts the great majority of releases on Tuesday morning, which is
@@ -100,9 +104,9 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway
         //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
@@ -288,6 +292,36 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.8', 'reviews' => 282,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the four will take your file',
                 'note' => '✓ Opened 1 April 2026, so guides written before then send Welsh applicants to London', 'flag' => null],
+        ],
+
+        // VFS Global, and the first TWO-centre country built here. Manchester does not take
+        // Norway applications, so the three-centre instinct that fits most VFS countries is
+        // wrong and would send Mancunian applicants to a counter that will not serve them.
+        // Both buildings are shared hubs, so the ratings come from the register above.
+        //
+        // Norway and Iceland are parties to the SAME 1999 Schengen Association Agreement, not
+        // two separate treaties, so the legal shape matches: Visa Code in full, a two-tier
+        // domestic appeal, no route to the CJEU. Norway's second tier is the Immigration
+        // Appeals Board (UNE), reached only after the issuing authority reconsiders.
+        //
+        // Where it genuinely diverges from Iceland is the money. Iceland's portal takes no
+        // fee; Norway's UDI portal takes the whole EUR90 government fee upfront and issues a
+        // DUF case number before VFS is involved at all. It still is not a review of the
+        // file, so it must not be written up as any kind of pre-approval.
+        //
+        // The other thing worth getting right is who may refuse. London can approve a clean
+        // file on its own authority but cannot refuse one: only UDI in Oslo can issue a
+        // first-instance refusal, which is the actual mechanism behind the 15-to-45-day
+        // extension rather than a generic "complex cases take longer".
+        'norway' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, either centre will take your file',
+                'note' => '✓ No courier leg, and the Embassy that can approve your file is in the same city', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, either centre will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
         ],
 
         // VFS Global, in the same three buildings Portugal uses, so the ratings come straight
