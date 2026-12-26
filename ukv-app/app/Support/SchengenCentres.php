@@ -34,7 +34,11 @@ final class SchengenCentres
         'bulgaria'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/bgr', 'Long-stay D lodged at embassy. Slot scarcity reported.'],
         'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'VFS sole partner. Slots open ~15th monthly.'],
         'czechia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/cze', 'London/Manchester/Edinburgh.'],
-        'denmark'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/dnk', 'Long UK processing (45-80d).'],
+                // "45-80d" was a vague note with no sourcing. Resolved 2026-12-27 into its three
+        // real layers: the legal cap is the ordinary 15/45 under Art. 23, the Embassy has
+        // itself published up to 40 days for files received after 27 Aug 2025, and 45 to 80
+        // is what applicants report. A backlog on top of the normal law, not a Danish regime.
+        'denmark'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/dnk', 'Two portals: ApplyVisa for the form and EUR90 fee, VFS for biometrics. Embassy admits up to 40d; applicants report longer.'],
         'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/est/en/gbr', 'London/Manchester/Edinburgh.'],
         'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'London/Manchester/Edinburgh.'],
         'france'        => ['TLScontact', 'https://visas-fr.tlscontact.com/visa/gb', 'Apply france-visas.gouv.fr first. London = Wandsworth.'],
@@ -83,6 +87,20 @@ final class SchengenCentres
      * @var array<string, list<array{city:string,address:string,postcode:?string,hours:string,rating:?string,reviews:?int,coversLabel:string,covers:string,note:?string,flag:?string,node?:bool}>>
      */
     public const CENTRES = [
+        // SHARED BUILDINGS. Most UK centres host several countries at once, so the same
+        // Google listing appears under more than one slug below. Re-pull one and you must
+        // re-pull the rest of its row, or two copies of one rating quietly diverge.
+        //
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark
+        //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
+        //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
+        //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
+        //
+        // Sharing a building never implies sharing anything else. Operator, jurisdiction,
+        // hours, fees and mechanic differ per country even at the same address: France has
+        // no consular area while Germany locks Scotland to Edinburgh, both out of Wandsworth.
         // VFS Global, using the shared joint centres: 66 Wilson Street in London, Ardwick in
         // Manchester, Leith in Edinburgh. All three are the same buildings Italy and the
         // Netherlands use, which is why the ratings here match theirs.
@@ -130,10 +148,7 @@ final class SchengenCentres
                 'note' => '⚠ Files route via Manchester, not London, adding ~2 days to processing', 'flag' => 'gotcha'],
         ],
 
-        // Shared buildings with Germany: same three TLScontact addresses, same Google
-        // listings, so these ratings and Germany's must be re-pulled together or they
-        // will drift apart. Jurisdiction is NOT shared, though: France has no consular
-        // area at all while Germany locks Scotland to Edinburgh.
+        // Buildings shared with Germany, see the register at the top of CENTRES.
         // TLScontact. France sets no consular area inside the UK, so all three are open to
         // everyone and none is flagged. What differs is the Saturday add-on and Edinburgh's
         // shorter payment window after the allocation email.
@@ -208,6 +223,28 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
                 'note' => '✓ Quietest of the four for slots. Collection 3pm to 4:30pm', 'flag' => null],
+        ],
+
+        // VFS Global, in the same three buildings Portugal uses, so the ratings come straight
+        // from the shared register above rather than being researched again.
+        //
+        // Denmark's own difference is not the buildings, it is that the application and the
+        // appointment live on two separate sites: the government fee and form on Denmark's
+        // ApplyVisa, the biometrics slot and VFS's own fee here. Courier return is compulsory
+        // outside London, which is why only Manchester and Edinburgh carry that note.
+        'denmark' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No regional split. Each centre runs its own calendar, so availability differs between them',
+                'note' => '✓ The only centre where you can collect your passport in person rather than paying for courier return', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No regional split. Worth checking all three calendars, since they fill independently',
+                'note' => '⚠ Courier return is compulsory here, an extra &euro;5 on top of the service fee', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No regional split. Worth checking all three calendars, since they fill independently',
+                'note' => '⚠ Courier return is compulsory here, an extra &euro;5 on top of the service fee', 'flag' => null],
         ],
 
         // Poland is embassy-direct: no VFS, no TLScontact, no BLS, no GVCW, no service fee,
