@@ -101,12 +101,18 @@ final class SchengenCentres
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
-        //   19 Newport Road, Cardiff CF24 0AA      no score       iceland
+        //   19 Newport Road, Cardiff CF24 0AA      3.8 (282)     iceland
         //
-        // Cardiff has no rating here on purpose. It opened on 1 April 2026 and the only
-        // figure found for it, 3.8 (282), could not be confirmed against the listing, so the
-        // card renders "No score" instead. A plausible number beside a real address is how
-        // every rating error on these pages has started.
+        // Cardiff shipped with no rating at first and that was the wrong call. 3.8 (282) was
+        // confirmed on the Google listing for 19 Newport Road on 2026-12-27. What held it up
+        // was that the listing predates the Iceland desk, which opened on 1 April 2026: it
+        // has been the VFS India centre at Oddfellows House for years, so most of those 282
+        // reviews are Indian visa applicants. That is not a reason to withhold it. Every
+        // other rating on this register is a shared listing too, 66 Wilson Street's 4,706
+        // reviews being a mix of five countries' applicants. The test these figures have to
+        // pass is whether the rating describes the building the applicant attends, not who
+        // happened to write the reviews. Birdeye tracks the same profile at 268 rather than
+        // 282, which is ordinary drift between aggregators, not a second figure.
         //
         // Sharing a building never implies sharing anything else. Operator, jurisdiction,
         // hours, fees and mechanic differ per country even at the same address: France has
@@ -261,10 +267,11 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the four will take your file',
                 'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
-            // Rating deliberately null, see the register note above. Newest of the four and
-            // also a shared multi-country hub, not an Iceland-only office.
+            // Newest of the four and a shared multi-country hub, not an Iceland-only office:
+            // the Google listing is the long-standing VFS India centre at the same address,
+            // which is why the review count is high for a desk this new. See the register.
             ['city' => 'Cardiff', 'address' => '19 Newport Road, Cardiff CF24 0AA', 'postcode' => 'CF24 0AA',
-                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => null, 'reviews' => null,
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.8', 'reviews' => 282,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the four will take your file',
                 'note' => '✓ Opened 1 April 2026, so guides written before then send Welsh applicants to London', 'flag' => null],
         ],

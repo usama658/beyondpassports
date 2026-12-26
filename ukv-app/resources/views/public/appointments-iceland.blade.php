@@ -35,6 +35,31 @@
   with Denmark's weight, where the calendar genuinely stays locked until a
   government fee clears. And there is no waitlist, unlike the Netherlands this
   was built from: a plain manual calendar, so every waitlist line had to go.
+
+  Four claims were cut on first pass and two of them came back after the owner
+  checked them on 2026-12-27, which is worth recording so nobody re-cuts them.
+
+  Cardiff's 3.8 (282) is real and is now published. It was held back because the
+  listing predates the Iceland desk, being the VFS India centre at the same
+  address, so the reviews are mostly Indian visa applicants. Shared listings are
+  the norm on every rating here, though, and the test is whether the figure
+  describes the building the applicant walks into. It does.
+
+  The EUR300 appeal fee is real and is now stated. It was cut on the reasoning
+  that an Icelandic statutory fee would be set in kronur; Iceland's own guidance
+  sets this one in euros, pegged to the Visa Code's own EUR90/EUR45 structure.
+
+  Still cut, and correctly. The "two conversion moments" framing had no source,
+  but what sits underneath it does: the two fees are collected at different
+  points, so the page states that and drops the invented drift figure. And the
+  EUR40 fee is NOT the steepest here, which the page briefly claimed: it lands
+  near GBP 33-36, against Portugal's GBP 32.85. Different base currencies, a
+  pound or two apart, no league table to make.
+
+  The June 2026 VFS advisory came back too, for a different reason than it was
+  cut. It was dropped as a restatement of Art. 23's 45 days. What it actually
+  says is that the 15-day baseline was slipping on ordinary cases, which Art. 23
+  does not say, and which qualifies the reported 3-to-7-day turnaround.
 --}}
 @extends('layouts.public')
 
@@ -1482,7 +1507,7 @@
           <span class="f">Justified urgent cases</span>
         </div>
       </div>
-      <div class="waveNoteV1"><b>Why processing takes longer?</b><small>EU Visa Code Art. 23 sets a 15-day decision period, extendable to a maximum of 45 days. The extension is what happens when London refers a file to Iceland's Directorate of Immigration for clearance.</small></div>
+      <div class="waveNoteV1"><b>Why processing takes longer?</b><small>EU Visa Code Art. 23 sets a 15-day decision period, extendable to a maximum of 45 days. The extension is what happens when London refers a file to Iceland's Directorate of Immigration for clearance. Separately, VFS posted a high-volume advisory in June 2026 warning that the 15-day baseline was slipping on ordinary cases too, not only referred ones.</small></div>
     </div>
   </div>
 </section>
@@ -1567,13 +1592,13 @@
     <details><summary>Can my children or other family members book the same appointment?</summary><p>No, every applicant including children needs their own slot and their own documents. Book slots as close together as the centre allows so your family makes one trip to whichever of the four centres you pick. Worth knowing for families: the government fee is 45 euros for a child aged 6 to 11 and nothing at all under 6, but the VFS service fee is charged per person regardless of age.</p></details>
     <details><summary>What documents do I actually need?</summary><p>The standard Schengen set, and then three Iceland-specific requirements that catch people out. Bank statements must be physically stamped and signed by your bank on <b>every page</b>, which digital-only accounts like Monzo, Starling and Revolut cannot produce by themselves, so ask them early what they can issue or arrange a branch-stamped alternative. You need your <b>own</b> statements even if someone is funding the trip entirely, because a sponsor's do not replace yours here. And if you are being hosted, your host does not write a letter: they submit a digital invitation through Iceland's Ísland.is portal and give you the reference. There are also two forms, not one, the visa.government.is printout and the harmonised Schengen form.</p></details>
     <details><summary>What do I actually bring on the day, versus the full document list?</summary><p>Your passport, the printed visa.government.is confirmation, the VFS appointment confirmation, and originals plus photocopies. There are no walk-ins at any of the four centres, so the booked slot is the only way in. Bring the bank statements in their stamped and signed form rather than printouts you produced yourself, because that is the item most likely to be rejected at the counter.</p></details>
-    <details><summary>How long after my appointment until I hear back?</summary><p>Faster than most, with a caveat. The Embassy of Iceland in London decides UK applications itself, so your passport never leaves the country and applicants report straightforward files coming back in 3 to 7 working days. The legal position is still EU Visa Code Art. 23: 15 days as standard, extendable to 45. That extension is what happens when London refers a file to Iceland's Directorate of Immigration for clearance, and anything flagged or complex can take the long route.</p></details>
+    <details><summary>How long after my appointment until I hear back?</summary><p>Faster than most, with a caveat. The Embassy of Iceland in London decides UK applications itself, so your passport never leaves the country and applicants report straightforward files coming back in 3 to 7 working days. That is an off-peak figure, though. VFS posted a high-volume advisory in June 2026 warning that the 15-day baseline was slipping on routine applications during busy periods, so a quick turnaround is not something to build a trip around. The legal position is EU Visa Code Art. 23: 15 days as standard, extendable to 45, and that extension is what happens when London refers a file to Iceland's Directorate of Immigration for clearance.</p></details>
     <details><summary>I'm in Scotland: which centre do I use?</summary><p>Whichever you like. Iceland sets no catchment area inside the UK, so Edinburgh at 1 Rennie's Isle is convenient but not compulsory, and all four run their own calendars. The thing worth weighing is where the decision happens: the Embassy that decides your file is in London, so Edinburgh, Manchester and Cardiff all add roughly 2 to 5 working days of courier transit that a London appointment does not.</p></details>
     <details><summary>Can I switch which centre I'm booked at, say Edinburgh to Manchester?</summary><p>Yes, since Iceland assigns no region and all four are open to you, Cardiff included. What you cannot do is move an existing booking: switching means cancelling and rebooking into whatever availability exists at the new centre. Cancelling has a real deadline attached for Iceland, so read the next answer before you do it.</p></details>
     <details><summary>Can I reschedule my appointment?</summary><p>Rescheduling and cancelling are two different things here, and the cancellation rule is genuinely unlike other countries. You can reschedule online inside your VFS booking dashboard, keeping the same centre and category; VFS does not publish an exact hour cutoff for that, it is shown in the dashboard itself. Cancelling for a service-fee refund is where Iceland stands out: you need to cancel at least <b>15 calendar days</b> before the appointment, not the 2 or 3 business days several other VFS countries use. You then have 30 days to file the Refund Request Form and the payout takes about 15 working days. Tell us before you cancel anything.</p></details>
     <details><summary>I'm visiting more than one Schengen country. Can I still apply to Iceland?</summary><p>Only if Iceland is where you'll spend the most nights. If two countries tie on nights, it's whichever you enter first that decides. This is an EU-wide rule rather than an Icelandic one, and given how closely Iceland is scrutinising files it is not a rule to test. Tell us your full itinerary and we'll work out which country it belongs to before you book anything.</p></details>
     <details><summary>Nearly a third of applications are refused. What does that mean for me?</summary><p>It means getting the file right the first time matters more here than almost anywhere else. 32% of UK applications were refused in 2025, against 13.8% for Iceland worldwide, and both figures roughly doubled in a year. The likely reason is not that Iceland is hostile: it runs a very small embassy network and global applications rose sharply, and a small team under that kind of load appears to refuse borderline or incomplete files outright rather than writing to ask for the missing piece. The same pattern shows up in the deadline, which is <b>5 days</b> to supply anything the Embassy does ask for after you have submitted. Assume you get one clean shot, not a conversation.</p></details>
-    <details><summary>If I'm refused, can I appeal?</summary><p>Yes, but down a different road than other Schengen countries. Iceland is in Schengen through a 1999 association agreement rather than EU membership, so a refusal goes to Iceland's own Immigration and Asylum Appeals Board, the K&aelig;runefnd &uacute;tlendingam&aacute;la, and that board is the end of the line. There is no route onward to the Court of Justice of the EU the way there is from an EU member state. A statutory fee applies to lodge the appeal. In practice, for most people a corrected fresh application is faster and cheaper than an appeal, and that is usually what we would recommend looking at first.</p></details>
+    <details><summary>If I'm refused, can I appeal?</summary><p>Yes, but down a different road than other Schengen countries. Iceland is in Schengen through a 1999 association agreement rather than EU membership, so a refusal goes to Iceland's own Immigration and Asylum Appeals Board, the K&aelig;runefnd &uacute;tlendingam&aacute;la, and that board is the end of the line. There is no route onward to the Court of Justice of the EU the way there is from an EU member state. Lodging it costs &euro;300, which Iceland's own guidance sets in euros rather than kr&oacute;nur, paid by international transfer to the Ministry for Foreign Affairs since that ministry took over visa administration under the May 2026 Visa Act. In practice, for most people a corrected fresh application is faster and cheaper than an appeal, and that is usually what we would recommend looking at first.</p></details>
     <details><summary>What if I'm refused?</summary><p>You get 100% of your service fee back, or a free next application, your choice. Government fees are excluded and we never guarantee a decision.</p></details>
     <details><summary>Something's gone wrong with my booking: who do I talk to?</summary><p>Message us directly on WhatsApp or call the UK team. A real person, not a ticket queue.</p></details>
   </div></div>
@@ -1629,7 +1654,7 @@
     <a class="btn btn--ghost" href="https://wa.me/447882747584" target="_blank" rel="noopener">Ask about discounts &rarr;</a>
   </div>
   <div class="pricenote" style="background:#f7fafb;border:1px solid var(--paper-edge);border-left:3px solid var(--gold);border-radius:8px;padding:16px 20px;margin-top:30px;font-size:14px;color:#3a4b55;max-width:900px;margin-left:auto;margin-right:auto">
-    <p style="margin:0"><strong style="color:var(--navy)">Our service fee is always separate from the government visa fee</strong> (the Icelandic consular fee is set in euros: €90 for an adult, €45 for a child aged 6 to 11, free under 6. There is no fixed sterling price: VFS converts at its own rate, so the total can shift a pound or two between booking and attending. VFS also charges its own €40 service fee, the steepest of any country we cover). Refused? 100% of your service fee back, or a free next application, your choice. No guarantee of a decision.</p>
+    <p style="margin:0"><strong style="color:var(--navy)">Our service fee is always separate from the government visa fee</strong> (Iceland's consular fee is set in euros: €90 for an adult, €45 for a child aged 6 to 11, free under 6, and VFS charges its own €40 service fee on top. Both are billed to you in sterling at the consulate's periodically updated rate, so there is no fixed £ price. They are also collected at different points: the €40 online when you book, the €90 at the counter on the day). Refused? 100% of your service fee back, or a free next application, your choice. No guarantee of a decision.</p>
   </div>
 </div></section>
 
