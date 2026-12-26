@@ -48,7 +48,11 @@ final class SchengenCentres
         // model than Spain's strict regional one. The old "centre by postcode" note was wrong.
         'greece'        => ['Global Visa Center World (GVCW)', 'https://uk-gr.gvcworld.eu/en', 'NOT VFS/TLS. Soft residence guideline, no postcode lock, free choice in practice.'],
         'hungary'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hun', 'Centre allocated by UK postcode.'],
-        'iceland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/isl', 'Pre-register visa.government.is; decided by Iceland embassy.'],
+        // Pre-registration only, and the distinction matters: visa.government.is issues a
+        // reference and a printout, it takes no fee and no uploads. Not a Denmark-style gate
+        // where the calendar stays locked until a government fee clears. EUR40 is the VFS
+        // service fee, the highest of any country built here.
+        'iceland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/isl', 'Pre-register visa.government.is (no fee, not a gate), then VFS for fees and biometrics. London embassy decides; Cardiff centre added Apr 2026.'],
         // Three centres, not two: London (relocated 23 Jun 2025 to a dedicated Italy-only
         // office at 8-20 Pocock St, NOT the shared 66 Wilson Street hub Portugal uses),
         // Manchester and Edinburgh. All three only collect; every file is couriered to the
@@ -91,12 +95,18 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark
-        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
+        //   19 Newport Road, Cardiff CF24 0AA      no score       iceland
+        //
+        // Cardiff has no rating here on purpose. It opened on 1 April 2026 and the only
+        // figure found for it, 3.8 (282), could not be confirmed against the listing, so the
+        // card renders "No score" instead. A plausible number beside a real address is how
+        // every rating error on these pages has started.
         //
         // Sharing a building never implies sharing anything else. Operator, jurisdiction,
         // hours, fees and mechanic differ per country even at the same address: France has
@@ -223,6 +233,40 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, pick whichever of the four suits you',
                 'note' => '✓ Quietest of the four for slots. Collection 3pm to 4:30pm', 'flag' => null],
+        ],
+
+        // VFS Global, and the second four-centre country. Three of the four are the same
+        // shared buildings the Netherlands uses, so those ratings come from the register
+        // above; the fourth is Cardiff, which no other hub page here lists yet.
+        //
+        // Iceland is the first non-EU country built. The EU Visa Code still applies in full,
+        // but through a 1999 Schengen Association Agreement rather than membership, and the
+        // practical consequence is on the appeal route: a refusal goes to Iceland's own
+        // Immigration and Asylum Appeals Board and stops there, with no path to the CJEU.
+        //
+        // Worth knowing but deliberately not on the page as a worry: Iceland runs very few
+        // embassies, so in roughly 120 countries another Schengen state decides on its
+        // behalf. The UK is not one of those cases. London has an Iceland embassy and decides
+        // UK files locally, which is also why the passport never leaves the country.
+        'iceland' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the four will take your file',
+                'note' => '✓ The only one with no courier leg: the Embassy that decides your file is in the same city', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the four will take your file',
+                'note' => '✓ Shared VFS hub. Your file is couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the four will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+            // Rating deliberately null, see the register note above. Newest of the four and
+            // also a shared multi-country hub, not an Iceland-only office.
+            ['city' => 'Cardiff', 'address' => '19 Newport Road, Cardiff CF24 0AA', 'postcode' => 'CF24 0AA',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the four will take your file',
+                'note' => '✓ Opened 1 April 2026, so guides written before then send Welsh applicants to London', 'flag' => null],
         ],
 
         // VFS Global, in the same three buildings Portugal uses, so the ratings come straight
