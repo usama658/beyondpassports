@@ -277,7 +277,7 @@ final class SchengenCentres
             ['city' => 'Edinburgh', 'address' => 'Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DS', 'postcode' => 'EH3 9DS',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '4.1', 'reviews' => 1026,
                 'coversLabel' => 'Scotland only', 'covers' => 'Scottish residents must use Edinburgh. It also takes long-stay applications from the five northern English counties',
-                'note' => '⚠ Not optional for Scotland, and not open to you if you live in England or Wales', 'flag' => 'gotcha'],
+                'note' => '✓ Same service and the same timescale as the other two. The difference is who may use it, not how good it is', 'flag' => null],
         ],
 
         // Global Visa Center World, not VFS, though GVCW rents counters inside VFS's own
