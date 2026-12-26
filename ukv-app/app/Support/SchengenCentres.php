@@ -206,6 +206,34 @@ final class SchengenCentres
                 'note' => '✓ Quietest of the four for slots. Collection 3pm to 4:30pm', 'flag' => null],
         ],
 
+        // Global Visa Center World, not VFS, though GVCW rents counters inside VFS's own
+        // buildings: the same 66 Wilson Street, Ardwick and Leith addresses the other
+        // countries use, with VFS holding the lease and running building security.
+        //
+        // London's rating is the building pin, 3.6 (4,706), deliberately. A separate
+        // "Greece Visa Application Centre" sub-pin exists at 2.5 (201), and it is not used:
+        // it sits on a different postcode (EC2A 2JX), predates GVCW taking over from VFS in
+        // 2019 so its reviews mix two operators, and has no corroborating source. Manchester
+        // and Edinburgh have no Greece sub-pin at all and use their building pins, so taking
+        // London's sub-pin would mean two different methods inside one set of three.
+        //
+        // Only London decides. Manchester and Edinburgh courier files there, and the 5
+        // working days that costs is the longest buffer of any country here.
+        'greece' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 9am&ndash;1pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Apply near where you live', 'covers' => 'No postcode rule, but your centre is fixed once you book and paid for',
+                'note' => '✓ The only centre you can collect from in person, 4pm to 5pm, and the only one offering Premium Passback', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 9am&ndash;2pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Apply near where you live', 'covers' => 'No postcode rule, but your centre is fixed once you book and paid for',
+                'note' => '⚠ Add 5 working days for the courier leg to London, and your passport comes back by courier only', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 9am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Apply near where you live', 'covers' => 'No postcode rule, but your centre is fixed once you book and paid for',
+                'note' => '⚠ Add 5 working days for the courier leg to London, and your passport comes back by courier only', 'flag' => null],
+        ],
+
         // BLS International. The consular split is Spanish law (Real Decreto, 5 April 2019),
         // not operator policy, so applying outside your own area means being turned away.
         //
