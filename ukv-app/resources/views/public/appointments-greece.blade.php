@@ -1374,7 +1374,7 @@
     <div class="colLeftN3">
       <p class="eyebrow">Centres &amp; process &middot; Greece</p>
       <h2>How appointment booking works for Greece</h2>
-      <p class="lede">Three GVCW centres take UK applications. There's no postcode rule, so you apply near where you live, but the choice is worth getting right first time: you pay to hold the slot, and changing centre later means cancelling and paying again. Here's the walkthrough, start to finish.</p>
+      <p class="lede">Three GVCW centres take UK applications, weekdays only, with no Saturday option at any price. There's no postcode rule, so apply near where you live, but get it right first time: you pay to hold the slot, and changing centre later means cancelling and paying again. Here's the walkthrough, start to finish.</p>
       <a class="btn" href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20need%20Greece%20appointment." target="_blank" rel="noopener">I need Greece appointment →</a>
     </div>
     @include('partials.appointment-centres', ['slug' => 'greece'])
@@ -1516,7 +1516,7 @@
   <div class="statstripW2">
     <div class="statcardLight"><span class="k">Finish the form first</span><p class="v">The calendar does not open until your application is <b>submitted</b></p></div>
     <div class="statcardLight"><span class="k">One reported window</span><p class="v">Unpaid slots are said to recycle around <b>1am to 2am</b></p></div>
-    <div class="statcardLight"><span class="k">Nothing showing?</span><p class="v">Within <b>3 weeks of travel</b>, call GVCW with proof of your dates</p></div>
+    <div class="statcardLight"><span class="k">Nothing showing?</span><p class="v">Within <b>3 weeks of travel</b>, call GVCW with proof. Lines are <b>Mon to Fri, 8:30am to 5:30pm</b></p></div>
     <div class="statcardLight"><span class="k">Before you pay</span><p class="v">Your centre is fixed once booked. <b>Changing it costs the fee</b></p></div>
   </div>
 </div></section>
