@@ -44,7 +44,7 @@ final class SchengenCentres
         // for Estonia yet, so SchengenCentreSeeder still falls back to DEFAULT_CITIES and
         // creates no Cardiff node; adding one is a production DB change, deliberately left
         // for whoever builds the page.
-        'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/est/en/gbr', 'London/Manchester/Edinburgh/Cardiff.'],
+        'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/est', 'London/Manchester/Edinburgh/Cardiff.'],
         'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'London/Manchester/Edinburgh.'],
         'france'        => ['TLScontact', 'https://visas-fr.tlscontact.com/visa/gb', 'Apply france-visas.gouv.fr first. London = Wandsworth.'],
         'germany'       => ['TLScontact', 'https://visas-de.tlscontact.com/en-us', 'NOT VFS. Waiting list from 01.06.2026.'],
@@ -64,7 +64,12 @@ final class SchengenCentres
         // Consulate General in London, which is the sole deciding post.
         'italy'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/ita', 'London/Manchester/Edinburgh. London decides all 3; MAN/EDI couriered, +2-3 days.'],
         'latvia'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/lva/', 'London/Manchester/Edinburgh.'],
-        'liechtenstein' => ['VFS Global (via Switzerland)', 'https://visa.vfsglobal.com/che/en/gbr/', 'Represented by Switzerland. Swiss switched TLS->VFS Jul 2025.'],
+        // Was che/en/gbr, which is VFS's mirror portal for people IN Switzerland applying to
+        // the UK, not UK residents applying to Switzerland. Fixed 2026-12-27 to gbr/en/che,
+        // the same URL Switzerland itself carries, which is correct: there is no separate
+        // Liechtenstein booking at all. You book Switzerland and name Liechtenstein as the
+        // destination on the form.
+        'liechtenstein' => ['VFS Global (via Switzerland)', 'https://visa.vfsglobal.com/gbr/en/che', 'Represented by Switzerland: no separate centre, booking or sticker. Book Switzerland, name Liechtenstein on the form. Only long-stay goes to Vaduz.'],
         'lithuania'     => ['VFS Global', 'https://www.vfsglobal.com/lithuania/uk/', 'London/Manchester/Edinburgh/Cardiff.'],
         'luxembourg'    => ['Embassy direct', 'https://londres.mae.lu/en/service_citoyens/visa-immigration.html', 'No VFS/TLS. Book by email, appointment only.'],
         'malta'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/mlt/book-an-appointment', 'Book directly.'],
@@ -87,7 +92,11 @@ final class SchengenCentres
         // Switzerland moved TLScontact -> VFS in Jul 2025 (the docblock above already said
         // so; this row had not been updated to match). Confirmed VFS and sweepable on
         // 2026-10-03. Liechtenstein is represented by Switzerland and shares this VAC.
-        'switzerland'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/che', 'London/Manchester/Edinburgh. Shared VAC with Liechtenstein.'],
+// Its OWN 2004 bilateral agreement, not the 1999 treaty Iceland and Norway share, and
+        // the difference is not academic: the appeal goes to SEM in Bern and must be filed in
+        // German, French or Italian. English is not accepted, which is true of neither of the
+        // other two. Never treat "non-EU Schengen" as one legal structure.
+        'switzerland'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/che', 'London/Manchester/Edinburgh, shared VAC with Liechtenstein. GBP20 VFS fee. Own 2004 treaty: appeal to SEM in DE/FR/IT only, CHF200 advance.'],
     ];
 
     /**
@@ -104,9 +113,9 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway
-        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
@@ -342,6 +351,45 @@ final class SchengenCentres
             ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, either centre will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+        ],
+
+        // VFS Global since 1 July 2025, when it took over from TLScontact. Legacy TLScontact
+        // pages for Switzerland still rank in search, so anything from static.tlscontact.com
+        // is stale for this country; TLS does still run France, Germany and Italy here.
+        //
+        // Same three shared buildings as Portugal, so the ratings come from the register.
+        //
+        // The third non-EU country built, and the one that proves "non-EU Schengen" is a
+        // category rather than a shared legal structure. Iceland and Norway are parties to one
+        // 1999 treaty between them; Switzerland has its own 2004 bilateral agreement, in force
+        // from 1 March 2008. Downstream of that: the appeal is a written objection to the
+        // State Secretariat for Migration in Bern and then the Federal Administrative Court in
+        // St. Gallen, it must be filed in German, French or Italian, and a CHF 200 procedural
+        // advance applies. English is accepted by neither.
+        //
+        // Liechtenstein lives here and nowhere else. No separate centre, queue or sticker: you
+        // book Switzerland, name Liechtenstein as the main destination, and London issues a
+        // Swiss CHE visa covering both. Its nights also count towards Switzerland's total when
+        // the main-destination rule is assessed. Only long-stay goes to Vaduz.
+        //
+        // The financial bar is the real gate, not the slot: CHF 100 per day of stay, CHF 30
+        // for verified students. Where a Swiss host covers an applicant who cannot meet it,
+        // the Verpflichtungserklaerung is issued by the Embassy rather than downloaded and is
+        // vetted by the host's own cantonal office against a guarantee of up to CHF 30,000,
+        // which adds weeks and belongs in the timeline advice.
+        'switzerland' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ No courier leg: the Regional Consular Centre that decides your file is in the same city', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Shared VFS hub. Your file is couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
                 'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
         ],
 
