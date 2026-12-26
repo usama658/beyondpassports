@@ -39,7 +39,12 @@ final class SchengenCentres
         // itself published up to 40 days for files received after 27 Aug 2025, and 45 to 80
         // is what applicants report. A backlog on top of the normal law, not a Danish regime.
         'denmark'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/dnk', 'Two portals: ApplyVisa for the form and EUR90 fee, VFS for biometrics. Embassy admits up to 40d; applicants report longer.'],
-        'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/est/en/gbr', 'London/Manchester/Edinburgh.'],
+        // Cardiff too, confirmed 2026-12-27 while checking Iceland's. Estonia is one of only
+        // three countries VFS Cardiff takes, with Lithuania and Iceland. No hub page is built
+        // for Estonia yet, so SchengenCentreSeeder still falls back to DEFAULT_CITIES and
+        // creates no Cardiff node; adding one is a production DB change, deliberately left
+        // for whoever builds the page.
+        'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/est/en/gbr', 'London/Manchester/Edinburgh/Cardiff.'],
         'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'London/Manchester/Edinburgh.'],
         'france'        => ['TLScontact', 'https://visas-fr.tlscontact.com/visa/gb', 'Apply france-visas.gouv.fr first. London = Wandsworth.'],
         'germany'       => ['TLScontact', 'https://visas-de.tlscontact.com/en-us', 'NOT VFS. Waiting list from 01.06.2026.'],
@@ -113,6 +118,15 @@ final class SchengenCentres
         // pass is whether the rating describes the building the applicant attends, not who
         // happened to write the reviews. Birdeye tracks the same profile at 268 rather than
         // 282, which is ordinary drift between aggregators, not a second figure.
+        //
+        // Cardiff takes LITHUANIA, ICELAND and ESTONIA, and nothing else. The Iceland build
+        // plan claimed it also handles Italy, Belgium, Denmark, Finland and Hungary, which
+        // would have meant the shipped Italy and Denmark pages were each missing a centre.
+        // Checked 2026-12-27: Italy and Denmark are explicitly NOT available at Cardiff, and
+        // the only corroboration is our own Lithuania operator note, which has said Cardiff
+        // all along. Do not add Cardiff to Italy or Denmark on the strength of that plan.
+        // The building genuinely is multi-country, but the other tenant is the VFS India
+        // centre, not other Schengen missions, which is what made the claim plausible.
         //
         // Sharing a building never implies sharing anything else. Operator, jurisdiction,
         // hours, fees and mechanic differ per country even at the same address: France has
