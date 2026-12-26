@@ -1509,8 +1509,8 @@
       <div class="hourstripV3" style="margin-top:16px">
         <p class="labV3">Cancellations within a sold-out month, by hour (UK time) <span class="pendingTag">Applicants report</span></p>
         <div class="hourrowV3">
-          <div class="hcell lvl4"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div>
-          <div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div>
+          <div class="hcell lvl4"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl2"></div><div class="hcell lvl1"></div>
+          <div class="hcell lvl2"></div><div class="hcell lvl1"></div><div class="hcell lvl2"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div>
         </div>
         <div class="hourlabelsV3"><span>12</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
       </div>
@@ -1518,7 +1518,7 @@
   </div>
   <div class="statstripW2">
     <div class="statcardLight"><span class="k">Watch mid-month</span><p class="v">Next month's allocation opens <b>partway through</b> the current one</p></div>
-    <div class="statcardLight"><span class="k">Don't hammer refresh</span><p class="v">Rapid searching trips a silent limit. <b>Wait 10 minutes</b> and try again</p></div>
+    <div class="statcardLight"><span class="k">Don't hammer refresh</span><p class="v">Checking every few seconds trips a silent limit and shows you an empty calendar. <b>Every few minutes</b> is enough</p></div>
     <div class="statcardLight"><span class="k">Nothing showing?</span><p class="v">Within <b>3 weeks of travel</b>, call GVCW with proof. Lines are <b>Mon to Fri, 8:30am to 5:30pm</b></p></div>
     <div class="statcardLight"><span class="k">London goes first</span><p class="v">It takes the most volume. <b>Manchester and Edinburgh</b> hold on a little longer</p></div>
   </div>
@@ -1556,7 +1556,7 @@
 <section class="tr-sec"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Questions</p><h2>Questions people ask</h2></div>
   <div class="tr-faqpanel"><div class="tr-faqd">
-    <details open><summary>When's the best time to check for a slot?</summary><p>Think in months rather than days. The Greek Consulate in London sets a fixed quota of UK appointments per month across all three centres, and once a month fills GVCW cannot release more. The following month's allocation opens partway through the current one, so mid-month is when new inventory actually appears. Between releases, applicants report cancelled slots reappearing overnight, roughly 1am to 2am. One practical warning: searching repeatedly trips a silent rate limit that freezes results, so if the calendar stops responding, wait about ten minutes rather than clicking harder.</p></details>
+    <details open><summary>When's the best time to check for a slot?</summary><p>Think in months rather than days. The Greek Consulate in London sets a fixed quota of UK appointments per month across all three centres, and once a month fills GVCW cannot release more. The following month's allocation opens partway through the current one, so mid-month is when new inventory actually appears. Between releases, applicants report cancelled slots reappearing overnight, roughly 1am to 2am, with a smaller bump around midday. Worth knowing which dates those tend to be: GVCW only refunds a cancellation made at least 3 business days ahead, so people cancel to that deadline rather than at the last minute. The slots that free up are usually 3 to 5 business days out, not tomorrow. One practical warning: checking every few seconds trips a silent rate limit and hands you an empty calendar, so check every few minutes instead.</p></details>
     <details><summary>Is there a paid way to get a faster Greece appointment slot?</summary><p>Sometimes, and in peak season it can be the only way. GVCW sells Premium Lounge at £75, which draws on a separate pool, and applicants report it showing dates within days when the standard calendar is empty for weeks. It buys you the appointment, not the decision: the consulate takes exactly as long either way. Worth being clear that this is not us recommending the upsell, it is what the portal does in April through August.</p></details>
     <details><summary>How far in advance of my trip should I book?</summary><p>15 working days before travel is the legal minimum under the EU Visa Code, and you can apply up to 6 months ahead. For Greece the season matters more than the rule. April through August is the crunch: in May 2026 every UK appointment across all three centres was gone by the 6th of the month. October through February is usually calm, with dates open weeks ahead. If you are travelling in summer, treat the month your slots are released as your real deadline. One catch either way: your bank statements must be dated within 7 days of the appointment, so don't print them when you book.</p></details>
     <details><summary>Can my children or other family members book the same appointment?</summary><p>No, every applicant including children needs their own slot and own set of documents. Book slots as close together as the centre allows so your family travels to London, Manchester or Edinburgh in one trip, not several.</p></details>
