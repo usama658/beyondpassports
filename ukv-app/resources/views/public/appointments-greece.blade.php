@@ -17,10 +17,13 @@
   the portal, booking rules and fees are entirely separate.
 
   The calendar is form-gated: it does not open until the whole application is
-  submitted, which no other country here does. And GVCW publishes no release
-  schedule at all, so Section 5 says so plainly rather than drawing a pattern
-  out of nothing. What it offers instead is a documented phone route when travel
-  is close.
+  submitted, which no other country here does.
+
+  Section 5 reads the year, not the week, because Greece runs on a quota the
+  Consulate in London sets per month across all three centres. Once a month is
+  full GVCW cannot add to it, so the season you travel in matters more than the
+  day you check. The heatmap is therefore seasonal, and the worst case on record
+  is in it: May 2026 sold out across the whole UK by the 6th.
 
   Payment comes before the appointment, not at the counter, so cancelling costs
   real money and the cancellation terms are published for the UK specifically.
@@ -1484,27 +1487,27 @@
   <div class="pagegridW4">
     <div class="headW4">
       <p class="eyebrow">Greece slot availability trends</p>
-      <h2>Practical tips: there is no published schedule</h2>
-      <p class="lede">GVCW publishes no release calendar for the UK at all, and we have found no reliable pattern to one. What there is instead is a safety valve: if nothing is showing and you travel within about three weeks, GVCW's own UK page tells you to call them with proof of your dates.</p>
+      <h2>Practical tips: the month is the unit, not the week</h2>
+      <p class="lede">Greece works to a monthly quota. The Consulate in London fixes how many appointments the UK gets each month across all three centres, and once that month is full GVCW cannot add more, whatever you are willing to pay. The next month's allocation opens partway through the current one. That makes the season you are travelling in matter far more than the day you happen to check.</p>
       <a class="btn" href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20need%20Greece%20appointment." target="_blank" rel="noopener">I need Greece appointment →</a>
     </div>
     <div>
       <div class="answerBannerM2">
-        <span class="k">If nothing shows</span>
-        <span class="big">Call them</span>
-        <span class="sub">Travelling within ~3 weeks unlocks a manual route</span>
+        <span class="k">Worst month on record</span>
+        <span class="big">Sold out by the 6th</span>
+        <span class="sub">May 2026, every UK slot, all three centres</span>
       </div>
       <div class="heatmapW4">
-        <div class="cellW4 lvl1"><span class="dow">Mon</span><span class="pc">No pattern</span></div>
-        <div class="cellW4 lvl1"><span class="dow">Tue</span><span class="pc">No pattern</span></div>
-        <div class="cellW4 lvl1"><span class="dow">Wed</span><span class="pc">No pattern</span></div>
-        <div class="cellW4 lvl1"><span class="dow">Thu</span><span class="pc">No pattern</span></div>
-        <div class="cellW4 lvl1"><span class="dow">Fri</span><span class="pc">No pattern</span></div>
-        <div class="cellW4 lvl1"><span class="dow">Sat</span><span class="pc">No pattern</span></div>
-        <div class="cellW4 lvl1"><span class="dow">Sun</span><span class="pc">No pattern</span></div>
+        <div class="cellW4 lvl0"><span class="dow">Jan&ndash;Feb</span><span class="pc">Open</span></div>
+        <div class="cellW4 lvl2"><span class="dow">Mar</span><span class="pc">Filling</span></div>
+        <div class="cellW4 lvl4"><span class="dow">Apr&ndash;Jun</span><span class="pc">Scarce</span></div>
+        <div class="cellW4 lvl4"><span class="dow">Jul&ndash;Aug</span><span class="pc">Scarce</span></div>
+        <div class="cellW4 lvl2"><span class="dow">Sep</span><span class="pc">Easing</span></div>
+        <div class="cellW4 lvl0"><span class="dow">Oct&ndash;Nov</span><span class="pc">Open</span></div>
+        <div class="cellW4 lvl2"><span class="dow">Dec</span><span class="pc">Busy</span></div>
       </div>
       <div class="hourstripV3" style="margin-top:16px">
-        <p class="labV3">One reported exception, by hour (UK time) <span class="pendingTag">Applicants report</span></p>
+        <p class="labV3">Cancellations within a sold-out month, by hour (UK time) <span class="pendingTag">Applicants report</span></p>
         <div class="hourrowV3">
           <div class="hcell lvl4"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div>
           <div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div><div class="hcell lvl0"></div>
@@ -1514,10 +1517,10 @@
     </div>
   </div>
   <div class="statstripW2">
-    <div class="statcardLight"><span class="k">Finish the form first</span><p class="v">The calendar does not open until your application is <b>submitted</b></p></div>
-    <div class="statcardLight"><span class="k">One reported window</span><p class="v">Unpaid slots are said to recycle around <b>1am to 2am</b></p></div>
+    <div class="statcardLight"><span class="k">Watch mid-month</span><p class="v">Next month's allocation opens <b>partway through</b> the current one</p></div>
+    <div class="statcardLight"><span class="k">Don't hammer refresh</span><p class="v">Rapid searching trips a silent limit. <b>Wait 10 minutes</b> and try again</p></div>
     <div class="statcardLight"><span class="k">Nothing showing?</span><p class="v">Within <b>3 weeks of travel</b>, call GVCW with proof. Lines are <b>Mon to Fri, 8:30am to 5:30pm</b></p></div>
-    <div class="statcardLight"><span class="k">Before you pay</span><p class="v">Your centre is fixed once booked. <b>Changing it costs the fee</b></p></div>
+    <div class="statcardLight"><span class="k">London goes first</span><p class="v">It takes the most volume. <b>Manchester and Edinburgh</b> hold on a little longer</p></div>
   </div>
 </div></section>
 
@@ -1553,9 +1556,9 @@
 <section class="tr-sec"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Questions</p><h2>Questions people ask</h2></div>
   <div class="tr-faqpanel"><div class="tr-faqd">
-    <details open><summary>When's the best time to check for a slot?</summary><p>There's no published schedule and no pattern we'd stand behind. One thing applicants do report is unpaid slots dropping back into the pool around 1am to 2am UK time, which is worth knowing but not worth staying up for. The more useful route is GVCW's own: if nothing is showing and you travel within about three weeks, their UK page tells you to contact them with proof of your travel dates and ask for a manual appointment.</p></details>
-    <details><summary>Is there a paid way to get a faster Greece appointment slot?</summary><p>GVCW sells Premium Lounge at £75. It buys a separate booking pool and a more comfortable counter, and applicants do report dates appearing under it when the standard category shows none. It changes nothing about the consulate's decision or how long that takes. There's no at-home biometrics service for Greece.</p></details>
-    <details><summary>How far in advance of my trip should I book?</summary><p>15 working days before travel is the legal minimum under the EU Visa Code, and you can apply up to 6 months ahead. One Greece-specific catch: your bank statements have to be dated within 7 days of the appointment, which is a tighter window than most, so don't print them the moment you book.</p></details>
+    <details open><summary>When's the best time to check for a slot?</summary><p>Think in months rather than days. The Greek Consulate in London sets a fixed quota of UK appointments per month across all three centres, and once a month fills GVCW cannot release more. The following month's allocation opens partway through the current one, so mid-month is when new inventory actually appears. Between releases, applicants report cancelled slots reappearing overnight, roughly 1am to 2am. One practical warning: searching repeatedly trips a silent rate limit that freezes results, so if the calendar stops responding, wait about ten minutes rather than clicking harder.</p></details>
+    <details><summary>Is there a paid way to get a faster Greece appointment slot?</summary><p>Sometimes, and in peak season it can be the only way. GVCW sells Premium Lounge at £75, which draws on a separate pool, and applicants report it showing dates within days when the standard calendar is empty for weeks. It buys you the appointment, not the decision: the consulate takes exactly as long either way. Worth being clear that this is not us recommending the upsell, it is what the portal does in April through August.</p></details>
+    <details><summary>How far in advance of my trip should I book?</summary><p>15 working days before travel is the legal minimum under the EU Visa Code, and you can apply up to 6 months ahead. For Greece the season matters more than the rule. April through August is the crunch: in May 2026 every UK appointment across all three centres was gone by the 6th of the month. October through February is usually calm, with dates open weeks ahead. If you are travelling in summer, treat the month your slots are released as your real deadline. One catch either way: your bank statements must be dated within 7 days of the appointment, so don't print them when you book.</p></details>
     <details><summary>Can my children or other family members book the same appointment?</summary><p>No, every applicant including children needs their own slot and own set of documents. Book slots as close together as the centre allows so your family travels to London, Manchester or Edinburgh in one trip, not several.</p></details>
     <details><summary>What documents do I actually need?</summary><p>Nine items across three groups: identity (passport, photos, application form, UK status), logistics (insurance, travel/accommodation, cover letter, appointment confirmation) and funding (bank statements). Greece adds three of its own. Flights must be paid, not just reserved, so the receipt has to show it. Bank statements must be dated within 7 days of the appointment. And if you're staying with family or friends, an invitation letter is not enough: your host has to issue a Solemn Declaration through Greece's own Gov.gr portal or at a KEP office, with their ID, tax clearance and proof they own the property. That takes time at their end, so ask early.</p></details>
     <details><summary>What do I actually bring on the day, versus the full document list?</summary><p>Your passport, a printed confirmation with its QR code, and originals plus the required photocopies. Only the applicant goes in, with one cabin bag at most. There are no walk-ins at Greece's centres, free or paid, and arriving more than 15 to 30 minutes late forfeits both the slot and the fee.</p></details>
