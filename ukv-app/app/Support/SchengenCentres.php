@@ -130,6 +130,10 @@ final class SchengenCentres
                 'note' => '⚠ Files route via Manchester, not London, adding ~2 days to processing', 'flag' => 'gotcha'],
         ],
 
+        // Shared buildings with Germany: same three TLScontact addresses, same Google
+        // listings, so these ratings and Germany's must be re-pulled together or they
+        // will drift apart. Jurisdiction is NOT shared, though: France has no consular
+        // area at all while Germany locks Scotland to Edinburgh.
         // TLScontact. France sets no consular area inside the UK, so all three are open to
         // everyone and none is flagged. What differs is the Saturday add-on and Edinburgh's
         // shorter payment window after the allocation email.
@@ -245,6 +249,35 @@ final class SchengenCentres
                 'coversLabel' => 'Not for visas', 'covers' => 'Civil matters for Polish citizens only, such as documents and registrations',
                 'note' => '⚠ No visa jurisdiction anywhere outside London, whichever city you live in',
                 'flag' => 'gotcha', 'node' => false],
+        ],
+
+        // TLScontact, in the exact same three buildings as France. Germany is simply another
+        // country processed inside them, so the ratings here are the same Google listings and
+        // must stay in step: re-pull one country's and you re-pull the other's, or two copies
+        // of one listing quietly diverge. France carries the matching note.
+        //
+        // Both figures were already hard-won. Incoming research for Germany repeated London
+        // as 3.5 (8,522), which is the untraceable number France's correction rejected, and
+        // Edinburgh as EH3 9DR, which turned out to be the seeder's city-centre placeholder
+        // leaking into a real address. Shared buildings mean the answers already exist here.
+        //
+        // Jurisdiction is NOT France's free choice, despite the shared addresses. Scotland is
+        // locked to Edinburgh. England outside five northern counties, plus Wales and NI, may
+        // use London or Manchester. Those five northern counties split by visa type: short
+        // stay to London or Manchester, long stay to Edinburgh.
+        'germany' => [
+            ['city' => 'London', 'address' => '18 Ryeland Boulevard, Ram Quarter, Wandsworth, London SW18 1UN', 'postcode' => 'SW18 1UN',
+                'hours' => 'Mon&ndash;Fri 7:30am&ndash;3:30pm', 'rating' => '3.9', 'reviews' => 3748,
+                'coversLabel' => 'England, Wales and NI', 'covers' => 'Everywhere the London Embassy covers, which is England bar five northern counties, plus Wales and Northern Ireland',
+                'note' => '✓ Free choice between here and Manchester if the London Embassy governs where you live', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '1 Portland Street, Manchester M1 3BE', 'postcode' => 'M1 3BE',
+                'hours' => 'Mon&ndash;Fri 7:30am&ndash;4pm', 'rating' => '3.8', 'reviews' => 2485,
+                'coversLabel' => 'England, Wales and NI', 'covers' => 'The same applicants London covers. Either centre is fine, and both route to the same Embassy',
+                'note' => '✓ Interchangeable with London, so pick on convenience rather than speed', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => 'Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DS', 'postcode' => 'EH3 9DS',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '4.1', 'reviews' => 1026,
+                'coversLabel' => 'Scotland only', 'covers' => 'Scottish residents must use Edinburgh. It also takes long-stay applications from the five northern English counties',
+                'note' => '⚠ Not optional for Scotland, and not open to you if you live in England or Wales', 'flag' => 'gotcha'],
         ],
 
         // Global Visa Center World, not VFS, though GVCW rents counters inside VFS's own
