@@ -234,7 +234,7 @@ final class SchengenCentres
             ['city' => 'London', 'address' => 'Consular Section, 10 Bouverie Street, London EC4Y 8AX', 'postcode' => 'EC4Y 8AX',
                 'hours' => 'Mon&ndash;Fri 9am&ndash;3:30pm', 'rating' => '3.1', 'reviews' => 1915,
                 'coversLabel' => 'The whole UK', 'covers' => 'One consulate for every UK applicant. No regional split and nothing to choose between',
-                'note' => '✓ Visas, biometrics and passport return all happen here, and the consul who takes your file is the one who decides it. Closed on Polish public holidays as well as UK ones, so check before you travel', 'flag' => null],
+                'note' => '✓ Visas, biometrics and passport return all happen here, and the consul who takes your file is the one who decides it. Closed on Polish public holidays as well as UK ones, and around holidays the counter can open for as little as two hours even when the building is open, so check before you travel', 'flag' => null],
             ['city' => 'Portland Place', 'address' => 'Embassy of Poland, 47 Portland Place, London W1B 1JH', 'postcode' => 'W1B 1JH',
                 'hours' => 'No visa counter', 'rating' => null, 'reviews' => null,
                 'coversLabel' => 'Not for visas', 'covers' => 'The diplomatic chancery. Poland&rsquo;s own guidance tells visa applicants not to come here',
