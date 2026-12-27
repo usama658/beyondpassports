@@ -50,7 +50,9 @@ class SchengenCentreSeeder extends Seeder
 // Two consulates process Romanian visas, not one. This stays as the fallback for the
         // day the hub page is removed; with the page in place the CENTRES list wins anyway.
         'romania'     => ['london', 'manchester'],
-        'slovakia'    => ['london'],
+        // Dual operator: VFS and BLS each run London and Edinburgh. Fallback only; with the
+        // hub page in place the CENTRES list wins and supplies all four.
+        'slovakia'    => ['london', 'edinburgh'],
     ];
 
     /** Default UK centre cities for the major operators (VFS / TLScontact / GVCW). */
@@ -62,42 +64,64 @@ class SchengenCentreSeeder extends Seeder
         $nodes = 0;
 
         foreach ($destinations as $destination) {
-            // Real per-centre detail where a hub page has established it, keyed by city.
+            // Real per-centre detail where a hub page has established it.
+            //
+            // This used to be keyed by strtolower(city), which quietly assumed one centre per
+            // city per country. Slovakia broke that: VFS and BLS BOTH run a centre in London
+            // and both in Edinburgh, so two rows share a city name. Under the old keying the
+            // second row silently overwrote the first and a real centre vanished with no
+            // error at all. Two optional fields now separate the three jobs the city name was
+            // doing at once:
+            //
+            //   'city'  the label a visitor reads, which may be "London (VFS)"
+            //   'geo'   which CITIES row supplies lat/lng and the fallback postcode
+            //   'key'   the node_key suffix, so two centres in one city stay distinct
+            //
+            // Both default from the city name, so every single-operator country is unchanged.
             //
             // Rows flagged node=false are display-only and skipped here. Poland's page lists
             // the two places applicants wrongly turn up at, the chancery at Portland Place
             // and the honorary consulates, as warning cards in the same grid, because being
             // told where NOT to go is the most useful thing on that page. They are not
             // application centres and must never become bookable SupplyNodes.
-            $known = [];
+            $rows = [];
             foreach (SchengenCentres::centres($destination->slug) as $c) {
                 if (($c['node'] ?? true) === false) {
                     continue;
                 }
-                $known[strtolower($c['city'])] = $c;
+                $geo = $c['geo'] ?? strtolower($c['city']);
+                $rows[] = ['geo' => $geo, 'suffix' => $c['key'] ?? $geo, 'centre' => $c];
             }
 
             // Countries with a hub page define their own centre list, and that list is what
             // the page shows visitors, so it wins. PER_COUNTRY stays as the override for
             // countries researched but not yet built; DEFAULT_CITIES catches the rest.
-            $cityKeys = $known !== []
-                ? array_keys($known)
-                : (self::PER_COUNTRY[$destination->slug] ?? self::DEFAULT_CITIES);
+            if ($rows === []) {
+                foreach (self::PER_COUNTRY[$destination->slug] ?? self::DEFAULT_CITIES as $cityKey) {
+                    $rows[] = ['geo' => $cityKey, 'suffix' => $cityKey, 'centre' => null];
+                }
+            }
 
-            foreach ($cityKeys as $cityKey) {
-                [$city, $lat, $lng, $postcode] = self::CITIES[$cityKey];
+            foreach ($rows as $row) {
+                [$city, $lat, $lng, $postcode] = self::CITIES[$row['geo']];
+
+                // The researched label wins over the CITIES display name, so a dual-operator
+                // country can say which operator a centre belongs to.
+                $city = $row['centre']['city'] ?? $city;
 
                 // Prefer the researched street address and real postcode over the city-centre
                 // approximation. The approximation stays as the fallback, and lat/lng are left
                 // alone either way: those are still city-centre points, not geocoded centres,
                 // so SlotService's nearest-centre ranking is approximate by design.
-                $address = $known[$cityKey]['address'] ?? null;
-                $postcode = $known[$cityKey]['postcode'] ?? $postcode;
+                $address = $row['centre']['address'] ?? null;
+                $postcode = $row['centre']['postcode'] ?? $postcode;
 
-                // London keeps the canonical key; other cities are suffixed.
-                $nodeKey = $cityKey === 'london'
+                // London keeps the canonical key; other cities are suffixed. A country with
+                // two London centres gives exactly one of them an explicit 'key', so the other
+                // keeps the canonical node and no existing row is orphaned.
+                $nodeKey = $row['suffix'] === 'london'
                     ? 'schengen-centre-'.$destination->slug
-                    : 'schengen-centre-'.$destination->slug.'-'.$cityKey;
+                    : 'schengen-centre-'.$destination->slug.'-'.$row['suffix'];
 
                 $node = SupplyNode::updateOrCreate(
                     ['node_key' => $nodeKey],

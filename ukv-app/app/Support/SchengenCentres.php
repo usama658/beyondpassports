@@ -88,7 +88,13 @@ final class SchengenCentres
         // eviza.mae.ro is the foreign-national portal; econsulat.ro is the Romanian-citizen
         // one and is linked from the same consulate homepages, which is a live confusion risk.
         'romania'       => ['Embassy direct (eViza)', 'https://eviza.mae.ro/', 'NOT VFS. eviza.mae.ro (NOT econsulat.ro): upload documents, an officer validates, then a calendar unlocks. London + Manchester only, assigned by address; Scotland goes to London. No service fee. Manchester is cash only.'],
-        'slovakia'      => ['Embassy direct', 'https://ezov.mzv.sk', 'NOT outsourced. e-application then email for appointment.'],
+// CORRECTED 2026-12-27. This said "Embassy direct, NOT outsourced", which was wrong.
+        // Slovakia's foreign ministry (London embassy, Schengen visa page) says short-stay
+        // applications go through a VFS Global OR BLS International centre in London or
+        // Edinburgh, booked directly with the centre. Embassy-direct remains only for Type D
+        // and a narrow exempt list. eZOV is still required, but it is a form generator that
+        // prints a barcoded PDF: no uploads, no screening, no booking, no payment.
+        'slovakia'      => ['VFS Global and BLS International', 'https://ezov.mzv.sk', 'DUAL OPERATOR, the only one. VFS and BLS both run London + Edinburgh, separate calendars and quotas. eZOV form generator first (print and sign, no uploads). London embassy decides all files.'],
         'slovenia'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/svn', 'London/Manchester/Edinburgh; or embassy direct.'],
         'spain'         => ['BLS International', 'https://uk.blsspainvisa.com/london/', 'Sole partner since Oct 2023. London/Manchester/Edinburgh. Strict jurisdiction, no cross-centre lodging.'],
         'sweden'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/swe/', 'London + Edinburgh. EUR20 VFS fee.'],
@@ -116,13 +122,15 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS)
         //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS)
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
         //   19 Newport Road, Cardiff CF24 0AA      3.8 (282)     iceland
+        //   20 St Andrew Street, London EC4A 3AG   2.7 (1,894)   spain, slovakia (BLS)
+        //   6 Dock Place, Suite 1A, Edinburgh      3.2 (265)     spain, slovakia (BLS)
         //
         // Cardiff shipped with no rating at first and that was the wrong call. 3.8 (282) was
         // confirmed on the Google listing for 19 Newport Road on 2026-12-27. What held it up
@@ -477,6 +485,45 @@ final class SchengenCentres
                 'coversLabel' => 'Not for visas', 'covers' => 'Consular services for Romanian citizens only. Both route visa applicants to London',
                 'note' => '⚠ Do not apply or turn up here. Scotland is assigned to London, not to Edinburgh, however much closer Edinburgh looks',
                 'flag' => 'gotcha', 'node' => false],
+        ],
+
+        // The first DUAL-OPERATOR country here. VFS Global and BLS International each run a
+        // centre in London and a centre in Edinburgh, for the same destination, on separate
+        // calendars with separate quotas. Four centres, two companies, two cities.
+        //
+        // This corrected our own OPERATORS row rather than the incoming research. It said
+        // "Embassy direct (eZOV), NOT outsourced", which is wrong: Slovakia's foreign
+        // ministry, on the London embassy's own Schengen page, says short-stay applications
+        // go through a VFS or BLS centre in London or Edinburgh, booked directly with the
+        // centre. Embassy-direct survives only for Type D and a few exempt categories. A
+        // third-party source also claimed Manchester; the ministry says two cities, so no.
+        //
+        // The 'geo' and 'key' fields exist because of this country. Rows used to be keyed by
+        // strtolower(city) on the way into SchengenCentreSeeder, so two rows called London
+        // silently overwrote each other and a centre vanished with no error. 'geo' picks the
+        // CITIES row for lat/lng, 'key' is the node_key suffix, and the VFS London row
+        // deliberately has no key so it keeps the canonical schengen-centre-slovakia node
+        // that already exists, rather than orphaning it.
+        //
+        // No rating here was researched. All four buildings are already verified under other
+        // countries: the VFS pair under Portugal, the BLS pair under Spain.
+        'slovakia' => [
+            ['city' => 'London (VFS)', 'geo' => 'london', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment and no operator lock. Any of the four will take your file',
+                'note' => '✓ No courier leg, and the embassy that decides your file is in the same city', 'flag' => null],
+            ['city' => 'London (BLS)', 'geo' => 'london', 'key' => 'london-bls', 'address' => '20 St Andrew Street, London EC4A 3AG', 'postcode' => 'EC4A 3AG',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '2.7', 'reviews' => 1894,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment and no operator lock. Any of the four will take your file',
+                'note' => '✓ Same city and same decision as the VFS centre, on a completely separate calendar. Worth checking when VFS shows nothing', 'flag' => null],
+            ['city' => 'Edinburgh (VFS)', 'geo' => 'edinburgh', 'key' => 'edinburgh-vfs', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment and no operator lock. Any of the four will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh (BLS)', 'geo' => 'edinburgh', 'key' => 'edinburgh-bls', 'address' => '6 Dock Place, Suite 1A, Edinburgh EH6 6LU', 'postcode' => 'EH6 6LU',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '3.2', 'reviews' => 265,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment and no operator lock. Any of the four will take your file',
+                'note' => '✓ Ten minutes from the VFS centre in Leith and on its own calendar, so check both before travelling south', 'flag' => null],
         ],
 
         // VFS Global, in the same three buildings Portugal uses, so the ratings come straight
