@@ -418,11 +418,22 @@ final class SchengenCentres
         // search, and it will turn them away. Naming the building beats describing the
         // category, and it keeps this card identical in shape to Norway's.
         //
-        // Rating is null on purpose. 3.9 (39) was reported for the embassy but could not be
-        // confirmed, and the same rule that held Cardiff back applies: no plausible-looking
-        // number without verification. Worth noting even if it is confirmed later that 39
-        // reviews of an embassy largely measure its diplomatic and citizen-services counters,
-        // not a visa desk that handles about 1,364 applications a year.
+        // Rating is null on purpose, and this one is VERIFIED-BUT-WITHHELD rather than
+        // unchecked. Do not go and research it again.
+        //
+        // 3.9 (39) was confirmed on 2026-12-28 for 27 Wilton Crescent SW1X 8SD, the address
+        // on the card. It is still not published, which is the opposite of the Cardiff call
+        // and for a different reason. Cardiff's 3.8 was withheld only because it was
+        // unverified, and went up the moment it was confirmed. This one is confirmed and the
+        // problem is the sample: 39 ratings against a published floor of 142 on this register
+        // (Romania London), with the next ones at 212, 265 and 282. Nearly four times thinner
+        // than anything else shown, so two or three unhappy visitors move the star by a third
+        // of a point. On top of that, 39 reviews of an embassy mostly measure its diplomatic
+        // and citizen-services counters, not a visa desk handling about 1,364 applications a
+        // year, so it would not be measuring the thing the card implies either.
+        //
+        // If the count ever climbs past roughly 140 it becomes publishable on the same terms
+        // as everything else here, and nothing but the sample size needs to change.
         'luxembourg' => [
             ['city' => 'London', 'address' => 'Embassy of Luxembourg, 27 Wilton Crescent, London SW1X 8SD', 'postcode' => 'SW1X 8SD',
                 'hours' => 'By appointment, arranged by email', 'rating' => null, 'reviews' => null,
