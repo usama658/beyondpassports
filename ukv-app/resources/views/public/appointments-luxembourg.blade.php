@@ -1402,7 +1402,7 @@
     <div class="colLeftN3">
       <p class="eyebrow">Centres &amp; process &middot; Luxembourg</p>
       <h2>How appointment booking works for Luxembourg</h2>
-      <p class="lede">One building in the whole UK takes Luxembourg visa applications, and there is no VFS or outsourced operator in between. That removes every choice other countries make you weigh, and replaces it with one risk: turning up at the wrong address. One of the two below is a place you must not go. Here's the walkthrough, start to finish.</p>
+      <p class="lede">One building in the whole UK takes Luxembourg visa applications, and there is no VFS or outsourced operator in between. That removes every choice other countries make you weigh, and replaces it with one risk: turning up at the wrong address. Two of the three below are places you must not go. Here's the walkthrough, start to finish.</p>
       <a class="btn" href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20need%20Luxembourg%20appointment." target="_blank" rel="noopener">I need Luxembourg appointment →</a>
     </div>
     @include('partials.appointment-centres', ['slug' => 'luxembourg'])

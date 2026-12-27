@@ -21,11 +21,12 @@
   <button class="tab{{ $i === 0 ? ' on' : '' }}{{ ($c['flag'] ?? null) === 'gotcha' ? ' gotcha' : '' }}" data-s2m2tab="{{ $i }}" type="button">{{ $c['city'] }}{!! ($c['flag'] ?? null) === 'gotcha' ? ' &#9888;' : '' !!}</button>
   @endforeach
 </div>
-{{-- The per-page rule is repeat(3), so any count other than three needs a modifier: four
-     would overflow into a fourth column, two would leave a hole where the third sat. Both
-     resolve to the same 2-up grid in ukv.css. Three centres get no class and stay as they
-     were. --}}
-@php($__cols = [2 => ' centregridN3--two', 4 => ' centregridN3--four'][count($__centres)] ?? '')
+{{-- The per-page rule is repeat(3). Three is also the floor: a country with fewer real
+     centres gets display-only warning cards up to three rather than a thinner grid, so only
+     four needs a modifier, to stop it overflowing into a fourth column. A --two modifier
+     existed briefly for Luxembourg and is gone with it; restoring it is one rule in ukv.css
+     plus a 2 => entry here, if the three-card floor is ever lifted. --}}
+@php($__cols = [4 => ' centregridN3--four'][count($__centres)] ?? '')
 <div class="centregridN3{{ $__cols }}">
   @foreach ($__centres as $c)
   <div class="cardN3{{ ($c['flag'] ?? null) === 'gotcha' ? ' gotcha' : '' }}">

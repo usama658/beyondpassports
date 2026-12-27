@@ -533,16 +533,15 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}
      641-900  the page stacks them in a flex column; this restores 2x2
      <=640    one card at a time behind tabs, deliberately left alone
 
-   --two does exactly the same job from the other direction. Norway is the first
-   two-centre country here, and two cards in a repeat(3) grid sit at a third of
-   the width each with a hole where the third would be. Same bands, same rule,
-   so both modifiers share the selectors below. A three-centre country still
-   gets neither class and is untouched. */
+   There is no --two. Three cards is a standing floor: a country with fewer real
+   centres fills up to three with display-only warning cards instead of running a
+   thinner grid, so the two-card case cannot occur. A --two modifier existed for a
+   few hours for Luxembourg and was removed when the floor was set; restoring it
+   means this selector plus a 2 => entry in the partial. A three-centre country
+   gets no class at all and is untouched. */
 @media (min-width:1101px){
-  .centregridN3.centregridN3--four,
-  .centregridN3.centregridN3--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .centregridN3.centregridN3--four{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:641px) and (max-width:900px){
-  .centregridN3.centregridN3--four,
-  .centregridN3.centregridN3--two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .centregridN3.centregridN3--four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }

@@ -399,10 +399,12 @@ final class SchengenCentres
         // Word document you print and sign by hand. The page must not describe this as a
         // calendar with different branding, because it is not comparable.
         //
-        // Two cards, which is what finally exercises the centregridN3--two modifier added for
-        // Norway and then not used by it: one bookable embassy and one honorary consulate that
-        // does no visa work. The warning card matters more here than anywhere, because with a
-        // single UK location the only navigational mistake available is going to the wrong one.
+        // Three cards: one bookable embassy and two warnings. Minimum three is a standing
+        // layout rule, and here it is also the honest count, because Luxembourg produces two
+        // distinct navigational mistakes rather than one. Going to the Edinburgh honorary
+        // consulate is the obvious one. Looking for a VFS centre is the commoner one, since
+        // every other destination on this site has one and those buildings really do exist in
+        // other cities, just never for Luxembourg.
         //
         // Rating is null on purpose. 3.9 (39) was reported for the embassy but could not be
         // confirmed, and the same rule that held Cardiff back applies: no plausible-looking
@@ -415,10 +417,21 @@ final class SchengenCentres
                 'coversLabel' => 'The whole UK', 'covers' => 'One embassy for every UK applicant. No regional split and nothing to choose between',
                 'note' => '✓ Application, biometrics, the fee at the counter and collection all happen here, and the officer who takes your file is in the building that decides it',
                 'flag' => null],
-            ['city' => 'Edinburgh', 'address' => 'Honorary Consulate, 22 Hanover Street, Edinburgh', 'postcode' => null,
+            ['city' => 'Edinburgh', 'address' => "Honorary Consulate, The Merchants' Hall, 22 Hanover Street, Edinburgh EH2 2EP", 'postcode' => null,
                 'hours' => 'No visa counter', 'rating' => null, 'reviews' => null,
                 'coversLabel' => 'Not for visas', 'covers' => 'Civil and community matters only. It cannot take an application, documents or biometrics',
                 'note' => '⚠ Do not go here for an appointment. Scottish and Northern Irish applicants have to travel to London, so build that into the dates you propose',
+                'flag' => 'gotcha', 'node' => false],
+            // The third card is the mistake this country actually produces. Every other
+            // destination on the site has a VFS, TLScontact or BLS centre, and those buildings
+            // exist in Manchester, Birmingham, Cardiff and Edinburgh serving other countries.
+            // Someone searching "Luxembourg visa centre near me" finds one and assumes. There
+            // is no operator for Luxembourg at all, so saying so explicitly is worth more than
+            // a card listing somewhere real.
+            ['city' => 'VFS and TLS centres', 'address' => 'No operator centre anywhere in the UK handles Luxembourg', 'postcode' => null,
+                'hours' => 'Not applicable', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Not for visas', 'covers' => 'VFS, TLScontact and BLS run UK centres for other countries. None of them is contracted by Luxembourg',
+                'note' => '⚠ There is no centre to book and no slot to buy. Agencies advertising priority Luxembourg appointments are selling access to something that does not exist',
                 'flag' => 'gotcha', 'node' => false],
         ],
 
