@@ -31,8 +31,19 @@ class SchengenPortalSeeder extends Seeder
         $updated = 0;
         foreach (self::MAP as $slug => [$operator, $url, $note]) {
             // Match the country's London node AND any city variants (schengen-centre-{slug}[-city]).
-            $nodes = SupplyNode::where('node_key', 'schengen-centre-'.$slug)
-                ->orWhere('node_key', 'like', 'schengen-centre-'.$slug.'-%')
+            //
+            // Grouped, and we_book_here is checked, for two separate reasons. The grouping is
+            // required the moment any other condition joins this query: bare where()->orWhere()
+            // would bind as "key = X OR (key LIKE Y AND ...)" and silently stamp retired rows.
+            // The flag itself is the point: SchengenCentreSeeder now stands down centres a
+            // country no longer uses, and stamping those with a fresh operator and booking URL
+            // is exactly what made Norway's stranded Manchester node look maintained for days.
+            $nodes = SupplyNode::query()
+                ->where('we_book_here', true)
+                ->where(function ($q) use ($slug) {
+                    $q->where('node_key', 'schengen-centre-'.$slug)
+                        ->orWhere('node_key', 'like', 'schengen-centre-'.$slug.'-%');
+                })
                 ->get();
             foreach ($nodes as $node) {
                 $node->contact = $url;

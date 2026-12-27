@@ -20,6 +20,12 @@ use Illuminate\Database\Seeder;
  * Re-run safe (updateOrCreate). Creates NO availability rows — the board stays honest-empty until
  * ops set real data. Coordinates are city-centre approximations; ops refine the exact centre
  * address. Operator + booking URL are stamped separately by SchengenPortalSeeder.
+ *
+ * It also RETIRES. For a long time this seeder only ever created and updated, so a country that
+ * lost a centre kept a bookable node for it forever and SlotService::holdForOrder would happily
+ * match an applicant to it. Each run now sets we_book_here = false on any `schengen-centre-{slug}`
+ * node that is not in the country's current list. Not a delete: the flag is what the routing
+ * reads, it is reversible, and the destination pivot is left intact so a centre can come back.
  */
 class SchengenCentreSeeder extends Seeder
 {
@@ -47,12 +53,17 @@ class SchengenCentreSeeder extends Seeder
         // Embassy-direct: a single consular office (London) — no operator centre network.
         'luxembourg'  => ['london'],
         'poland'      => ['london'],
-// Two consulates process Romanian visas, not one. This stays as the fallback for the
+        // Two consulates process Romanian visas, not one. This stays as the fallback for the
         // day the hub page is removed; with the page in place the CENTRES list wins anyway.
         'romania'     => ['london', 'manchester'],
         // Dual operator: VFS and BLS each run London and Edinburgh. Fallback only; with the
         // hub page in place the CENTRES list wins and supplies all four.
         'slovakia'    => ['london', 'edinburgh'],
+        // Sweden has never run a Manchester centre. Without this row it fell to
+        // DEFAULT_CITIES and the seeder created one every run, so ops could be told to send
+        // a Sweden applicant to a counter that does not serve them. The operator note has
+        // said "London + Edinburgh" the whole time; only this list disagreed.
+        'sweden'      => ['london', 'edinburgh'],
     ];
 
     /** Default UK centre cities for the major operators (VFS / TLScontact / GVCW). */
@@ -62,6 +73,7 @@ class SchengenCentreSeeder extends Seeder
     {
         $destinations = Destination::where('visa_type', 'Schengen')->get();
         $nodes = 0;
+        $standDowns = 0;
 
         foreach ($destinations as $destination) {
             // Real per-centre detail where a hub page has established it.
@@ -102,6 +114,8 @@ class SchengenCentreSeeder extends Seeder
                 }
             }
 
+            $liveKeys = [];
+
             foreach ($rows as $row) {
                 [$city, $lat, $lng, $postcode] = self::CITIES[$row['geo']];
 
@@ -139,10 +153,50 @@ class SchengenCentreSeeder extends Seeder
                 );
 
                 $node->destinations()->syncWithoutDetaching([$destination->id]);
+                $liveKeys[] = $nodeKey;
                 $nodes++;
             }
+
+            // Stand down any centre this country no longer has.
+            //
+            // The seeder only ever created and updated, never retired, so a country that lost
+            // a centre kept a bookable node pointing at it forever. Two real cases: Norway
+            // gained a CENTRES list that excludes Manchester, leaving the Manchester node
+            // created by earlier default runs stranded, and Sweden was taking DEFAULT_CITIES
+            // and having a Manchester node minted every single run despite never having one.
+            // Both were live in SlotService::holdForOrder, which filters on we_book_here and
+            // the destination pivot, so ops could be told to send an applicant to a counter
+            // that would turn them away.
+            //
+            // we_book_here = false rather than delete: it is the flag the routing actually
+            // reads, it is reversible, and it keeps any history hanging off the row. The
+            // pivot is left alone deliberately, so the link survives if a centre returns.
+            //
+            // Never run the stand-down with an empty live list: whereNotIn([]) matches
+            // everything and would retire the whole country. It cannot currently happen,
+            // because an empty CENTRES list falls back to PER_COUNTRY or DEFAULT_CITIES, but
+            // the cost of being wrong here is a country with no bookable centre at all.
+            if ($liveKeys === []) {
+                continue;
+            }
+
+            $retired = SupplyNode::query()
+                ->where('type', SupplyNodeType::Centre)
+                ->where('we_book_here', true)
+                ->where(function ($q) use ($destination) {
+                    $q->where('node_key', 'schengen-centre-'.$destination->slug)
+                        ->orWhere('node_key', 'like', 'schengen-centre-'.$destination->slug.'-%');
+                })
+                ->whereNotIn('node_key', $liveKeys)
+                ->update(['we_book_here' => false]);
+
+            $standDowns += $retired;
         }
 
         $this->command?->info("SchengenCentreSeeder: seeded {$nodes} application-centre nodes across ".$destinations->count().' countries.');
+
+        if ($standDowns > 0) {
+            $this->command?->warn("SchengenCentreSeeder: stood down {$standDowns} centre node(s) no longer served by their country.");
+        }
     }
 }
