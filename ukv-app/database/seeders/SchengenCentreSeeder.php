@@ -193,10 +193,13 @@ class SchengenCentreSeeder extends Seeder
             $standDowns += $retired;
         }
 
-        $this->command?->info("SchengenCentreSeeder: seeded {$nodes} application-centre nodes across ".$destinations->count().' countries.');
-
-        if ($standDowns > 0) {
-            $this->command?->warn("SchengenCentreSeeder: stood down {$standDowns} centre node(s) no longer served by their country.");
-        }
+        // Both numbers on the one line that is known to print. The stand-down count started
+        // as a separate conditional warn() and did not appear on the run that retired Norway's
+        // and Sweden's Manchester nodes, which had to be confirmed against the database
+        // instead. A silent retirement is the one thing this feature must never be.
+        $this->command?->info(
+            "SchengenCentreSeeder: seeded {$nodes} application-centre nodes across "
+            .$destinations->count()." countries, stood down {$standDowns}."
+        );
     }
 }
