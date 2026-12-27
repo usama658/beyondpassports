@@ -2179,7 +2179,7 @@ wireAutoplay('trackHH6', buildCardStack('HH6', 'trackHH6'));
   var C=[
    ["United Kingdom","GB","+44",[10,10]],["Ireland","IE","+353",[7,9]],["France","FR","+33",[9,9]],
    ["Germany","DE","+49",[10,11]],["Spain","ES","+34",[9,9]],["Italy","IT","+39",[9,10]],
-   ["Netherlands","NL","+31",[9,9]],["Belgium","BE","+32",[8,9]],["France","PT","+351",[9,9]],
+   ["Netherlands","NL","+31",[9,9]],["Belgium","BE","+32",[8,9]],["Portugal","PT","+351",[9,9]],
    ["Poland","PL","+48",[9,9]],["Greece","GR","+30",[10,10]],["Austria","AT","+43",[9,13]],
    ["Czechia","CZ","+420",[9,9]],["Switzerland","CH","+41",[9,9]],["Sweden","SE","+46",[7,9]],
    ["Denmark","DK","+45",[8,8]],["Norway","NO","+47",[8,8]],["United States","US","+1",[10,10]],
