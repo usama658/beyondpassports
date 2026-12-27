@@ -71,7 +71,7 @@ final class SchengenCentres
         // destination on the form.
         'liechtenstein' => ['VFS Global (via Switzerland)', 'https://visa.vfsglobal.com/gbr/en/che', 'Represented by Switzerland: no separate centre, booking or sticker. Book Switzerland, name Liechtenstein on the form. Only long-stay goes to Vaduz.'],
         'lithuania'     => ['VFS Global', 'https://www.vfsglobal.com/lithuania/uk/', 'London/Manchester/Edinburgh/Cardiff.'],
-        'luxembourg'    => ['Embassy direct', 'https://londres.mae.lu/en/service_citoyens/visa-immigration.html', 'No VFS/TLS. Book by email, appointment only.'],
+        'luxembourg'    => ['Embassy direct', 'https://londres.mae.lu/en/service_citoyens/visa-immigration.html', 'No VFS/TLS and no portal at all. Book by emailing londres.consulat@mae.etat.lu; an officer replies with a date. Paper form, fee at the counter, no service fee. London only; Edinburgh honorary consulate does no visa work.'],
         'malta'         => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/mlt/book-an-appointment', 'Book directly.'],
         'netherlands'   => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/nld/book-an-appointment', 'London/Manchester/Edinburgh/Birmingham.'],
 // TWO centres, London and Edinburgh. Manchester does not take Norway, so this must
@@ -391,6 +391,35 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
                 'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+        ],
+
+        // Embassy direct, like Poland, and even lighter: there is no operator and no booking
+        // system of any kind. Not a portal, not e-Konsulat, nothing. You email the consular
+        // inbox and an officer replies proposing a date, and the application form itself is a
+        // Word document you print and sign by hand. The page must not describe this as a
+        // calendar with different branding, because it is not comparable.
+        //
+        // Two cards, which is what finally exercises the centregridN3--two modifier added for
+        // Norway and then not used by it: one bookable embassy and one honorary consulate that
+        // does no visa work. The warning card matters more here than anywhere, because with a
+        // single UK location the only navigational mistake available is going to the wrong one.
+        //
+        // Rating is null on purpose. 3.9 (39) was reported for the embassy but could not be
+        // confirmed, and the same rule that held Cardiff back applies: no plausible-looking
+        // number without verification. Worth noting even if it is confirmed later that 39
+        // reviews of an embassy largely measure its diplomatic and citizen-services counters,
+        // not a visa desk that handles about 1,364 applications a year.
+        'luxembourg' => [
+            ['city' => 'London', 'address' => 'Embassy of Luxembourg, 27 Wilton Crescent, London SW1X 8SD', 'postcode' => 'SW1X 8SD',
+                'hours' => 'By appointment, arranged by email', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'The whole UK', 'covers' => 'One embassy for every UK applicant. No regional split and nothing to choose between',
+                'note' => '✓ Application, biometrics, the fee at the counter and collection all happen here, and the officer who takes your file is in the building that decides it',
+                'flag' => null],
+            ['city' => 'Edinburgh', 'address' => 'Honorary Consulate, 22 Hanover Street, Edinburgh', 'postcode' => null,
+                'hours' => 'No visa counter', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Not for visas', 'covers' => 'Civil and community matters only. It cannot take an application, documents or biometrics',
+                'note' => '⚠ Do not go here for an appointment. Scottish and Northern Irish applicants have to travel to London, so build that into the dates you propose',
+                'flag' => 'gotcha', 'node' => false],
         ],
 
         // VFS Global, in the same three buildings Portugal uses, so the ratings come straight
