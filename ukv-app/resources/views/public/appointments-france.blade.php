@@ -19,7 +19,7 @@
 @section('title', 'Find the Earliest France Appointments | Schengen Visa from UK')
 @section('description', "Find the earliest France Schengen visa appointments from the UK. Live slot checks across London, Manchester and Edinburgh, from £49.")
 @section('ogImage', asset('assets/img/destinations/france.jpg'))
-@section('ogImageAlt', 'The Eiffel Tower seen from Trocadero, Paris')
+@section('ogImageAlt', 'The Eiffel Tower above the Seine at dusk, with boats moored along the quay, Paris')
 
 @push('head')
 {{-- The section CSS below is fenced (see the directive on the next line):
