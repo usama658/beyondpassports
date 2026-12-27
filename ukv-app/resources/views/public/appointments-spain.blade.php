@@ -1439,7 +1439,7 @@
     </div>
     <div class="sliderBase">
       <div id="stackWrapHH6">
-        <div class="viewportHH6" id="viewportHH6"><div class="trackHH6" id="trackHH6"></div></div>
+        <div class="viewportHH6" id="viewportHH6">@include('partials.appointment-documents')</div>
         <div class="navBase">
           <button id="prevHH6">‹</button>
           <div class="dotsBase" id="dotsHH6"></div>
@@ -1764,17 +1764,7 @@ var STEPS = @json($__steps);
 })();
 
 /* ===== Section 3: documents checklist (HH6 card-behind-card stack) ===== */
-var DOCS = [
-  {cat:"Identity", st:"Visa application form", sd:"Completed Schengen short-stay (Type C) visa application form.", img:"{{ $__a }}docimgs/doc1.jpg", alt:"Completed Schengen visa application form"},
-  {cat:"Identity", st:"Passport", sd:"Valid for at least 3 months beyond departure, issued within the last 10 years, with 2 blank pages.", img:"{{ $__a }}docimgs/doc2.jpg", alt:"UK passport open to a blank visa page"},
-  {cat:"Identity", st:"Passport-style photos", sd:"Two recent photos to Schengen specification.", img:"{{ $__a }}docimgs/doc3.jpg", alt:"Two passport-style photos to Schengen specification"},
-  {cat:"Identity", st:"UK residence / immigration status", sd:"Proof of your UK status, for non-British passport holders. This is now usually a share code generated from your UKVI account rather than the card itself, and codes expire, so create yours close to the appointment.", img:"{{ $__a }}docimgs/doc4.jpg", alt:"UK residence or immigration status document"},
-  {cat:"Logistics", st:"Travel insurance", sd:"Medical cover for the whole Schengen Area, minimum EUR 30,000.", img:"{{ $__a }}docimgs/doc5.jpg", alt:"Travel insurance policy covering the Schengen area", pos:"64% center"},
-  {cat:"Logistics", st:"Accommodation & travel booking", sd:"Proof of accommodation and round-trip travel for the whole stay.", img:"{{ $__a }}docimgs/doc6.jpg", alt:"Accommodation booking and round-trip travel confirmation", pos:"87% center"},
-  {cat:"Logistics", st:"Cover letter", sd:"A short letter explaining your trip's purpose, dates, and that you'll return to the UK. We help draft this.", img:"{{ $__a }}docimgs/doc7.jpg", alt:"Cover letter explaining the trip's purpose and dates"},
-  {cat:"Logistics", st:"Appointment confirmation", sd:"Confirmation of your biometrics appointment at the application centre. We book this for you.", img:"{{ $__a }}docimgs/doc8.jpg", alt:"Biometrics appointment confirmation at the visa centre", pos:"5% center"},
-  {cat:"Funding", st:"Evidence of sufficient funds", sd:"Recent bank statements showing you can cover the trip.", img:"{{ $__a }}docimgs/doc9.jpg", alt:"Bank statements showing sufficient travel funds"},
-];
+var DOCS = @json(\App\Support\AppointmentDocuments::items($__a));
 var CATS = ["Identity","Logistics","Funding"];
 var CIRC = 2 * Math.PI * 42;
 var N = DOCS.length;
@@ -1849,9 +1839,9 @@ function wireAutoplay(trackId, cf){
 function buildCardStack(suffix, trackId){
   document.getElementById('cats'+suffix).innerHTML = catsHtml(suffix);
   var track = document.getElementById(trackId);
-  track.innerHTML = DOCS.map(function(d,i){
-    return '<div class="itemBase cardFF1" data-i="'+i+'" data-cat="'+d.cat+'">'+cardInner(d,i)+'</div>';
-  }).join('');
+  // The cards are rendered server side by partials.appointment-documents, so this no
+  // longer writes to the track. It used to fill it from DOCS via innerHTML, which kept
+  // nine items of guidance out of the served HTML entirely.
   var dotsEl = document.getElementById('dots'+suffix);
   dotsEl.innerHTML = DOCS.map(function(_,i){ return '<span data-i="'+i+'"></span>'; }).join('');
   var cards = Array.prototype.slice.call(track.querySelectorAll('.cardFF1'));
