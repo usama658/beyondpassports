@@ -1374,7 +1374,7 @@
       <a class="hrs-btn" href="#" id="hrsLink" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.2.5.2.5.4.1.1.1.8-.2 1.4z"/></svg>Open now</a>
     </div>
     <div class="statstrip" id="heroStatstrip">
-      <div class="statcard"><span class="k">Slovenia refusal rate</span><p class="v"><b>8.9%</b> of UK applications refused in 2025, under the 10.6% UK-wide average</p></div>
+      <div class="statcard"><span class="k">Slovenia refusal rate</span><p class="v"><b>8.9%</b> of UK applications refused in 2025, under the 10.6% UK-wide average and well under half Slovenia's own 21.4% worldwide</p></div>
       <div class="statcard"><span class="k">The Embassy is not an option</span><p class="v">It takes <b>exempt categories only</b>. Ordinary applications go to VFS</p></div>
       <div class="statcard"><span class="k">Who decides</span><p class="v"><b>London, always.</b> Manchester and Edinburgh collect and courier, adding 2 to 5 days</p></div>
     </div>
