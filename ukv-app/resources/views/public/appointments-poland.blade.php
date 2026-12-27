@@ -1386,7 +1386,27 @@
 
   <div class="railrowF5">
     <p class="railHeadT4">The walkthrough</p>
-    <div class="stepsrailF5" id="stepsF5"></div>
+    {{-- The step rail is rendered here, server side, and NOT built by JavaScript.
+     It used to be an empty div filled by innerHTML from the STEPS array further
+     down, which meant six steps of real content on every hub were missing from the
+     served HTML. A static fetch saw nothing, which is how an audit came to report a
+     warning as absent when it was on the page. STEPS is still emitted for the mobile
+     tracker, from this same array, so the two cannot drift apart. --}}
+@php
+    $__steps = [
+    ['st' => 'Go to the right building', 'sd' => '10 Bouverie Street only. The embassy at Portland Place takes no applications.'],
+    ['st' => 'Register on e-Konsulat', 'sd' => 'The consulate\'s own system. No operator, no booking fee, no app.'],
+    ['st' => 'Sunday at 11, or the draw', 'sd' => 'Tourist slots drop weekly and go in minutes. Other categories wait for a random assignment.'],
+    ['st' => 'Appointment Day', 'sd' => 'Everything printed in advance. No phone screens, no USB sticks, and nothing is printed for you there.'],
+    ['st' => 'Processing', 'sd' => '15 days as a minimum, up to 45. Decided in the same building, so nothing is couriered.'],
+    ['st' => 'Outcome', 'sd' => 'Collect your passport from the same consular section that took the application.'],
+    ];
+@endphp
+<div class="stepsrailF5" id="stepsF5">
+  @foreach ($__steps as $__i => $__s)
+  <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>
+  @endforeach
+</div>
     <div class="s2TrackM2" id="s2TrackM2">
       <div class="lbl"><b>The walkthrough</b><span id="s2m2StageText">Step 1 of 6</span></div>
       <div class="s2segsM2" id="s2segsM2"></div>
@@ -1722,17 +1742,7 @@ document.getElementById('statusSelect').innerHTML = STATUSES.map(function(s){ re
   window.setSlotAvailability(parseInt(countEl.textContent, 10) || 0);
 })();
 
-var STEPS = [
-  {st:"Go to the right building", sd:"10 Bouverie Street only. The embassy at Portland Place takes no applications."},
-  {st:"Register on e-Konsulat", sd:"The consulate's own system. No operator, no booking fee, no app."},
-  {st:"Sunday at 11, or the draw", sd:"Tourist slots drop weekly and go in minutes. Other categories wait for a random assignment."},
-  {st:"Appointment Day", sd:"Everything printed in advance. No phone screens, no USB sticks, and nothing is printed for you there."},
-  {st:"Processing", sd:"15 days as a minimum, up to 45. Decided in the same building, so nothing is couriered."},
-  {st:"Outcome", sd:"Collect your passport from the same consular section that took the application."},
-];
-document.getElementById('stepsF5').innerHTML = STEPS.map(function(s,i){
-  return '<div class="stepF5"><div class="sq">'+(i+1)+'</div><p class="st">'+s.st+'</p><p class="sd">'+s.sd+'</p></div>';
-}).join('');
+var STEPS = @json($__steps);
 
 /* ===== Mobile-only (<=640px): "M2" tab switcher over the 3 cardN3 cards +
    slim progress tracker replacing the step rail, reusing STEPS above. ===== */

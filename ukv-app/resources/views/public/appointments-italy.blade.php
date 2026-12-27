@@ -1372,7 +1372,27 @@
 
   <div class="railrowF5">
     <p class="railHeadT4">The walkthrough</p>
-    <div class="stepsrailF5" id="stepsF5"></div>
+    {{-- The step rail is rendered here, server side, and NOT built by JavaScript.
+     It used to be an empty div filled by innerHTML from the STEPS array further
+     down, which meant six steps of real content on every hub were missing from the
+     served HTML. A static fetch saw nothing, which is how an audit came to report a
+     warning as absent when it was on the page. STEPS is still emitted for the mobile
+     tracker, from this same array, so the two cannot drift apart. --}}
+@php
+    $__steps = [
+    ['st' => 'Find your centre', 'sd' => 'Your UK address assigns it. Applying out of district without good reason can be refused at the counter.'],
+    ['st' => 'Book in the app', 'sd' => 'Short-stay booking is in the VFS mobile app, not the website. Up to 6 months ahead, 15 days minimum.'],
+    ['st' => 'Secure your slot', 'sd' => 'Batches land mid-month and go within hours. There are no walk-ins, so the slot is the only way in.'],
+    ['st' => 'Appointment Day', 'sd' => 'Bring the printed QR confirmation. Only you go in, and arriving late forfeits the slot and the fee.'],
+    ['st' => 'Processing', 'sd' => 'London decides every case. From Manchester or Edinburgh, add 2 to 3 days for the courier leg.'],
+    ['st' => 'Outcome', 'sd' => 'Collect your passport or await delivery once the consulate has decided.'],
+    ];
+@endphp
+<div class="stepsrailF5" id="stepsF5">
+  @foreach ($__steps as $__i => $__s)
+  <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>
+  @endforeach
+</div>
     <div class="s2TrackM2" id="s2TrackM2">
       <div class="lbl"><b>The walkthrough</b><span id="s2m2StageText">Step 1 of 6</span></div>
       <div class="s2segsM2" id="s2segsM2"></div>
@@ -1708,17 +1728,7 @@ document.getElementById('statusSelect').innerHTML = STATUSES.map(function(s){ re
   window.setSlotAvailability(parseInt(countEl.textContent, 10) || 0);
 })();
 
-var STEPS = [
-  {st:"Find your centre", sd:"Your UK address assigns it. Applying out of district without good reason can be refused at the counter."},
-  {st:"Book in the app", sd:"Short-stay booking is in the VFS mobile app, not the website. Up to 6 months ahead, 15 days minimum."},
-  {st:"Secure your slot", sd:"Batches land mid-month and go within hours. There are no walk-ins, so the slot is the only way in."},
-  {st:"Appointment Day", sd:"Bring the printed QR confirmation. Only you go in, and arriving late forfeits the slot and the fee."},
-  {st:"Processing", sd:"London decides every case. From Manchester or Edinburgh, add 2 to 3 days for the courier leg."},
-  {st:"Outcome", sd:"Collect your passport or await delivery once the consulate has decided."},
-];
-document.getElementById('stepsF5').innerHTML = STEPS.map(function(s,i){
-  return '<div class="stepF5"><div class="sq">'+(i+1)+'</div><p class="st">'+s.st+'</p><p class="sd">'+s.sd+'</p></div>';
-}).join('');
+var STEPS = @json($__steps);
 
 /* ===== Mobile-only (<=640px): "M2" tab switcher over the 3 cardN3 cards +
    slim progress tracker replacing the step rail, reusing STEPS above. ===== */

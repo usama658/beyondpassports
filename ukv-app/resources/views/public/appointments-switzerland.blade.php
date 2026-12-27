@@ -1409,7 +1409,27 @@
 
   <div class="railrowF5">
     <p class="railHeadT4">The walkthrough</p>
-    <div class="stepsrailF5" id="stepsF5"></div>
+    {{-- The step rail is rendered here, server side, and NOT built by JavaScript.
+     It used to be an empty div filled by innerHTML from the STEPS array further
+     down, which meant six steps of real content on every hub were missing from the
+     served HTML. A static fetch saw nothing, which is how an audit came to report a
+     warning as absent when it was on the page. STEPS is still emitted for the mobile
+     tracker, from this same array, so the two cannot drift apart. --}}
+@php
+    $__steps = [
+    ['st' => 'Check your funds', 'sd' => 'CHF 100 per day of stay. If a Swiss host covers you instead, start their form early.'],
+    ['st' => 'Book on the right site', 'sd' => 'Up to 6 months ahead. VFS runs a mirror portal for the reverse direction, so check.'],
+    ['st' => 'Secure your slot', 'sd' => 'No release day. Rolling 2 to 6 week window, with a waitlist only once a category empties.'],
+    ['st' => 'Appointment Day', 'sd' => 'Any of the three. Everything on paper, nothing on a screen, and the EUR90 is paid here.'],
+    ['st' => 'Processing', 'sd' => 'London decides most files. Security or nationality checks go to SEM in Bern, the slow path.'],
+    ['st' => 'Outcome', 'sd' => 'Collect or courier. Refused? Objection to SEM, in German, French or Italian only.'],
+    ];
+@endphp
+<div class="stepsrailF5" id="stepsF5">
+  @foreach ($__steps as $__i => $__s)
+  <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>
+  @endforeach
+</div>
     <div class="s2TrackM2" id="s2TrackM2">
       <div class="lbl"><b>The walkthrough</b><span id="s2m2StageText">Step 1 of 6</span></div>
       <div class="s2segsM2" id="s2segsM2"></div>
@@ -1748,17 +1768,7 @@ document.getElementById('statusSelect').innerHTML = STATUSES.map(function(s){ re
   window.setSlotAvailability(parseInt(countEl.textContent, 10) || 0);
 })();
 
-var STEPS = [
-  {st:"Check your funds", sd:"CHF 100 per day of stay. If a Swiss host covers you instead, start their form early."},
-  {st:"Book on the right site", sd:"Up to 6 months ahead. VFS runs a mirror portal for the reverse direction, so check."},
-  {st:"Secure your slot", sd:"No release day. Rolling 2 to 6 week window, with a waitlist only once a category empties."},
-  {st:"Appointment Day", sd:"Any of the three. Everything on paper, nothing on a screen, and the EUR90 is paid here."},
-  {st:"Processing", sd:"London decides most files. Security or nationality checks go to SEM in Bern, the slow path."},
-  {st:"Outcome", sd:"Collect or courier. Refused? Objection to SEM, in German, French or Italian only."},
-];
-document.getElementById('stepsF5').innerHTML = STEPS.map(function(s,i){
-  return '<div class="stepF5"><div class="sq">'+(i+1)+'</div><p class="st">'+s.st+'</p><p class="sd">'+s.sd+'</p></div>';
-}).join('');
+var STEPS = @json($__steps);
 
 /* ===== Mobile-only (<=640px): "M2" tab switcher over the 3 cardN3 cards +
    slim progress tracker replacing the step rail, reusing STEPS above. ===== */

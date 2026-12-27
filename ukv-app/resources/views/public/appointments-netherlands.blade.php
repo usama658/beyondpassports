@@ -1380,7 +1380,27 @@
 
   <div class="railrowF5">
     <p class="railHeadT4">The walkthrough</p>
-    <div class="stepsrailF5" id="stepsF5"></div>
+    {{-- The step rail is rendered here, server side, and NOT built by JavaScript.
+     It used to be an empty div filled by innerHTML from the STEPS array further
+     down, which meant six steps of real content on every hub were missing from the
+     served HTML. A static fetch saw nothing, which is how an audit came to report a
+     warning as absent when it was on the page. STEPS is still emitted for the mobile
+     tracker, from this same array, so the two cannot drift apart. --}}
+@php
+    $__steps = [
+    ['st' => 'Pick a centre', 'sd' => 'Any of the four, wherever you live. London has no courier leg; the others add 2 to 5 days.'],
+    ['st' => 'Book on the website', 'sd' => 'Not an app for this one. Up to 6 months ahead, 15 working days before travel at the latest.'],
+    ['st' => 'Secure your slot', 'sd' => 'If the calendar is empty, join the waitlist. When the email lands, go back and claim a date yourself.'],
+    ['st' => 'Appointment Day', 'sd' => 'Bring the printed QR confirmation. Only you go in, and arriving late forfeits the slot and the fee.'],
+    ['st' => 'Processing', 'sd' => 'The Hague decides. From Birmingham, Manchester or Edinburgh, add 2 to 5 days of courier transit.'],
+    ['st' => 'Outcome', 'sd' => 'Collect in person in the afternoon window at your centre, or pay for courier return.'],
+    ];
+@endphp
+<div class="stepsrailF5" id="stepsF5">
+  @foreach ($__steps as $__i => $__s)
+  <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>
+  @endforeach
+</div>
     <div class="s2TrackM2" id="s2TrackM2">
       <div class="lbl"><b>The walkthrough</b><span id="s2m2StageText">Step 1 of 6</span></div>
       <div class="s2segsM2" id="s2segsM2"></div>
@@ -1717,17 +1737,7 @@ document.getElementById('statusSelect').innerHTML = STATUSES.map(function(s){ re
   window.setSlotAvailability(parseInt(countEl.textContent, 10) || 0);
 })();
 
-var STEPS = [
-  {st:"Pick a centre", sd:"Any of the four, wherever you live. London has no courier leg; the others add 2 to 5 days."},
-  {st:"Book on the website", sd:"Not an app for this one. Up to 6 months ahead, 15 working days before travel at the latest."},
-  {st:"Secure your slot", sd:"If the calendar is empty, join the waitlist. When the email lands, go back and claim a date yourself."},
-  {st:"Appointment Day", sd:"Bring the printed QR confirmation. Only you go in, and arriving late forfeits the slot and the fee."},
-  {st:"Processing", sd:"The Hague decides. From Birmingham, Manchester or Edinburgh, add 2 to 5 days of courier transit."},
-  {st:"Outcome", sd:"Collect in person in the afternoon window at your centre, or pay for courier return."},
-];
-document.getElementById('stepsF5').innerHTML = STEPS.map(function(s,i){
-  return '<div class="stepF5"><div class="sq">'+(i+1)+'</div><p class="st">'+s.st+'</p><p class="sd">'+s.sd+'</p></div>';
-}).join('');
+var STEPS = @json($__steps);
 
 /* ===== Mobile-only (<=640px): "M2" tab switcher over the 3 cardN3 cards +
    slim progress tracker replacing the step rail, reusing STEPS above. ===== */

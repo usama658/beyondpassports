@@ -1403,7 +1403,27 @@
 
   <div class="railrowF5">
     <p class="railHeadT4">The walkthrough</p>
-    <div class="stepsrailF5" id="stepsF5"></div>
+    {{-- The step rail is rendered here, server side, and NOT built by JavaScript.
+     It used to be an empty div filled by innerHTML from the STEPS array further
+     down, which meant six steps of real content on every hub were missing from the
+     served HTML. A static fetch saw nothing, which is how an audit came to report a
+     warning as absent when it was on the page. STEPS is still emitted for the mobile
+     tracker, from this same array, so the two cannot drift apart. --}}
+@php
+    $__steps = [
+    ['st' => 'Apply on eVisa', 'sd' => 'Full online form at eviza.mae.ro. Not econsulat.ro, which is for Romanian citizens.'],
+    ['st' => 'Upload and wait for review', 'sd' => '2MB a file, 0.5MB the photo. An officer marks the file valid, in 1 to 7 days.'],
+    ['st' => 'Book your own date', 'sd' => 'The calendar unlocks once validated. You pick; nobody assigns you a slot.'],
+    ['st' => 'Appointment Day', 'sd' => 'Originals plus photocopies. Sign the form there, not before. Manchester is cash only.'],
+    ['st' => 'Processing', 'sd' => '15 days to 45, with 20-plus commonly reported. Decided here, so the passport stays in the UK.'],
+    ['st' => 'Outcome', 'sd' => 'Collect from whichever consulate took the application. Appeals go through Romania itself.'],
+    ];
+@endphp
+<div class="stepsrailF5" id="stepsF5">
+  @foreach ($__steps as $__i => $__s)
+  <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>
+  @endforeach
+</div>
     <div class="s2TrackM2" id="s2TrackM2">
       <div class="lbl"><b>The walkthrough</b><span id="s2m2StageText">Step 1 of 6</span></div>
       <div class="s2segsM2" id="s2segsM2"></div>
@@ -1741,17 +1761,7 @@ document.getElementById('statusSelect').innerHTML = STATUSES.map(function(s){ re
   window.setSlotAvailability(parseInt(countEl.textContent, 10) || 0);
 })();
 
-var STEPS = [
-  {st:"Apply on eVisa", sd:"Full online form at eviza.mae.ro. Not econsulat.ro, which is for Romanian citizens."},
-  {st:"Upload and wait for review", sd:"2MB a file, 0.5MB the photo. An officer marks the file valid, in 1 to 7 days."},
-  {st:"Book your own date", sd:"The calendar unlocks once validated. You pick; nobody assigns you a slot."},
-  {st:"Appointment Day", sd:"Originals plus photocopies. Sign the form there, not before. Manchester is cash only."},
-  {st:"Processing", sd:"15 days to 45, with 20-plus commonly reported. Decided here, so the passport stays in the UK."},
-  {st:"Outcome", sd:"Collect from whichever consulate took the application. Appeals go through Romania itself."},
-];
-document.getElementById('stepsF5').innerHTML = STEPS.map(function(s,i){
-  return '<div class="stepF5"><div class="sq">'+(i+1)+'</div><p class="st">'+s.st+'</p><p class="sd">'+s.sd+'</p></div>';
-}).join('');
+var STEPS = @json($__steps);
 
 /* ===== Mobile-only (<=640px): "M2" tab switcher over the 3 cardN3 cards +
    slim progress tracker replacing the step rail, reusing STEPS above. ===== */
