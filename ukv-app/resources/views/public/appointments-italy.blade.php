@@ -1378,16 +1378,22 @@
      served HTML. A static fetch saw nothing, which is how an audit came to report a
      warning as absent when it was on the page. STEPS is still emitted for the mobile
      tracker, from this same array, so the two cannot drift apart. --}}
-@php
-    $__steps = [
-    ['st' => 'Find your centre', 'sd' => 'Your UK address assigns it. Applying out of district without good reason can be refused at the counter.'],
-    ['st' => 'Book in the app', 'sd' => 'Short-stay booking is in the VFS mobile app, not the website. Up to 6 months ahead, 15 days minimum.'],
-    ['st' => 'Secure your slot', 'sd' => 'Batches land mid-month and go within hours. There are no walk-ins, so the slot is the only way in.'],
-    ['st' => 'Appointment Day', 'sd' => 'Bring the printed QR confirmation. Only you go in, and arriving late forfeits the slot and the fee.'],
-    ['st' => 'Processing', 'sd' => 'London decides every case. From Manchester or Edinburgh, add 2 to 3 days for the courier leg.'],
-    ['st' => 'Outcome', 'sd' => 'Collect your passport or await delivery once the consulate has decided.'],
-    ];
-@endphp
+{{-- One line, and it must stay one line.
+
+     Blade pulls raw PHP blocks out with a regex BEFORE it compiles directives or strips
+     comments, and that regex pairs the first block-opener it finds with the first
+     block-closer. This file already opens with a single-line php directive for $__a, so
+     writing the steps as an opener/closer block paired with THAT instead, swallowed about
+     126 lines of HTML into one PHP block, and 500'd all sixteen hubs.
+
+     view:cache does not catch it: Blade compiles happily and only PHP rejects the result
+     at render time, so the templates cache successfully and every page then dies.
+
+     Single-line keeps the file free of any block-closer, so the pairing cannot happen.
+     Note this comment deliberately avoids writing those two directive names out: the
+     extraction runs before comments are removed, so even a comment mentioning them
+     re-creates the hazard. Keep it that way. --}}
+@php($__steps = [['st' => 'Find your centre', 'sd' => 'Your UK address assigns it. Applying out of district without good reason can be refused at the counter.'], ['st' => 'Book in the app', 'sd' => 'Short-stay booking is in the VFS mobile app, not the website. Up to 6 months ahead, 15 days minimum.'], ['st' => 'Secure your slot', 'sd' => 'Batches land mid-month and go within hours. There are no walk-ins, so the slot is the only way in.'], ['st' => 'Appointment Day', 'sd' => 'Bring the printed QR confirmation. Only you go in, and arriving late forfeits the slot and the fee.'], ['st' => 'Processing', 'sd' => 'London decides every case. From Manchester or Edinburgh, add 2 to 3 days for the courier leg.'], ['st' => 'Outcome', 'sd' => 'Collect your passport or await delivery once the consulate has decided.'],])
 <div class="stepsrailF5" id="stepsF5">
   @foreach ($__steps as $__i => $__s)
   <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>

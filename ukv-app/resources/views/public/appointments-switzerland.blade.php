@@ -1415,16 +1415,22 @@
      served HTML. A static fetch saw nothing, which is how an audit came to report a
      warning as absent when it was on the page. STEPS is still emitted for the mobile
      tracker, from this same array, so the two cannot drift apart. --}}
-@php
-    $__steps = [
-    ['st' => 'Check your funds', 'sd' => 'CHF 100 per day of stay. If a Swiss host covers you instead, start their form early.'],
-    ['st' => 'Book on the right site', 'sd' => 'Up to 6 months ahead. VFS runs a mirror portal for the reverse direction, so check.'],
-    ['st' => 'Secure your slot', 'sd' => 'No release day. Rolling 2 to 6 week window, with a waitlist only once a category empties.'],
-    ['st' => 'Appointment Day', 'sd' => 'Any of the three. Everything on paper, nothing on a screen, and the EUR90 is paid here.'],
-    ['st' => 'Processing', 'sd' => 'London decides most files. Security or nationality checks go to SEM in Bern, the slow path.'],
-    ['st' => 'Outcome', 'sd' => 'Collect or courier. Refused? Objection to SEM, in German, French or Italian only.'],
-    ];
-@endphp
+{{-- One line, and it must stay one line.
+
+     Blade pulls raw PHP blocks out with a regex BEFORE it compiles directives or strips
+     comments, and that regex pairs the first block-opener it finds with the first
+     block-closer. This file already opens with a single-line php directive for $__a, so
+     writing the steps as an opener/closer block paired with THAT instead, swallowed about
+     126 lines of HTML into one PHP block, and 500'd all sixteen hubs.
+
+     view:cache does not catch it: Blade compiles happily and only PHP rejects the result
+     at render time, so the templates cache successfully and every page then dies.
+
+     Single-line keeps the file free of any block-closer, so the pairing cannot happen.
+     Note this comment deliberately avoids writing those two directive names out: the
+     extraction runs before comments are removed, so even a comment mentioning them
+     re-creates the hazard. Keep it that way. --}}
+@php($__steps = [['st' => 'Check your funds', 'sd' => 'CHF 100 per day of stay. If a Swiss host covers you instead, start their form early.'], ['st' => 'Book on the right site', 'sd' => 'Up to 6 months ahead. VFS runs a mirror portal for the reverse direction, so check.'], ['st' => 'Secure your slot', 'sd' => 'No release day. Rolling 2 to 6 week window, with a waitlist only once a category empties.'], ['st' => 'Appointment Day', 'sd' => 'Any of the three. Everything on paper, nothing on a screen, and the EUR90 is paid here.'], ['st' => 'Processing', 'sd' => 'London decides most files. Security or nationality checks go to SEM in Bern, the slow path.'], ['st' => 'Outcome', 'sd' => 'Collect or courier. Refused? Objection to SEM, in German, French or Italian only.'],])
 <div class="stepsrailF5" id="stepsF5">
   @foreach ($__steps as $__i => $__s)
   <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>

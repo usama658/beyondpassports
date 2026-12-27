@@ -1421,16 +1421,22 @@
      served HTML. A static fetch saw nothing, which is how an audit came to report a
      warning as absent when it was on the page. STEPS is still emitted for the mobile
      tracker, from this same array, so the two cannot drift apart. --}}
-@php
-    $__steps = [
-    ['st' => 'Pre-register', 'sd' => 'visa.government.is issues your reference and printout. No fee is taken and nothing is uploaded.'],
-    ['st' => 'Book and pay at VFS', 'sd' => 'Any of the four centres. Only London has no courier leg; the others add 2 to 5 days.'],
-    ['st' => 'Secure your slot', 'sd' => 'No waitlist exists. Empty calendar means check back, as cancellations recycle overnight.'],
-    ['st' => 'Appointment Day', 'sd' => 'Bring both forms and the bank statements stamped and signed on every page. No walk-ins.'],
-    ['st' => 'Processing', 'sd' => 'The London Embassy decides and your passport stays in the UK. Reported 3 to 7 working days.'],
-    ['st' => 'Outcome', 'sd' => 'Collect in person at your centre, or pay for courier return. Refused? Appeal goes to Iceland, not the CJEU.'],
-    ];
-@endphp
+{{-- One line, and it must stay one line.
+
+     Blade pulls raw PHP blocks out with a regex BEFORE it compiles directives or strips
+     comments, and that regex pairs the first block-opener it finds with the first
+     block-closer. This file already opens with a single-line php directive for $__a, so
+     writing the steps as an opener/closer block paired with THAT instead, swallowed about
+     126 lines of HTML into one PHP block, and 500'd all sixteen hubs.
+
+     view:cache does not catch it: Blade compiles happily and only PHP rejects the result
+     at render time, so the templates cache successfully and every page then dies.
+
+     Single-line keeps the file free of any block-closer, so the pairing cannot happen.
+     Note this comment deliberately avoids writing those two directive names out: the
+     extraction runs before comments are removed, so even a comment mentioning them
+     re-creates the hazard. Keep it that way. --}}
+@php($__steps = [['st' => 'Pre-register', 'sd' => 'visa.government.is issues your reference and printout. No fee is taken and nothing is uploaded.'], ['st' => 'Book and pay at VFS', 'sd' => 'Any of the four centres. Only London has no courier leg; the others add 2 to 5 days.'], ['st' => 'Secure your slot', 'sd' => 'No waitlist exists. Empty calendar means check back, as cancellations recycle overnight.'], ['st' => 'Appointment Day', 'sd' => 'Bring both forms and the bank statements stamped and signed on every page. No walk-ins.'], ['st' => 'Processing', 'sd' => 'The London Embassy decides and your passport stays in the UK. Reported 3 to 7 working days.'], ['st' => 'Outcome', 'sd' => 'Collect in person at your centre, or pay for courier return. Refused? Appeal goes to Iceland, not the CJEU.'],])
 <div class="stepsrailF5" id="stepsF5">
   @foreach ($__steps as $__i => $__s)
   <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>

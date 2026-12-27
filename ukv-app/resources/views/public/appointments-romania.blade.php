@@ -1409,16 +1409,22 @@
      served HTML. A static fetch saw nothing, which is how an audit came to report a
      warning as absent when it was on the page. STEPS is still emitted for the mobile
      tracker, from this same array, so the two cannot drift apart. --}}
-@php
-    $__steps = [
-    ['st' => 'Apply on eVisa', 'sd' => 'Full online form at eviza.mae.ro. Not econsulat.ro, which is for Romanian citizens.'],
-    ['st' => 'Upload and wait for review', 'sd' => '2MB a file, 0.5MB the photo. An officer marks the file valid, in 1 to 7 days.'],
-    ['st' => 'Book your own date', 'sd' => 'The calendar unlocks once validated. You pick; nobody assigns you a slot.'],
-    ['st' => 'Appointment Day', 'sd' => 'Originals plus photocopies. Sign the form there, not before. Manchester is cash only.'],
-    ['st' => 'Processing', 'sd' => '15 days to 45, with 20-plus commonly reported. Decided here, so the passport stays in the UK.'],
-    ['st' => 'Outcome', 'sd' => 'Collect from whichever consulate took the application. Appeals go through Romania itself.'],
-    ];
-@endphp
+{{-- One line, and it must stay one line.
+
+     Blade pulls raw PHP blocks out with a regex BEFORE it compiles directives or strips
+     comments, and that regex pairs the first block-opener it finds with the first
+     block-closer. This file already opens with a single-line php directive for $__a, so
+     writing the steps as an opener/closer block paired with THAT instead, swallowed about
+     126 lines of HTML into one PHP block, and 500'd all sixteen hubs.
+
+     view:cache does not catch it: Blade compiles happily and only PHP rejects the result
+     at render time, so the templates cache successfully and every page then dies.
+
+     Single-line keeps the file free of any block-closer, so the pairing cannot happen.
+     Note this comment deliberately avoids writing those two directive names out: the
+     extraction runs before comments are removed, so even a comment mentioning them
+     re-creates the hazard. Keep it that way. --}}
+@php($__steps = [['st' => 'Apply on eVisa', 'sd' => 'Full online form at eviza.mae.ro. Not econsulat.ro, which is for Romanian citizens.'], ['st' => 'Upload and wait for review', 'sd' => '2MB a file, 0.5MB the photo. An officer marks the file valid, in 1 to 7 days.'], ['st' => 'Book your own date', 'sd' => 'The calendar unlocks once validated. You pick; nobody assigns you a slot.'], ['st' => 'Appointment Day', 'sd' => 'Originals plus photocopies. Sign the form there, not before. Manchester is cash only.'], ['st' => 'Processing', 'sd' => '15 days to 45, with 20-plus commonly reported. Decided here, so the passport stays in the UK.'], ['st' => 'Outcome', 'sd' => 'Collect from whichever consulate took the application. Appeals go through Romania itself.'],])
 <div class="stepsrailF5" id="stepsF5">
   @foreach ($__steps as $__i => $__s)
   <div class="stepF5"><div class="sq">{{ $__i + 1 }}</div><p class="st">{{ $__s['st'] }}</p><p class="sd">{{ $__s['sd'] }}</p></div>
