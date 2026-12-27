@@ -47,7 +47,9 @@ class SchengenCentreSeeder extends Seeder
         // Embassy-direct: a single consular office (London) — no operator centre network.
         'luxembourg'  => ['london'],
         'poland'      => ['london'],
-        'romania'     => ['london'],
+// Two consulates process Romanian visas, not one. This stays as the fallback for the
+        // day the hub page is removed; with the page in place the CENTRES list wins anyway.
+        'romania'     => ['london', 'manchester'],
         'slovakia'    => ['london'],
     ];
 

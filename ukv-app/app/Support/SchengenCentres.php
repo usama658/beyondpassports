@@ -84,7 +84,10 @@ final class SchengenCentres
         // monitoring puts the great majority of releases on Tuesday morning, which is
         // what the Portugal hub page tells visitors. Owner confirmed Tuesday 2026-12-25.
         'portugal'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/prt/', 'Slots released weekly (Tue am).'],
-        'romania'       => ['Embassy direct (eViza)', 'https://eviza.mae.ro/', 'NOT VFS. Online eViza then consulate appointment.'],
+        // Two processing consulates, London and Manchester, assigned by UK address, not chosen.
+        // eviza.mae.ro is the foreign-national portal; econsulat.ro is the Romanian-citizen
+        // one and is linked from the same consulate homepages, which is a live confusion risk.
+        'romania'       => ['Embassy direct (eViza)', 'https://eviza.mae.ro/', 'NOT VFS. eviza.mae.ro (NOT econsulat.ro): upload documents, an officer validates, then a calendar unlocks. London + Manchester only, assigned by address; Scotland goes to London. No service fee. Manchester is cash only.'],
         'slovakia'      => ['Embassy direct', 'https://ezov.mzv.sk', 'NOT outsourced. e-application then email for appointment.'],
         'slovenia'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/svn', 'London/Manchester/Edinburgh; or embassy direct.'],
         'spain'         => ['BLS International', 'https://uk.blsspainvisa.com/london/', 'Sole partner since Oct 2023. London/Manchester/Edinburgh. Strict jurisdiction, no cross-centre lodging.'],
@@ -431,6 +434,48 @@ final class SchengenCentres
                 'hours' => 'No visa counter', 'rating' => null, 'reviews' => null,
                 'coversLabel' => 'Not for visas', 'covers' => 'Civil and community matters only. It cannot take an application, documents or biometrics',
                 'note' => '⚠ Do not go here for an appointment. Scottish and Northern Irish applicants have to travel to London, so build that into the dates you propose',
+                'flag' => 'gotcha', 'node' => false],
+        ],
+
+        // Embassy direct like Poland and Luxembourg, no operator and no service fee, but a
+        // third booking shape again. Poland's portal books immediately; Luxembourg has no
+        // portal at all; Romania's eVisa takes the form AND mandatory document uploads, an
+        // officer reviews every upload and marks the file valid, and only then does a
+        // self-service calendar unlock. Upload, be approved, then book yourself.
+        //
+        // TWO consulates process visas and the split is assigned, not chosen: eVisa derives
+        // the consulate from the UK address entered. Scotland goes to LONDON, not to the
+        // Edinburgh consulate, which is the counterintuitive part and the reason Edinburgh
+        // and Birmingham share the third card. PER_COUNTRY had Romania as London-only, so a
+        // Manchester applicant was being routed to London; these two rows fix that.
+        //
+        // London's rating was given as 4.5 (8,600) in the incoming research. That fails a
+        // plausibility check on sight: no single consulate building carries 8,600 Google
+        // reviews. Checked twice, it is 4.4 (142). Manchester was given as 3.8 on "roughly
+        // 700 to 1,200" and called snapshot variance; a 70% spread is not variance, so it was
+        // pinned independently to 3.8 (1,161).
+        //
+        // Payment method differs by building and is the most expensive detail here: London
+        // takes card, Manchester is cash only. Someone routed to Manchester with only a card
+        // is turned away having done everything else right.
+        'romania' => [
+            ['city' => 'London', 'address' => 'Consulate General, 1st Floor, Glen House, 22 Glenthorne Road, Hammersmith, London W6 0PP', 'postcode' => 'W6 0PP',
+                'hours' => 'By appointment, booked through eVisa', 'rating' => '4.4', 'reviews' => 142,
+                'coversLabel' => '4 regions plus Scotland', 'covers' => 'London, southern and eastern England, Wales, Northern Ireland and all of Scotland',
+                'note' => '✓ Takes card, with cash only in exceptional cases. Scotland is assigned here rather than to the Edinburgh consulate, which does no visa work',
+                'flag' => null],
+            ['city' => 'Manchester', 'address' => 'Consulate General, 9 Cooper Street, Manchester M2 2FW', 'postcode' => 'M2 2FW',
+                'hours' => 'By appointment, booked through eVisa', 'rating' => '3.8', 'reviews' => 1161,
+                'coversLabel' => '6 regions', 'covers' => 'Greater Manchester, Cheshire, Cumbria, Lancashire, Merseyside, the North East and Yorkshire',
+                'note' => '⚠ Cash only. There is no card facility here, so arriving with only a card means being turned away on the day',
+                'flag' => null],
+            // Both are real Romanian consulates and neither processes visas, which is exactly
+            // why they mislead: the building exists, the flag is right, and an applicant in
+            // Edinburgh or Birmingham reasonably assumes it serves them.
+            ['city' => 'Birmingham and Edinburgh', 'address' => 'Romanian consulates that do not handle visas', 'postcode' => null,
+                'hours' => 'No visa counter', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Not for visas', 'covers' => 'Consular services for Romanian citizens only. Both route visa applicants to London',
+                'note' => '⚠ Do not apply or turn up here. Scotland is assigned to London, not to Edinburgh, however much closer Edinburgh looks',
                 'flag' => 'gotcha', 'node' => false],
         ],
 
