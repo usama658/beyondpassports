@@ -95,7 +95,10 @@ final class SchengenCentres
         // and a narrow exempt list. eZOV is still required, but it is a form generator that
         // prints a barcoded PDF: no uploads, no screening, no booking, no payment.
         'slovakia'      => ['VFS Global and BLS International', 'https://ezov.mzv.sk', 'DUAL OPERATOR, the only one. VFS and BLS both run London + Edinburgh, separate calendars and quotas. eZOV form generator first (print and sign, no uploads). London embassy decides all files.'],
-        'slovenia'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/svn', 'London/Manchester/Edinburgh; or embassy direct.'],
+// "or embassy direct" was misleading and is gone. The embassy route is the Visa Code
+        // carve-out every outsourcing state must keep open, for EU/EEA/Swiss family, Type D,
+        // diplomats and emergencies. Routine applicants are redirected to VFS.
+        'slovenia'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/svn', 'London/Manchester/Edinburgh, free choice, all decided in London. GBP18.25 VFS fee. Embassy (17 Dartmouth St) is the exempt-category carve-out only, NOT an alternative queue.'],
         'spain'         => ['BLS International', 'https://uk.blsspainvisa.com/london/', 'Sole partner since Oct 2023. London/Manchester/Edinburgh. Strict jurisdiction, no cross-centre lodging.'],
         'sweden'        => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/swe/', 'London + Edinburgh. EUR20 VFS fee.'],
         // Switzerland moved TLScontact -> VFS in Jul 2025 (the docblock above already said
@@ -122,9 +125,9 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS)
-        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS)
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
@@ -535,6 +538,51 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '3.2', 'reviews' => 265,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment and no operator lock. Any of the four will take your file',
                 'note' => '✓ Ten minutes from the VFS centre in Leith and on its own calendar, so check both before travelling south', 'flag' => null],
+        ],
+
+        // VFS Global in the same three buildings Portugal uses, so no rating here was
+        // researched again. The fourth card is the Embassy, and it is on the page because of
+        // what it is NOT.
+        //
+        // The operator note used to read "London/Manchester/Edinburgh; or embassy direct",
+        // which invites the reading that an ordinary tourist can pick the embassy instead of
+        // VFS. They cannot. Every Schengen state that outsources has to keep a direct
+        // lodgement route open under the Visa Code, and that route is for EU, EEA and Swiss
+        // family members, long-stay Type D, diplomatic cases and genuine emergencies. A
+        // routine applicant who emails for a direct slot is sent back to VFS. It is a legal
+        // carve-out, not a second queue, and the card says so.
+        //
+        // Deliberately NOT flagged gotcha. Red is reserved here for places that will turn you
+        // away outright, which is why Poland's chancery, Norway's Manchester and Luxembourg's
+        // Manchester carry it. The Embassy genuinely serves people, just a narrow set, and
+        // marking it red would tell an EU family member to stay away from the one route that
+        // is actually theirs. The note does the work instead.
+        //
+        // Embassy rating is null, and this is the Luxembourg call rather than the Cardiff one.
+        // 4.4 (22) was reported alongside a confirmed current address. 22 ratings is thinner
+        // again than Luxembourg's withheld 39, against a published floor of 142 on this
+        // register, and 22 reviews of an embassy whose visa work is a narrow carve-out are
+        // measuring its consular counter rather than anything an applicant here will meet.
+        'slovenia' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ The only one with no courier leg, since every file is decided in London anyway', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Shared VFS hub. Your file is couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+            // node => false: a real place that does real visa work, but not work most readers
+            // of this page qualify for, so it must never become a bookable centre.
+            ['city' => 'Embassy of Slovenia', 'address' => '17 Dartmouth Street, Westminster, London SW1H 9BL', 'postcode' => null,
+                'hours' => 'Mon 11am&ndash;4pm, Tue&ndash;Thu 11am&ndash;1pm, closed Friday', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Exempt categories only', 'covers' => 'Family of EU, EEA and Swiss citizens, long-stay Type D, diplomatic and genuine emergencies',
+                'note' => 'Not a second queue for ordinary tourism. Every Schengen country that outsources must keep a direct route open, and this is Slovenia\'s: apply here only if one of the categories above is yours, or you will be sent back to VFS',
+                'flag' => null, 'node' => false],
         ],
 
         // VFS Global, in the same three buildings Portugal uses, so the ratings come straight
