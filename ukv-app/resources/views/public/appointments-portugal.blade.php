@@ -1795,13 +1795,6 @@ function makeUpdater(suffix, containerSel){
     }
   };
 }
-function cardInner(d, i){
-  return '<img class="slide on" loading="lazy" decoding="async" src="'+d.img+'" alt="'+(d.alt||'')+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>'+
-    '<div class="scrim"></div>'+
-    '<span class="placeholderTag">Real sample</span>'+
-    '<span class="chk">✓</span>'+
-    '<div class="body"><b>'+d.st+'</b><span class="sd">'+d.sd+'</span></div>';
-}
 function circDist(idx, cur){
   var d = idx - cur;
   if (d > N/2) d -= N;
