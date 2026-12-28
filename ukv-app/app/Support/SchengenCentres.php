@@ -612,10 +612,17 @@ final class SchengenCentres
         // No rating. None was found for the Embassy rather than one being withheld, which is
         // a different reason from Luxembourg's and Slovenia's but the same outcome.
         'austria' => [
+            // Business and conference applicants can walk in here with no appointment at all,
+            // Tue/Wed/Thu 14:00-16:00, confirmed on VFS Global's own Austria London page. It
+            // is the only zero-wait route found anywhere in this series. It belongs to THIS
+            // building, not the Embassy: the build plan put these hours on the Embassy card
+            // and that would have sent business applicants to Belgravia instead of Wilson
+            // Street. The Mon/Fri Working Holiday window claimed alongside it still does not
+            // corroborate, and is out of scope regardless, so only the business one is shown.
             ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
-                'note' => '✓ The only one with no courier leg, since every file is decided in London anyway', 'flag' => null],
+                'note' => '✓ No courier leg, since every file is decided in London anyway. Applying for business or a conference? You can walk in here with no appointment, Tue to Thu 2pm to 4pm, outside UK and Austrian bank holidays', 'flag' => null],
             ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
