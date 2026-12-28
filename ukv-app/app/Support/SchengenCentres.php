@@ -39,7 +39,12 @@ final class SchengenCentres
         // Decide/refuse is split: the Embassy may approve, only IBZ Brussels may refuse, the
         // same shape Norway has with UDI Oslo.
         'belgium'       => ['TLScontact', 'https://visas-be.tlscontact.com/visa/gb', 'London/Manchester/Edinburgh, free choice. Visa On Web form first, then TLS calendar. GBP34.70 TLS fee, non-refundable. Embassy may approve but only IBZ Brussels may refuse. Insurance needs ZERO excess.'],
-        'bulgaria'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/bgr', 'Long-stay D lodged at embassy. Slot scarcity reported.'],
+// "Long-stay D lodged at embassy" stopped being true on 1 January 2027: the Consular
+        // Section no longer takes visa applications on site at all, Type D included, and
+        // everything goes to VFS except family of Bulgarian and EU nationals. Confirmed on
+        // the consulate's own London site. The family exception is split London/Edinburgh by
+        // the applicant's UK address, which is a first for this series.
+        'bulgaria'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/bgr', 'London/Manchester/Edinburgh, free choice. GBP29.70 VFS fee. From Jan 2027 the embassy takes NOTHING but family of BG/EU nationals, Type D included; that exception splits London/Edinburgh by address. Appeal window only 14 days.'],
         'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'VFS sole partner. Slots open ~15th monthly.'],
         'czechia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/cze', 'London/Manchester/Edinburgh.'],
                 // "45-80d" was a vague note with no sourcing. Resolved 2026-12-27 into its three
@@ -133,9 +138,9 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria
-        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria, bulgaria
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany, belgium
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany, belgium
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany, belgium
@@ -677,6 +682,52 @@ final class SchengenCentres
                 'hours' => 'By appointment, email only. No phone enquiries', 'rating' => null, 'reviews' => null,
                 'coversLabel' => 'Narrow exemptions only', 'covers' => 'Third-country family of EU, EEA and Swiss citizens, diplomats on official business, documented emergencies',
                 'note' => 'Not a faster route even for those it serves: the Embassy warns its waiting room is small and often booked months ahead. Tourism and ordinary family visits do not qualify and will be sent to TLScontact',
+                'flag' => null, 'node' => false],
+        ],
+
+        // VFS Global in the same three buildings Portugal uses, so no rating was researched
+        // again. The fourth card merges Bulgaria's two embassy-direct offices, and both the
+        // merge and the missing rating are deliberate.
+        //
+        // Bulgaria is the first country here whose embassy carve-out is REGIONALLY SPLIT:
+        // London covers most of the UK, the Edinburgh consulate at 3 Jackson's Entry covers
+        // Scotland, Northern Ireland and four northern English counties. Every other
+        // carve-out in the series has been a single office. They share one card because five
+        // cards would drop the grid off the --four layout onto a 3+2 row, and would give the
+        // mobile tab strip five tabs at 20% width each, where the longest label here is
+        // "Embassy and Consulate". Four is the proven layout and the split is stated in the
+        // card's own text instead of being implied by a fifth tile.
+        //
+        // Rating is null and this is a NEW reason, not the Luxembourg or Cardiff one. The
+        // research offered 3.5 (1,150) for the London embassy and withheld Edinburgh at 27
+        // reviews. A single card covering two different buildings cannot carry one building's
+        // rating without implying it describes both, and "the figure must describe the thing
+        // beside it" is the rule that caught Portugal's three wrong ratings. So neither is
+        // shown. If the card is ever split back into two, London's 1,150 is well above the
+        // 142 floor and would be publishable on verification.
+        //
+        // From 1 January 2027 the Consular Section stops taking visa applications on site
+        // altogether, including the long-stay Type D files it used to handle, and everything
+        // moves to VFS except family of Bulgarian and EU nationals. Confirmed on the
+        // consulate's own London site. Written as the end state rather than as a countdown,
+        // so the page stays true once the date passes.
+        'bulgaria' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ The only one with no courier leg, since every file is decided in London anyway', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Shared VFS hub. Your file is couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Embassy and Consulate', 'address' => "London SW7 5HL, or Edinburgh EH8 8PJ if you are in Scotland, Northern Ireland or the far north of England", 'postcode' => null,
+                'hours' => 'By appointment, arranged by email', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Family members only', 'covers' => 'Family of Bulgarian and EU nationals. Split by where you live: London for most of the UK, Edinburgh for Scotland, Northern Ireland and four northern English counties',
+                'note' => 'The only country here whose embassy route is regionally split. Everything else moved to VFS from January 2027, long-stay files included, so this is not a general alternative',
                 'flag' => null, 'node' => false],
         ],
 
