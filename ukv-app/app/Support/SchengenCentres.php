@@ -34,7 +34,11 @@ final class SchengenCentres
         // speed. Insurance has two extras beyond the usual EUR30k: winter sport cover for any
         // trip between November and April, and Covid cover, both verbatim from BMEIA London.
         'austria'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/aut', 'London/Manchester/Edinburgh, free choice, decided in London. GBP28.80 VFS fee. Embassy (18 Belgrave Mews West) takes direct applications by email but is slower. Insurance needs winter sport (Nov-Apr) and Covid cover.'],
-        'belgium'       => ['TLScontact', 'https://visas-be.tlscontact.com/visa/gb', 'London + Edinburgh.'],
+// Was "London + Edinburgh", which was wrong: all THREE TLS centres take Belgium, free
+        // choice, confirmed 2026-12-28. Two-step flow, Visa On Web first then TLScontact.
+        // Decide/refuse is split: the Embassy may approve, only IBZ Brussels may refuse, the
+        // same shape Norway has with UDI Oslo.
+        'belgium'       => ['TLScontact', 'https://visas-be.tlscontact.com/visa/gb', 'London/Manchester/Edinburgh, free choice. Visa On Web form first, then TLS calendar. GBP34.70 TLS fee, non-refundable. Embassy may approve but only IBZ Brussels may refuse. Insurance needs ZERO excess.'],
         'bulgaria'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/bgr', 'Long-stay D lodged at embassy. Slot scarcity reported.'],
         'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'VFS sole partner. Slots open ~15th monthly.'],
         'czechia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/cze', 'London/Manchester/Edinburgh.'],
@@ -132,9 +136,9 @@ final class SchengenCentres
         //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria
         //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria
         //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria
-        //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
-        //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
-        //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
+        //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany, belgium
+        //   1 Portland Street, Manchester          3.8 (2,485)   france, germany, belgium
+        //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany, belgium
         //   19 Newport Road, Cardiff CF24 0AA      3.8 (282)     iceland
         //   20 St Andrew Street, London EC4A 3AG   2.7 (1,894)   spain, slovakia (BLS)
         //   6 Dock Place, Suite 1A, Edinburgh      3.2 (265)     spain, slovakia (BLS)
@@ -635,6 +639,44 @@ final class SchengenCentres
                 'hours' => 'By appointment, requested by email', 'rating' => null, 'reviews' => null,
                 'coversLabel' => 'A real route, but the slow one', 'covers' => 'Takes ordinary short-stay applications direct, unlike most embassies on these pages',
                 'note' => 'Appointments are requested by email, there are very few each day and they run weeks ahead. The Embassy itself points applicants to VFS for an earlier date, so use this only if you have a reason to',
+                'flag' => null, 'node' => false],
+        ],
+
+        // TLScontact, in the same three buildings France and Germany use, so the ratings come
+        // straight from the register above. The incoming research repeated BOTH of the errors
+        // already caught on those two countries for these exact buildings, London as
+        // 3.5 (8,524) and Edinburgh as EH3 9DR. Neither was re-trusted. That is now three
+        // separate times the same two wrong figures have arrived attached to this address,
+        // which is the whole argument for keeping a shared register.
+        //
+        // THREE centres, not two. OPERATORS said "London + Edinburgh" and that was wrong:
+        // Belgium uses all three with free choice, confirmed 2026-12-28. Same class of stale
+        // data as Slovakia's "embassy direct" and Romania's London-only. Belgium gains a
+        // Manchester node as a result.
+        //
+        // The Embassy card is the strictest on the site and must not read like Austria's.
+        // Austria's takes ordinary applications and is merely slow. Belgium's is the Visa Code
+        // carve-out and its own guidance warns the waiting room is small and often booked out
+        // months ahead even for the EU-family cases it exists for. Tourism and ordinary
+        // family visits explicitly do not qualify, and visa questions are answered by email
+        // only, never by phone. Not red: it serves real people, just a narrow set.
+        'belgium' => [
+            ['city' => 'London', 'address' => '18 Ryeland Boulevard, Ram Quarter, Wandsworth, London SW18 1UN', 'postcode' => 'SW18 1UN',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '3.9', 'reviews' => 3748,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Same building France and Germany use, so the queue you see is not all Belgium applicants', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '1 Portland Street, Manchester M1 3BE', 'postcode' => 'M1 3BE',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '3.8', 'reviews' => 2485,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Often quieter than London for slots, and shares the building with France and Germany', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => 'Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DS', 'postcode' => 'EH3 9DS',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;3pm', 'rating' => '4.1', 'reviews' => 1026,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Best rated of the three. EH3 9DS, not 9DR: the wrong postcode is widely repeated online', 'flag' => null],
+            ['city' => 'Embassy of Belgium', 'address' => '17 Grosvenor Crescent, London SW1X 7EE', 'postcode' => null,
+                'hours' => 'By appointment, email only. No phone enquiries', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Narrow exemptions only', 'covers' => 'Third-country family of EU, EEA and Swiss citizens, diplomats on official business, documented emergencies',
+                'note' => 'Not a faster route even for those it serves: the Embassy warns its waiting room is small and often booked months ahead. Tourism and ordinary family visits do not qualify and will be sent to TLScontact',
                 'flag' => null, 'node' => false],
         ],
 

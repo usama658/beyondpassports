@@ -40,7 +40,9 @@ class SchengenCentreSeeder extends Seeder
 
     /** Country slug => city keys with a centre. Anything not listed uses DEFAULT_CITIES. */
     private const PER_COUNTRY = [
-        'belgium'     => ['london', 'edinburgh'],
+        // Three, not two. Belgium uses all three TLScontact centres with free choice; the
+        // old two-city list predated checking and cost Manchester applicants a node.
+        'belgium'     => ['london', 'manchester', 'edinburgh'],
         // BLS runs three UK centres, not two. Spain's consular division (Real Decreto,
         // 5 Apr 2019) gives Edinburgh all of Scotland, Northern Ireland, Cumbria, Durham,
         // Northumberland, Tyne & Wear and Tees Valley, and the division is strict: an
