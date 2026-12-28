@@ -45,7 +45,11 @@ final class SchengenCentres
         // the consulate's own London site. The family exception is split London/Edinburgh by
         // the applicant's UK address, which is a first for this series.
         'bulgaria'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/bgr', 'London/Manchester/Edinburgh, free choice. GBP29.70 VFS fee. From Jan 2027 the embassy takes NOTHING but family of BG/EU nationals, Type D included; that exception splits London/Edinburgh by address. Appeal window only 14 days.'],
-        'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'VFS sole partner. Slots open ~15th monthly.'],
+// The "~15th monthly" note was right and is now sourced: the Embassy's own page says
+        // the following month's slots typically open around the 15th, which makes it one of
+        // very few release patterns here that is published rather than inferred from Reddit.
+        // CroVisa form first, then VFS. Service fee genuinely differs by centre.
+        'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'London/Manchester/Edinburgh, free choice, decided in London. CroVisa form first. Next month slots open ~15th (Embassy-published). Fee EUR33 London, EUR36 Manchester/Edinburgh. Embassy = EU/Croatian family only, fee waived.'],
         'czechia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/cze', 'London/Manchester/Edinburgh.'],
                 // "45-80d" was a vague note with no sourcing. Resolved 2026-12-27 into its three
         // real layers: the legal cap is the ordinary 15/45 under Art. 23, the Embassy has
@@ -138,9 +142,9 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria
-        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria, bulgaria
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria, bulgaria, croatia
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany, belgium
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany, belgium
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany, belgium
@@ -728,6 +732,39 @@ final class SchengenCentres
                 'hours' => 'By appointment, arranged by email', 'rating' => null, 'reviews' => null,
                 'coversLabel' => 'Family members only', 'covers' => 'Family of Bulgarian and EU nationals. Split by where you live: London for most of the UK, Edinburgh for Scotland, Northern Ireland and four northern English counties',
                 'note' => 'The only country here whose embassy route is regionally split. Everything else moved to VFS from January 2027, long-stay files included, so this is not a general alternative',
+                'flag' => null, 'node' => false],
+        ],
+
+        // VFS Global in the same three buildings Portugal uses, so no rating was researched
+        // again. The fourth card is the Embassy, family-only, same shape as Bulgaria's.
+        //
+        // THE SERVICE FEE DIFFERS BY CENTRE, which is a first across twenty countries here.
+        // EUR33 in London, EUR36 in Manchester and Edinburgh, confirmed independently rather
+        // than taken from the plan. It goes on the cards because it changes a decision: the
+        // two regional centres cost MORE and also add courier days, so London is both the
+        // cheaper and the faster option, which is the opposite of the usual trade-off where
+        // a regional centre buys convenience at the cost of time.
+        //
+        // Every other page on this site states one service fee, and the cross-hub check added
+        // after Bulgaria asserts exactly that. Croatia legitimately breaks it, so the check
+        // needs to tolerate this page rather than this page being flattened to one number.
+        'croatia' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Cheaper AND faster: the VFS fee here is &euro;33 against &euro;36 elsewhere, and nothing is couriered because London decides every file anyway', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Convenient if you are local, but the VFS fee is &euro;36 here rather than &euro;33, and your file is still couriered to London', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Same as Manchester on both counts: &euro;36 rather than &euro;33, and couriered to London to be decided', 'flag' => null],
+            ['city' => 'Embassy of Croatia', 'address' => '21 Conway Street, London W1T 6BN', 'postcode' => null,
+                'hours' => 'Mon&ndash;Thu 11am&ndash;2pm, by email request only', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Family members only', 'covers' => 'Spouses, children and dependants of Croatian, EU, EEA and Swiss nationals. London only, with no Manchester or Edinburgh equivalent',
+                'note' => 'Narrow but genuinely worth having if it applies to you, because the government fee is waived on this route. Everyone else goes to VFS. The Edinburgh honorary consulate does no visa work at all',
                 'flag' => null, 'node' => false],
         ],
 

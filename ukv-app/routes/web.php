@@ -360,6 +360,9 @@ Route::get('/staging/schengen-appointments-uk/belgium', fn () => response(view('
 Route::get('/staging/schengen-appointments-uk/bulgaria', fn () => response(view('public.appointments-bulgaria'))
     ->header('X-Robots-Tag', 'noindex, nofollow'))
     ->name('staging.appointments.bulgaria');
+Route::get('/staging/schengen-appointments-uk/croatia', fn () => response(view('public.appointments-croatia'))
+    ->header('X-Robots-Tag', 'noindex, nofollow'))
+    ->name('staging.appointments.croatia');
 
 // --- CMS catch-all (MUST be last). Only fires for slugs no coded route claimed, and only when
 // UKV_CMS_ENABLED is on and the page is a published cms page. Otherwise 404 -> nothing changes.
