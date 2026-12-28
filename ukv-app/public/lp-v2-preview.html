@@ -1785,7 +1785,14 @@ a:focus-visible, button:focus-visible {
 /* Tap targets to the 44px minimum, bought with padding rather than by growing
    the visible control.                                                        */
 .wafab-x, .fa-x { min-width: 44px; min-height: 44px; }
-.tdots button   { min-width: 44px; min-height: 44px; background-clip: content-box; padding: 18px; }
+/* The dots are 8px and sit in a flex row with an 8px gap, so forcing a 44px WIDTH
+     would overlap neighbouring dots and steal their taps. Padding grows the hit area
+     while background-clip keeps the painted dot at 8px, so nothing moves visually.
+     !important is required because lp-flow carries its own copy of this rule and
+     LpAssembler injects that partial AFTER this block, resetting padding to 0.
+     24x44 clears WCAG 2.5.8 (24px); full 44px width is impossible without overlap. */
+  .tdots button   { min-height: 44px; padding: 18px 8px !important;
+                    background-clip: content-box !important; }
 .seg button     { min-height: 44px; }
 .slcta          { min-height: 44px; }
 

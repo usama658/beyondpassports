@@ -60,8 +60,7 @@
 @endif
 @if (config('ukv.ga4_id'))
     // Google Analytics 4 — first-party measurement path (ukv.ga4_fp_path) when set, else standard loader.
-    (function(){var g=document.createElement('script');g.async=true;g.src='{{ config('ukv.ga4_fp_path') ?: 'https://www.googletagmanager.com/gtag/js?id='.config('ukv.ga4_id') }}';document.head.appendChild(g);})();
-    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ config('ukv.ga4_id') }}');
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;
 @endif
 @if (config('ukv.clarity_id'))
     // Microsoft Clarity.

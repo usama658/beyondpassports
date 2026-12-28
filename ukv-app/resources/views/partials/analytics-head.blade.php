@@ -29,8 +29,7 @@
     @if (config('ukv.ga4_id'))
     /* Google tag (gtag.js) — served from the first-party measurement path (ukv.ga4_fp_path,
        e.g. /5u9d) when set, else the standard googletagmanager.com loader. */
-    (function(){var s=document.createElement('script');s.async=true;s.src='{{ config('ukv.ga4_fp_path') ?: 'https://www.googletagmanager.com/gtag/js?id='.config('ukv.ga4_id') }}';document.head.appendChild(s);})();
-    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;gtag('js',new Date());gtag('config','{{ config('ukv.ga4_id') }}');
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;
     @endif
     @if (config('ukv.clarity_id'))
     /* Microsoft Clarity */
