@@ -29,7 +29,11 @@ final class SchengenCentres
 {
     /** @var array<string, array{0:string,1:string,2:string}> slug => [operator, bookingUrl, note] */
     public const OPERATORS = [
-        'austria'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/aut', 'London/Manchester/Edinburgh.'],
+// The Embassy also takes ordinary short-stay applications direct, which most do not,
+        // but by email request only, few slots, weeks ahead, and it refers people to VFS for
+        // speed. Insurance has two extras beyond the usual EUR30k: winter sport cover for any
+        // trip between November and April, and Covid cover, both verbatim from BMEIA London.
+        'austria'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/aut', 'London/Manchester/Edinburgh, free choice, decided in London. GBP28.80 VFS fee. Embassy (18 Belgrave Mews West) takes direct applications by email but is slower. Insurance needs winter sport (Nov-Apr) and Covid cover.'],
         'belgium'       => ['TLScontact', 'https://visas-be.tlscontact.com/visa/gb', 'London + Edinburgh.'],
         'bulgaria'      => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/bgr', 'Long-stay D lodged at embassy. Slot scarcity reported.'],
         'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'VFS sole partner. Slots open ~15th monthly.'],
@@ -125,9 +129,9 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia
-        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany
@@ -582,6 +586,48 @@ final class SchengenCentres
                 'hours' => 'Mon 11am&ndash;4pm, Tue&ndash;Thu 11am&ndash;1pm, closed Friday', 'rating' => null, 'reviews' => null,
                 'coversLabel' => 'Exempt categories only', 'covers' => 'Family of EU, EEA and Swiss citizens, long-stay Type D, diplomatic and genuine emergencies',
                 'note' => 'Not a second queue for ordinary tourism. Every Schengen country that outsources must keep a direct route open, and this is Slovenia\'s: apply here only if one of the categories above is yours, or you will be sent back to VFS',
+                'flag' => null, 'node' => false],
+        ],
+
+        // VFS Global in the same three buildings Portugal uses, so no rating was researched
+        // again. The fourth card is the Embassy, and Austria's is a different animal from
+        // Slovenia's, which is why the two pages must not share wording.
+        //
+        // Slovenia's Embassy is the Visa Code carve-out and nothing else: ordinary applicants
+        // are sent back to VFS. Austria's genuinely takes ordinary short-stay applications
+        // direct. What it is NOT is a shortcut. Appointments there are booked by email only,
+        // there are very few each day, they run weeks ahead, and the Embassy itself tells
+        // people to use VFS if they want an earlier date. So it is a real second route and
+        // the slower one, which is the opposite of what someone hoping to skip VFS expects.
+        //
+        // The build plan said the Embassy runs walk-in windows, Tue-Thu 14:00-16:00 for
+        // business and Mon/Fri 14:00-16:00 for Working Holiday, citing BMEIA London. That is
+        // NOT on BMEIA's page and did not corroborate anywhere on 2026-12-28. What the
+        // Embassy does publish is general hours of 9:00-12:00 with urgent enquiries 14:00 to
+        // 16:00, which is the likely origin of it. Times are therefore not published here:
+        // telling someone to turn up unannounced at a counter that works by prior email is
+        // how a wasted trip happens. Working Holiday is also a national visa and its AU, NZ
+        // and CA applicants are visa-exempt for short stays, so it is out of scope regardless.
+        //
+        // No rating. None was found for the Embassy rather than one being withheld, which is
+        // a different reason from Luxembourg's and Slovenia's but the same outcome.
+        'austria' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ The only one with no courier leg, since every file is decided in London anyway', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Shared VFS hub. Your file is couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Embassy of Austria', 'address' => '18 Belgrave Mews West, London SW1X 8HU', 'postcode' => null,
+                'hours' => 'By appointment, requested by email', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'A real route, but the slow one', 'covers' => 'Takes ordinary short-stay applications direct, unlike most embassies on these pages',
+                'note' => 'Appointments are requested by email, there are very few each day and they run weeks ahead. The Embassy itself points applicants to VFS for an earlier date, so use this only if you have a reason to',
                 'flag' => null, 'node' => false],
         ],
 
