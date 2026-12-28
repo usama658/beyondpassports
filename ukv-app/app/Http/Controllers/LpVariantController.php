@@ -31,9 +31,9 @@ class LpVariantController extends Controller
         $html = (string) file_get_contents($path);
 
         // Per-variant hero swap (skipped for the default/services hero, which isn't a variant key).
+        $d = config('ukv.lp_default_hero');
         $v = config("ukv.lp_variants.$variant");
         if (is_array($v)) {
-            $d = config('ukv.lp_default_hero');
             $gold = '<span style="font-style:italic;color:var(--gold)">';
             $html = strtr($html, [
                 '<title>'.$d['title'].'</title>'            => '<title>'.$v['title'].'</title>',
@@ -43,6 +43,24 @@ class LpVariantController extends Controller
                 $d['sub']                                   => $v['sub'],
             ]);
         }
+
+        // Canonical + Open Graph, built per request rather than baked into the shared file.
+        // That file serves five keyword URLs, so a hardcoded canonical would declare four of
+        // them duplicates of the fifth and undo the whole point of having variants. This one
+        // is self-referencing, so every variant is correct and a new one needs no new config.
+        // The page stays noindex either way; this is simply ready for the go-live decision.
+        $title = is_array($v) ? $v['title'] : $d['title'];
+        $desc = is_array($v) ? $v['meta'] : $d['meta'];
+        $canonical = url()->current();
+        $ogImg = asset('images/og-default.jpg');
+        $headTags = '<link rel="canonical" href="'.e($canonical).'">'
+            .'<meta property="og:type" content="website">'
+            .'<meta property="og:url" content="'.e($canonical).'">'
+            .'<meta property="og:title" content="'.e($title).'">'
+            .'<meta property="og:description" content="'.e($desc).'">'
+            .'<meta property="og:image" content="'.e($ogImg).'">'
+            .'<meta name="twitter:card" content="summary_large_image">';
+        $html = str_replace('</head>', $headTags.'</head>', $html);
 
         // Hydrate the per-country "slots open" tiles from the real weekly pool (SlotBoard),
         // same mechanism as the /schengen-visa/{country} pages (see App\Support\SlotTiles).

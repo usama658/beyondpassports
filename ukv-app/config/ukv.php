@@ -352,11 +352,11 @@ return [
         // 2026-09-04: consultancy slug moved off the old lp-bold page (retired to -old) onto the lp-v2
         // template. Agent/agency keyword intent; advisory copy only (no "we book/secure the slot", no bare %).
         'consultancy' => [
-            'title'   => 'Schengen Visa Consultants UK | Beyond Passports',
+            'title'   => 'Schengen Visa Consultants UK | Application Help | Beyond Passports',
             'meta'    => 'Independent Schengen visa consultants in the UK: document review, application guidance and refusal recovery from a named consultant. Reply in 30 minutes, from £39.',
-            'h1_lead' => 'Schengen visa consultants for anyone applying ',
-            'h1_gold' => 'from the UK.',
-            'hook'    => 'A named UK consultant checks your whole file, guides the application, and helps you get appointment-ready.',
+            'h1_lead' => 'Schengen visa consultants and agents ',
+            'h1_gold' => 'for UK residents.',
+            'hook'    => 'We handle the whole application: documents checked before you apply, appointment booked, case review within 30 minutes.',
             'sub'     => 'Tell us your travel dates. Our UK Schengen visa consultants confirm appointment availability, review your documents before you submit, and guide you through your application. Not a government service, you submit and book your own appointment through the official portal.',
         ],
     ],
