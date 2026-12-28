@@ -330,7 +330,7 @@ var INT={
  priority:{seq:['country','purpose','flex','tim','details','close'],wa:'my trip is close - is it still doable, and what has to happen now?',cq:'Which country are you applying for?',head:'Tell us where to reach you.'},
  timeline:{seq:['country','purpose','tim','details','close'],wa:'do my dates still leave enough time? When must I start?',cq:'Which country are you applying for?',head:'Tell us where to reach you.'},
  refused:{seq:['country','refreason','details','close'],wa:'I was refused before and need help.',cq:'Which country refused you?',head:'Where do we send your review?'},
- refusalpay:{seq:['plan','country','refreason','details','close'],plan:'refusal',wa:'I would like Refusal Recovery (£198 service fee, paid in full).',cq:'Which country refused you?',head:'Where do we send your review?'},
+ refusalpay:{seq:['plan','country','refreason','details','close'],plan:'refusal',wa:'I would like Refusal Recovery (£198, £49 to start).',cq:'Which country refused you?',head:'Where do we send your review?'},
  price40:{seq:['plan','country','details','close'],plan:'start',wa:'I would like Slot Hunt (£49).',preselect:'p40',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
  price85:{seq:['plan','country','details','close'],plan:'prime',wa:'I would like Priority Concierge (£177, £49 to start).',preselect:'p85',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
  price140:{seq:['plan','country','details','close'],plan:'full',wa:'I would like Full Service (£138, £49 to start).',preselect:'p140',cq:'Which country are you applying for?',head:'Where do we send your first step?'},
