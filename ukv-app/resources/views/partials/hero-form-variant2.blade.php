@@ -125,7 +125,7 @@
     m.forEach(function(c){
       var st=HF2_HSLOT[c[1]]||['chk','Check'];
       var li=document.createElement('li');
-      li.innerHTML='<img class=flag src="https://flagcdn.com/w80/'+c[1]+'.png" width="24" height="17" alt=""><span class=cn2>'+c[0]+'</span><span class="cst2 '+st[0]+'"><span class=cdot2></span>'+st[1]+'</span>';
+      li.innerHTML='<img class=flag src="https://flagcdn.com/w80/'+c[1]+'.png" width="24" height="17" alt=""><span class=cn2>'+c[0]+'</span>';
       li.onclick=function(){ hf2hCclose(); window.hf2pick(c[0],c[1]); };
       ul.appendChild(li);
     });
