@@ -50,7 +50,11 @@ final class SchengenCentres
         // very few release patterns here that is published rather than inferred from Reddit.
         // CroVisa form first, then VFS. Service fee genuinely differs by centre.
         'croatia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/hrv', 'London/Manchester/Edinburgh, free choice, decided in London. CroVisa form first. Next month slots open ~15th (Embassy-published). Fee EUR33 London, EUR36 Manchester/Edinburgh. Embassy = EU/Croatian family only, fee waived.'],
-        'czechia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/cze', 'London/Manchester/Edinburgh.'],
+// WAS WRONG and it mattered: this said "London/Manchester/Edinburgh", and with no
+        // PER_COUNTRY entry the seeder fell through to the default three cities, so we held
+        // bookable nodes for two centres that do not accept Czech applications at all.
+        // Adding the CENTRES block above retires both through the stand-down path.
+        'czechia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/cze', 'LONDON ONLY, the sole UK centre, verified against VFS own list. No Manchester, no Edinburgh. Service fee EUR26.20. Embassy = exempt categories only, fee waived. Manchester consulate takes no visa work.'],
                 // "45-80d" was a vague note with no sourcing. Resolved 2026-12-27 into its three
         // real layers: the legal cap is the ordinary 15/45 under Art. 23, the Embassy has
         // itself published up to 40 days for files received after 27 Aug 2025, and 45 to 80
@@ -142,7 +146,7 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia, czechia
         //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria, bulgaria, croatia
         //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany, belgium
@@ -766,6 +770,38 @@ final class SchengenCentres
                 'coversLabel' => 'Family members only', 'covers' => 'Spouses, children and dependants of Croatian, EU, EEA and Swiss nationals. London only, with no Manchester or Edinburgh equivalent',
                 'note' => 'Narrow but genuinely worth having if it applies to you, because the government fee is waived on this route. Everyone else goes to VFS. The Edinburgh honorary consulate does no visa work at all',
                 'flag' => null, 'node' => false],
+        ],
+
+        // FIRST ONE-CENTRE COUNTRY IN THE SERIES. Verified against VFS's own centre list
+        // rather than taken from the plan: London is the only UK centre for Czechia.
+        // Manchester handles sixteen other countries and Edinburgh nearly all of them, and
+        // neither takes this one, so there is no regional option and no courier-to-London
+        // pattern to describe because London is where it already is.
+        //
+        // The third card is the Czech Consulate General in Manchester, and it is RED on
+        // purpose. It is a real career consulate with a Consul General, which is exactly why
+        // a northern applicant would assume it takes visas, and its own site says short-stay
+        // applications go to VFS London instead. "You will be turned away outright" is the
+        // reserved meaning of the red flag and it is literally true here, which is the same
+        // reading used for Norway's Manchester card.
+        //
+        // Carrying a rating on that card was considered and rejected: a score invites
+        // comparison with the two cards above it, when the entire message is do not go.
+        'czechia' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm, collection 4pm&ndash;5:30pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'The only UK centre', 'covers' => 'Every UK applicant, wherever you live. There is no Manchester or Edinburgh option for Czechia',
+                'note' => '✓ Decided in London too, so nothing is couriered anywhere and you are not waiting on a transfer', 'flag' => null],
+            ['city' => 'Embassy of Czechia', 'address' => '26&ndash;30 Kensington Palace Gardens, London W8 4QY', 'postcode' => 'W8 4QY',
+                'hours' => 'By email request only', 'rating' => '3.7', 'reviews' => 321,
+                'coversLabel' => 'Exempt categories only', 'covers' => 'Family members of EU, EEA and Swiss nationals exercising free movement, diplomatic and service passport holders, official delegations, and urgent humanitarian cases',
+                'note' => 'Optional even if it applies to you, and the government fee is waived on this route. Worth asking us first, because the family rule here is narrower than it sounds',
+                'flag' => null, 'node' => false],
+            ['city' => 'Consulate in Manchester', 'address' => '4 Brindley Road, Manchester M16 9HQ', 'postcode' => 'M16 9HQ',
+                'hours' => 'Consular services by appointment, no visa counter', 'rating' => null, 'reviews' => null,
+                'coversLabel' => 'Takes no visa applications', 'covers' => 'Nobody, for visa purposes. It is a real consulate and it does real consular work, but short-stay Schengen applications are not part of it',
+                'note' => 'Do not travel here to lodge an application. The Consulate itself directs short-stay applicants to VFS in London, so you would be turned away after the journey',
+                'flag' => 'gotcha', 'node' => false],
         ],
 
         // VFS Global, in the same three buildings Portugal uses, so the ratings come straight
