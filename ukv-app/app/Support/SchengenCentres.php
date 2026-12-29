@@ -141,6 +141,11 @@ final class SchengenCentres
      *
      * @var array<string, list<array{city:string,address:string,postcode:?string,hours:string,rating:?string,reviews:?int,coversLabel:string,covers:string,note:?string,flag:?string,node?:bool}>>
      */
+    //
+    // ADDRESS IS THE ONE FIELD RENDERED ESCAPED. partials/appointment-centres.blade.php
+    // prints hours, covers, coversLabel and note with {!! !!} but address with {{ }}, so an
+    // HTML entity in an address double-encodes and the visitor reads "26&ndash;30" as text.
+    // Use the literal character in addresses. Entities are fine in every other field.
     public const CENTRES = [
         // SHARED BUILDINGS. Most UK centres host several countries at once, so the same
         // Google listing appears under more than one slug below. Re-pull one and you must
@@ -792,7 +797,7 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm, collection 4pm&ndash;5:30pm', 'rating' => '3.6', 'reviews' => 4706,
                 'coversLabel' => 'The only UK centre', 'covers' => 'Every UK applicant, wherever you live. There is no Manchester or Edinburgh option for Czechia',
                 'note' => '✓ Decided in London too, so nothing is couriered anywhere and you are not waiting on a transfer', 'flag' => null],
-            ['city' => 'Embassy of Czechia', 'address' => '26&ndash;30 Kensington Palace Gardens, London W8 4QY', 'postcode' => 'W8 4QY',
+            ['city' => 'Embassy of Czechia', 'address' => '26–30 Kensington Palace Gardens, London W8 4QY', 'postcode' => 'W8 4QY',
                 'hours' => 'By email request only', 'rating' => '3.7', 'reviews' => 321,
                 'coversLabel' => 'Exempt categories only', 'covers' => 'Family members of EU, EEA and Swiss nationals exercising free movement, diplomatic and service passport holders, official delegations, and urgent humanitarian cases',
                 'note' => 'Optional even if it applies to you, and the government fee is waived on this route. Worth asking us first, because the family rule here is narrower than it sounds',

@@ -1377,7 +1377,7 @@
     <div class="statstrip" id="heroStatstrip">
       <div class="statcard"><span class="k">Czechia refusal rate</span><p class="v"><b>4.0%</b> of UK applications refused in 2025, well under the 10.6% UK average and its own 14.2% worldwide</p></div>
       <div class="statcard"><span class="k">One centre, no choice to make</span><p class="v">London is the <b>only</b> UK centre. No Manchester, no Edinburgh, and nothing couriered</p></div>
-      <div class="statcard"><span class="k">Who decides</span><p class="v"><b>London, always.</b> Manchester and Edinburgh collect and courier, adding 2 to 5 days</p></div>
+      <div class="statcard"><span class="k">Who decides</span><p class="v"><b>London, always.</b> The Embassy decides every UK case, in the same city you applied in</p></div>
     </div>
     <div class="statDots" id="heroStatDots"><span class="on"></span><span></span><span></span></div>
   </div></div>
