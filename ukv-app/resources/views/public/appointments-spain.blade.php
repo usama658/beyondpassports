@@ -1592,9 +1592,9 @@
     <div class="tier">
       <p class="name">Just the appointment</p>
       <div class="price">£49<small> one-off</small></div>
-      <p class="qline">Slot Hunt</p>
+      <p class="qline">Find an Appointment</p>
       <ul>
-        <li><span class="chk">✓</span>Live slot hunting across every centre</li>
+        <li><span class="chk">✓</span>Book an appointment at the right centre</li>
         <li><span class="chk">✓</span>WhatsApp alert the moment one opens</li>
         <li><span class="chk">✓</span>Full refund if no slot is found</li>
         <li><span class="chk">✓</span>You prepare your own documents</li>
@@ -1608,7 +1608,7 @@
       <div class="price">£138<small> total</small></div>
       <p class="qline">£49 to start · £89 for the full service</p>
       <ul>
-        <li><span class="chk">✓</span>Everything in Slot Hunt, plus</li>
+        <li><span class="chk">✓</span>Everything in Find an Appointment, plus</li>
         <li><span class="chk">✓</span>Named consultant assigned to your case</li>
         <li><span class="chk">✓</span>Every document checked before submission</li>
         <li><span class="chk">✓</span>WhatsApp direct line, reply in 30 min</li>
@@ -1624,7 +1624,7 @@
         <li><span class="chk">✓</span>Everything in Full Service, plus</li>
         <li><span class="chk">✓</span>Senior consultant handles it personally</li>
         <li><span class="chk">✓</span>Documents ready within 48 hours</li>
-        <li><span class="chk">✓</span>Priority slot hunting, morning and evening</li>
+        <li><span class="chk">✓</span>Priority booking, morning and evening</li>
       </ul>
       <a href="https://wa.me/447882747584?text=Hi%20Beyond%20Passports%2C%20I%20want%20the%20%C2%A3177%20Priority%20service%20for%20Spain." class="btn btn--ghost" target="_blank" rel="noopener">Get Priority help →</a>
       <p class="fine">For speed and peace of mind.</p>
