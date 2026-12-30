@@ -339,7 +339,7 @@ return [
 
     'lp_default_hero' => [
         'title'   => 'Schengen Visa Services UK | Beyond Passports',
-        'meta'    => 'Schengen visa services for UK residents applying on an eVisa. You prove your status with a share code that lasts 90 days. From £:price.',
+        'meta'    => 'Schengen visa services for UK residents applying on an eVisa. You prove your status with a share code that lasts 90 days. Reply in 30 minutes.',
         'h1_lead' => 'Schengen Visa Services with ',
         'h1_gold' => 'Fast-Tracked Paperwork for UK Residents.',
         'hook'    => 'You prove your UK status with a share code. It lasts 90 days, so the week you generate it matters.',
@@ -359,7 +359,7 @@ return [
         ],
         'application-help' => [
             'title'   => 'Schengen Visa Application Help & Support UK | Beyond Passports',
-            'meta'    => 'Schengen visa application help, guidance and assistance for anyone applying from the UK. Real support from a consultant, same-day answers from £:price.',
+            'meta'    => 'Schengen visa application help, guidance and assistance for anyone applying from the UK. Real support from a consultant, with same-day answers.',
             'h1_lead' => 'Schengen visa application help and guidance for anyone ',
             'h1_gold' => 'applying from the UK.',
             'hook'    => 'Stuck on the form, unsure about a document, or not certain you qualify? Send us that one page.',
@@ -367,7 +367,7 @@ return [
         ],
         'agents-uk' => [
             'title'   => 'Schengen Visa Agents UK | Beyond Passports',
-            'meta'    => 'Schengen visa agents in the UK who check every document before you submit. Written answer back in 30 minutes, from £:price.',
+            'meta'    => 'Schengen visa agents in the UK who check every document before you submit. Written answer back in 30 minutes.',
             'h1_lead' => 'Schengen visa agents in the UK ',
             'h1_gold' => 'who check every document before you submit.',
             'hook'    => 'We read the full file, not just the checklist. Bank statements, employer letter, insurance dates, accommodation, all of it.',
@@ -377,7 +377,7 @@ return [
         // template. Agent/agency keyword intent; advisory copy only (no "we book/secure the slot", no bare %).
         'consultancy' => [
             'title'   => 'Schengen Visa Consultants UK | Application Help | Beyond Passports',
-            'meta'    => 'Independent Schengen visa consultants in the UK: document review, application guidance and refusal recovery from a named consultant. Reply in 30 minutes, from £:price.',
+            'meta'    => 'Independent Schengen visa consultants in the UK: document review, application guidance and refusal recovery from a named consultant. Reply in 30 minutes.',
             'h1_lead' => 'Schengen visa consultants and agents ',
             'h1_gold' => 'for UK residents.',
             'hook'    => 'We handle the whole application: documents checked before you apply, appointment booked, case review within 30 minutes.',

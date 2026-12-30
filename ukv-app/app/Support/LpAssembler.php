@@ -25,6 +25,9 @@ final class LpAssembler
         //    block boundaries are still the ones the static file shipped with.
         $html = self::applyPricingToggle($html);
 
+        // 0b. Country social description, rewritten rather than trusted from the file.
+        $html = self::applyCountrySocialDescription($html, $flowDest);
+
         // 1. analytics/consent head right after <head>
         $head = View::make('partials.analytics-head')->render();
         if (($pos = stripos($html, '<head>')) !== false) {
@@ -168,5 +171,47 @@ final class LpAssembler
         }
 
         return substr($html, 0, $start).substr($html, $end + 1);
+    }
+
+    /**
+     * Rewrite og:description and twitter:description on the country landing pages.
+     *
+     * The eight static files each baked their own copy, and all eight said: "We watch the
+     * {operator} calendar in London, Manchester and Edinburgh and take the earliest date.
+     * GBP138 total, GBP89 only after your appointment is booked."
+     *
+     * Three things wrong with that, which is why it is generated here rather than patched
+     * once in each file:
+     *   1. the slot-watching claim is the one Section E removed from the page body, so it
+     *      was still being served to Google, Facebook and WhatsApp previews after the body
+     *      had been cleaned;
+     *   2. "London, Manchester and Edinburgh" is not true for every country;
+     *   3. it advertised the Full Service tier, which the pricing toggle removes from the
+     *      page, so the preview promised a product the page no longer shows.
+     *
+     * Generating it means the eight files cannot drift apart again and a ninth country
+     * inherits the correct text for free. Only the country pages pass $flowDest, so the
+     * lp-v2 keyword URLs are untouched; their og:description is built in
+     * LpVariantController from the variant config.
+     */
+    private static function applyCountrySocialDescription(string $html, ?array $flowDest): string
+    {
+        $dest = is_array($flowDest) ? trim((string) ($flowDest['dest'] ?? '')) : '';
+        if ($dest === '') {
+            return $html;
+        }
+
+        $text = $dest.' Schengen visa help from the UK. Documents checked before you apply, '
+            .'appointment guidance, and a named consultant on your case. Reply in 30 minutes.';
+        $text = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+
+        foreach ([
+            '~(<meta property="og:description" content=")[^"]*(")~i',
+            '~(<meta name="twitter:description" content=")[^"]*(")~i',
+        ] as $re) {
+            $html = (string) preg_replace($re, '${1}'.$text.'${2}', $html, 1);
+        }
+
+        return $html;
     }
 }
