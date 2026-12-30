@@ -313,9 +313,20 @@ return [
     // file (the /schengen-visa-services-uk page); each variant replaces those exact strings.
     // Add a variant here + a route to spin up a new keyword page. Pages stay noindex (the file
     // carries robots noindex) until the go-live/canonical decision.
+    // The entry price quoted in the hero copy, the meta descriptions and og:description.
+    // It was typed into four separate meta strings and drifted to GBP39 while the cards,
+    // modals and prefills all said GBP49, which ALSO broke the meta swap, because
+    // lp_default_hero's meta doubles as the strtr anchor and no longer matched the baked
+    // HTML. Write :price in any lp_default_hero or lp_variants string and
+    // LpVariantController substitutes this at serve time, so the figure lives in one place.
+    //
+    // It must stay in step with the price baked into lp-v2-preview.html's own meta tag,
+    // because that string is the anchor the swap matches on.
+    'lp_entry_price' => env('UKV_LP_ENTRY_PRICE', '49'),
+
     'lp_default_hero' => [
         'title'   => 'Schengen Visa Services UK | Beyond Passports',
-        'meta'    => 'Schengen visa services for UK residents applying on an eVisa. You prove your status with a share code that lasts 90 days. From £49.',
+        'meta'    => 'Schengen visa services for UK residents applying on an eVisa. You prove your status with a share code that lasts 90 days. From £:price.',
         'h1_lead' => 'Schengen Visa Services with ',
         'h1_gold' => 'Fast-Tracked Paperwork for UK Residents.',
         'hook'    => 'You prove your UK status with a share code. It lasts 90 days, so the week you generate it matters.',
@@ -335,7 +346,7 @@ return [
         ],
         'application-help' => [
             'title'   => 'Schengen Visa Application Help & Support UK | Beyond Passports',
-            'meta'    => 'Schengen visa application help, guidance and assistance for anyone applying from the UK. Real support from a consultant, same-day answers from £49.',
+            'meta'    => 'Schengen visa application help, guidance and assistance for anyone applying from the UK. Real support from a consultant, same-day answers from £:price.',
             'h1_lead' => 'Schengen visa application help and guidance for anyone ',
             'h1_gold' => 'applying from the UK.',
             'hook'    => 'Stuck on the form, unsure about a document, or not certain you qualify? Send us that one page.',
@@ -343,7 +354,7 @@ return [
         ],
         'agents-uk' => [
             'title'   => 'Schengen Visa Agents UK | Beyond Passports',
-            'meta'    => 'Schengen visa agents in the UK who check every document before you submit. Written answer back in 30 minutes, from £49.',
+            'meta'    => 'Schengen visa agents in the UK who check every document before you submit. Written answer back in 30 minutes, from £:price.',
             'h1_lead' => 'Schengen visa agents in the UK ',
             'h1_gold' => 'who check every document before you submit.',
             'hook'    => 'We read the full file, not just the checklist. Bank statements, employer letter, insurance dates, accommodation, all of it.',
@@ -353,7 +364,7 @@ return [
         // template. Agent/agency keyword intent; advisory copy only (no "we book/secure the slot", no bare %).
         'consultancy' => [
             'title'   => 'Schengen Visa Consultants UK | Application Help | Beyond Passports',
-            'meta'    => 'Independent Schengen visa consultants in the UK: document review, application guidance and refusal recovery from a named consultant. Reply in 30 minutes, from £49.',
+            'meta'    => 'Independent Schengen visa consultants in the UK: document review, application guidance and refusal recovery from a named consultant. Reply in 30 minutes, from £:price.',
             'h1_lead' => 'Schengen visa consultants and agents ',
             'h1_gold' => 'for UK residents.',
             'hook'    => 'We handle the whole application: documents checked before you apply, appointment booked, case review within 30 minutes.',
