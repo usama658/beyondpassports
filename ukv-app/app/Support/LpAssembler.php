@@ -98,7 +98,7 @@ final class LpAssembler
             $html = str_replace(' since 2019', '', $html);
         }
 
-        return $html;
+        return self::applyPriceCopy($html);
     }
 
     /**
@@ -213,5 +213,63 @@ final class LpAssembler
         }
 
         return $html;
+    }
+
+    /**
+     * Resolve the {price: ...} marker and swap the remaining price copy.
+     *
+     * Runs LAST in inject(), after the flow partial has been injected, because some of the
+     * copy it rewrites (the PREF plan labels) lives in that partial rather than in the page
+     * file. Running it early would silently miss them.
+     *
+     * The marker exists because stripping a figure on its own leaves broken grammar: "from
+     * GBP49." becomes "from .". {price: ...} wraps the whole optional clause so it drops
+     * cleanly, and the price survives as data so switching pricing back on restores the
+     * original wording exactly.
+     *
+     * Nothing here edits a static file or the flow partial, so pricing on is a guaranteed
+     * no-op: flip the flag and the pages are byte-identical to what they served before.
+     */
+    private static function applyPriceCopy(string $html): string
+    {
+        $show = (bool) config('ukv.lp_show_pricing', false);
+
+        if ($show) {
+            $html = str_replace(['{price:', '}'], '', $html);
+
+            return str_replace(':price', (string) config('ukv.lp_entry_price', '49'), $html);
+        }
+
+        // Drop every {price: ...} clause whole.
+        $html = (string) preg_replace('~\{price:[^{}]*\}~', '', $html);
+
+        // Remaining copy that names a figure outside the cards. Each pair keeps the
+        // reassurance, which is the part that actually sells, and drops only the number.
+        return strtr($html, [
+            // hero/CTA chips
+            '£49 to start, refunded if no slot' => 'Refunded if no slot',
+            '£49 to start' => 'Free review first',
+            // The risk block's headline figure is a 40px number beside a small "total",
+            // so the pair has to be swapped together or the word is left orphaned.
+            'line-height:1">£138</span><span style="font:700 13px var(--sans);color:var(--gold)">total</span>'
+                => 'line-height:1">One fee</span><span style="font:700 13px var(--sans);color:var(--gold)">everything handled</span>',
+            // the risk block
+            '£49 to start, £89 for the full service. Refunded if no slot.'
+                => 'Quoted after a free review. Refunded if no slot.',
+            '£49 to start · £89 for the full service' => 'Quoted after a free review',
+            // value stack: GBP800-GBP5,000 is the TRIP's value, not our fee, so only the fee goes
+            'for £138.' => 'for a fraction of that.',
+            // eligibility verdict copy
+            "It's £49 to start, and if you don't get a slot, you get it back."
+                => "We'll quote you after a free review, and if you don't get a slot, you get it back.",
+            "£49 to start, refunded if we can't get you a date."
+                => "Refunded if we can't get you a date.",
+            "Booking starts at £49 when you're ready."
+                => "We'll quote you when you're ready.",
+            // plan labels in the flow partial
+            "'£49 upfront, appointment booking only'" => "'Appointment booking only'",
+            "'£49 to start, then £128 for the full service'" => "'Priority Concierge'",
+            "'£49 to start, then £89 for the full service'" => "'Full Service'",
+        ]);
     }
 }
