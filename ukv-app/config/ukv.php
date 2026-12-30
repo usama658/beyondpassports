@@ -322,6 +322,19 @@ return [
     //
     // It must stay in step with the price baked into lp-v2-preview.html's own meta tag,
     // because that string is the anchor the swap matches on.
+    // Hide the priced part of the landing-page pricing section on EVERY landing page at
+    // once: the three tier cards, and the refusal-recovery card in both its desktop and
+    // mobile copies. The heading, its eyebrow and the senior-consultant explainer stay, with
+    // the copy swapped to the no-price wording approved 2026-12-30.
+    //
+    // Applied at serve time in LpAssembler::inject, which every landing page already passes
+    // through: the five lp-v2 keyword URLs and the eight /schengen-visa/{country} pages. The
+    // static files are NOT edited, so there is one switch and nothing to keep in sync.
+    //
+    // true  = section shown as before
+    // false = priced cards removed, copy swapped   <- current
+    'lp_show_pricing' => (bool) env('UKV_LP_SHOW_PRICING', false),
+
     'lp_entry_price' => env('UKV_LP_ENTRY_PRICE', '49'),
 
     'lp_default_hero' => [

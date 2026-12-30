@@ -21,6 +21,10 @@ final class LpAssembler
      */
     public static function inject(string $html, ?array $flowDest = null, ?array $schema = null): string
     {
+        // 0. Pricing section toggle. Must run before anything else inserts markup, so the
+        //    block boundaries are still the ones the static file shipped with.
+        $html = self::applyPricingToggle($html);
+
         // 1. analytics/consent head right after <head>
         $head = View::make('partials.analytics-head')->render();
         if (($pos = stripos($html, '<head>')) !== false) {
@@ -92,5 +96,77 @@ final class LpAssembler
         }
 
         return $html;
+    }
+
+    /**
+     * Remove the priced cards from the landing-page pricing section, on every landing page.
+     *
+     * ONE SWITCH FOR ALL OF THEM. Every landing page is served through inject(): the five
+     * lp-v2 keyword URLs and the eight /schengen-visa/{country} pages. Doing it here means
+     * none of the nine static files is edited, so they cannot drift apart, and any landing
+     * page added later inherits the same behaviour without being touched.
+     *
+     * Three blocks go: .tiers (the three service tiers) and BOTH copies of the refusal card,
+     * .rr-d for desktop and .rr-m for mobile. Removing only the desktop one leaves every
+     * price intact on a phone, which is what the first draft of this did.
+     *
+     * The two page families do not share a heading structure. lp-v2 has an H2 reading
+     * "Schengen visa consultancy fees" with the price on a separate <p class=lpsub>; the
+     * country pages never got that rename and still carry the price AS the H2. Matching from
+     * the eyebrow through the H2, with the lpsub optional, normalises both to the same
+     * output while preserving each page's own H2 attributes, so neither family changes size,
+     * colour or weight.
+     */
+    private static function applyPricingToggle(string $html): string
+    {
+        if (config('ukv.lp_show_pricing', false)) {
+            return $html;
+        }
+
+        foreach ([
+            '~<div class=tiers\b[^>]*>~i',
+            '~<div class=rr-d\b[^>]*>~i',
+            '~<div class=rr-m\b[^>]*>~i',
+        ] as $openRe) {
+            $html = self::dropElement($html, $openRe);
+        }
+
+        $sub = '<p class=lpsub>We look at your case first, '
+            .'<span style="font-style:italic;color:var(--gold)">with no obligation.</span></p>';
+
+        return (string) preg_replace(
+            '~(<span class=eyebrow>)Pricing(</span>\s*<h2\b[^>]*>).*?(</h2>)(?:\s*<p class=lpsub>.*?</p>)?~s',
+            '${1}How we work${2}Working with a senior Schengen visa consultant${3}'.$sub,
+            $html,
+            1
+        );
+    }
+
+    /**
+     * Drop one element and everything nested inside it, counting <div> depth.
+     *
+     * Returns the input untouched if the tag is absent or the nesting does not resolve, so a
+     * later edit to a static file can only fail to hide something, never truncate the page.
+     */
+    private static function dropElement(string $html, string $openRe): string
+    {
+        if (! preg_match($openRe, $html, $m, PREG_OFFSET_CAPTURE)) {
+            return $html;
+        }
+
+        $start = $m[0][1];
+        $i = $start + strlen($m[0][0]);
+        $depth = 1;
+
+        while ($depth > 0 && preg_match('~<(/?)div\b~i', $html, $tag, PREG_OFFSET_CAPTURE, $i)) {
+            $depth += $tag[1][0] === '/' ? -1 : 1;
+            $i = $tag[0][1] + strlen($tag[0][0]);
+        }
+
+        if ($depth !== 0 || ($end = strpos($html, '>', $i)) === false) {
+            return $html;
+        }
+
+        return substr($html, 0, $start).substr($html, $end + 1);
     }
 }
