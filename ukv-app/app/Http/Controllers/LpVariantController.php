@@ -32,25 +32,14 @@ class LpVariantController extends Controller
 
         // Per-variant hero swap (skipped for the default/services hero, which isn't a variant key).
         //
-        // :price resolves from one config key before anything reads these strings. It has to
-        // happen here rather than in the config file because $d['meta'] is BOTH the anchor
-        // matched against the baked HTML and, for the default variant, the text served, so
-        // the resolved form is what must match. Typing the figure into each string instead
-        // is what let it drift to GBP39 against a GBP49 page.
-        $price = (string) config('ukv.lp_entry_price', '49');
-        $fill = static function (?array $copy) use ($price): ?array {
-            if (! is_array($copy)) {
-                return $copy;
-            }
-
-            return array_map(
-                static fn ($s) => is_string($s) ? str_replace(':price', $price, $s) : $s,
-                $copy
-            );
-        };
-
-        $d = $fill(config('ukv.lp_default_hero'));
-        $v = $fill(config("ukv.lp_variants.$variant"));
+        // These strings are used RAW, with :price and any {price: ...} marker left intact.
+        // $d['meta'] doubles as the strtr anchor matched against the baked HTML, and the
+        // baked file carries the marker unresolved, so resolving it here made the anchor
+        // stop matching and every variant silently served the default description. The
+        // marker and the figure are resolved once, at the very end, in
+        // LpAssembler::applyPriceCopy, which also decides whether the price is shown at all.
+        $d = config('ukv.lp_default_hero');
+        $v = config("ukv.lp_variants.$variant");
         if (is_array($v)) {
             $gold = '<span style="font-style:italic;color:var(--gold)">';
             $html = strtr($html, [
