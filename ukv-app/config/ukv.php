@@ -434,7 +434,7 @@ return [
     // OFF now = hidden until real verified reviews are connected, so we never
     // show empty "load once connected" placeholders. Flip on again with
     // UKV_REVIEW_TILES=true in .env (then php artisan config:cache).
-    // DRAFTED (hard off): the Google 4.9 / Trustpilot 4.8 tiles are hardcoded ratings with no
+    // DRAFTED (hard off): the Google 4.5 / Trustpilot 4.8 tiles are hardcoded ratings with no
     // connected profile, so they read as fabricated (Google Ads / ASA risk). Forced off here
     // regardless of any stray env override. To relaunch once real profiles are connected, restore:
     //   'review_tiles' => env('UKV_REVIEW_TILES', false),
