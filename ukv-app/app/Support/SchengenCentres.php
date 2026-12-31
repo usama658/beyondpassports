@@ -60,12 +60,12 @@ final class SchengenCentres
         // itself published up to 40 days for files received after 27 Aug 2025, and 45 to 80
         // is what applicants report. A backlog on top of the normal law, not a Danish regime.
         'denmark'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/dnk', 'Two portals: ApplyVisa for the form and EUR90 fee, VFS for biometrics. Embassy admits up to 40d; applicants report longer.'],
-        // Cardiff too, confirmed 2026-12-27 while checking Iceland's. Estonia is one of only
-        // three countries VFS Cardiff takes, with Lithuania and Iceland. No hub page is built
-        // for Estonia yet, so SchengenCentreSeeder still falls back to DEFAULT_CITIES and
-        // creates no Cardiff node; adding one is a production DB change, deliberately left
-        // for whoever builds the page.
-        'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/est', 'London/Manchester/Edinburgh/Cardiff.'],
+// Five centres, the first country here with that many: London, Birmingham, Manchester,
+        // Edinburgh and Cardiff, no catchment on any of them. Two things genuinely Estonia's
+        // own: a pre-form (Eelviisataotlus) on the Ministry's own portal before VFS will book,
+        // and the tightest appeal deadline built so far, 10 days, shortened from 30 on 18 Jul
+        // 2025. The Embassy in London decides; PBGB/KAPO consultation is the escalation path.
+        'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/est', 'Eelviisataotlus pre-form required before VFS booking. London/Birmingham/Manchester/Edinburgh/Cardiff, no catchment. Embassy decides; PBGB/KAPO referral extends to 45d. Appeal: 10 days to MFA Tallinn.'],
         'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'London/Manchester/Edinburgh.'],
         'france'        => ['TLScontact', 'https://visas-fr.tlscontact.com/visa/gb', 'Apply france-visas.gouv.fr first. London = Wandsworth.'],
         'germany'       => ['TLScontact', 'https://visas-de.tlscontact.com/en-us', 'NOT VFS. Waiting list from 01.06.2026.'],
@@ -157,7 +157,8 @@ final class SchengenCentres
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany, belgium
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany, belgium
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany, belgium
-        //   19 Newport Road, Cardiff CF24 0AA      3.8 (282)     iceland
+        //   2nd Floor, 5-14 South Road, Smethwick B67 7BN  3.6 (2,136)   netherlands, estonia
+        //   19 Newport Road, Cardiff CF24 0AA      3.8 (282)     iceland, estonia
         //   20 St Andrew Street, London EC4A 3AG   2.7 (1,894)   spain, slovakia (BLS)
         //   6 Dock Place, Suite 1A, Edinburgh      3.2 (265)     spain, slovakia (BLS)
         //
@@ -171,6 +172,12 @@ final class SchengenCentres
         // pass is whether the rating describes the building the applicant attends, not who
         // happened to write the reviews. Birdeye tracks the same profile at 268 rather than
         // 282, which is ordinary drift between aggregators, not a second figure.
+        //
+// Smethwick joins the register with Estonia's build: the Iceland build plan's build plan
+        // for Estonia independently re-pulled this listing at 3.6 (2,140), four reviews above the
+        // figure Netherlands already carries here. Ordinary drift, not a second figure, so the
+        // existing verified 2,136 is what Estonia's card uses too; the two must be re-pulled
+        // together from now on.
         //
         // Cardiff takes LITHUANIA, ICELAND and ESTONIA, and nothing else. The Iceland build
         // plan claimed it also handles Italy, Belgium, Denmark, Finland and Hungary, which
@@ -957,6 +964,46 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;12:30pm', 'rating' => '3.2', 'reviews' => 265,
                 'coversLabel' => 'Scotland, NI and the North East', 'covers' => 'All of Scotland, Northern Ireland, Cumbria, Durham, Northumberland, Tyne &amp; Wear, Tees Valley',
                 'note' => '⚠ Shortest submission window of the three, closing at 12:30pm, and passport return is by courier only (£29.99)', 'flag' => null],
+        ],
+
+        // VFS Global, and the first FIVE-centre country here. London, Birmingham, Manchester
+        // and Edinburgh are the same four buildings Netherlands uses, and Cardiff is the fifth,
+        // the same shared VFS-India building Iceland and Lithuania also sit inside. No
+        // catchment on any of them: the Embassy in London decides every file regardless of
+        // which centre submitted it.
+        //
+        // Birmingham's rating is kept at Netherlands' own verified 3.6 (2,136) rather than the
+        // 3.6 (2,140) this build independently re-pulled: four reviews of drift on the same
+        // listing, not a second figure, and the two countries must now be re-pulled together.
+        // Cardiff's 3.8 (282) is the same confirmed Iceland figure.
+        //
+        // Two things are genuinely Estonia's own. A pre-form, Eelviisataotlus, on the Ministry
+        // of Foreign Affairs' own portal has to be completed before VFS will take a booking;
+        // it issues a reference number rather than taking a fee, so it is lighter than Denmark's
+        // ApplyVisa but still a real prerequisite, not a formality to skip. And the appeal
+        // deadline is 10 calendar days from notification, the tightest of any country here,
+        // shortened from 30 days on 18 July 2025.
+        'estonia' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the five will take your file',
+                'note' => '✓ No courier leg: the Embassy that decides your file is in the same city', 'flag' => null],
+            ['city' => 'Birmingham', 'address' => '2nd Floor, 5–14 South Road, Smethwick B67 7BN', 'postcode' => 'B67 7BN',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.6', 'reviews' => 2136,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the five will take your file',
+                'note' => '✓ Shared VFS hub. Couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the five will take your file',
+                'note' => '✓ Shared VFS hub. Couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the five will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Cardiff', 'address' => '19 Newport Road, Cardiff CF24 0AA', 'postcode' => 'CF24 0AA',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.8', 'reviews' => 282,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the five will take your file',
+                'note' => '✓ One of only three countries this shared building takes, alongside Lithuania and Iceland', 'flag' => null],
         ],
     ];
 
