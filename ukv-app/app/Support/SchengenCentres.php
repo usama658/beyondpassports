@@ -66,7 +66,12 @@ final class SchengenCentres
         // and the tightest appeal deadline built so far, 10 days, shortened from 30 on 18 Jul
         // 2025. The Embassy in London decides; PBGB/KAPO consultation is the escalation path.
         'estonia'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/est', 'Eelviisataotlus pre-form required before VFS booking. London/Birmingham/Manchester/Edinburgh/Cardiff, no catchment. Embassy decides; PBGB/KAPO referral extends to 45d. Appeal: 10 days to MFA Tallinn.'],
-        'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'London/Manchester/Edinburgh.'],
+// Pre-form on finlandvisa.fi first, no fee taken there, just a reference VFS later
+        // asks for. London decides every file; EU-family route excludes family of a Finnish
+        // citizen unless that citizen exercised free movement elsewhere first (Surinder
+        // Singh, same carve-out as Germany). Appeal: 30 days to MFA Helsinki, EUR255, no
+        // English route, both fees refunded on a successful review/appeal.
+        'finland'       => ['VFS Global', 'https://visa.vfsglobal.com/gbr/en/fin/', 'finlandvisa.fi pre-form required (no fee) before VFS booking. London/Manchester/Edinburgh, no catchment. Appeal: 30 days to MFA Helsinki, EUR255, Finnish/Swedish only.'],
         'france'        => ['TLScontact', 'https://visas-fr.tlscontact.com/visa/gb', 'Apply france-visas.gouv.fr first. London = Wandsworth.'],
         'germany'       => ['TLScontact', 'https://visas-de.tlscontact.com/en-us', 'NOT VFS. Waiting list from 01.06.2026.'],
         // Corrected 2026-12-26: no published postcode list exists. GVCW states only a soft
@@ -151,9 +156,9 @@ final class SchengenCentres
         // Google listing appears under more than one slug below. Re-pull one and you must
         // re-pull the rest of its row, or two copies of one rating quietly diverge.
         //
-        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia, czechia
-        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria, bulgaria, croatia
-        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia
+        //   66 Wilson Street, London EC2A 2BT      3.6 (4,706)   portugal, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia, czechia, finland
+        //   50 Devonshire Street North, Manchester 3.5 (2,439)   portugal, italy, netherlands, greece, denmark, iceland, switzerland, slovenia, austria, bulgaria, croatia, finland
+        //   1 Rennie's Isle, Leith, Edinburgh      3.3 (1,351)   portugal, italy, netherlands, greece, denmark, iceland, norway, switzerland, slovakia (VFS), slovenia, austria, bulgaria, croatia, finland
         //   18 Ryeland Boulevard, Wandsworth       3.9 (3,748)   france, germany, belgium
         //   1 Portland Street, Manchester          3.8 (2,485)   france, germany, belgium
         //   Argyle House, Edinburgh EH3 9DS        4.1 (1,026)   france, germany, belgium
@@ -1004,6 +1009,33 @@ final class SchengenCentres
                 'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.8', 'reviews' => 282,
                 'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the five will take your file',
                 'note' => '✓ One of only three countries this shared building takes, alongside Lithuania and Iceland', 'flag' => null],
+        ],
+
+        // VFS Global, the same three shared Portugal buildings, so the ratings come from the
+        // register rather than fresh research. Back to the standard three-centre shape after
+        // Czechia's one and Estonia's five broke it in each direction.
+        //
+        // Finland's own pre-form is lighter even than Estonia's Eelviisataotlus: no named
+        // security-referral body in the research, so the processing section stays generic
+        // rather than borrowing PBGB/KAPO, which has no Finnish equivalent on file.
+        //
+        // The appeal is the slowest and most expensive built so far and also the fairest: 30
+        // days to the Ministry in Helsinki, EUR255, Finnish or Swedish only (no English route,
+        // a first here), a further 30 days to the Helsinki Administrative Court for EUR310, and
+        // both fees refunded in full if the review or appeal succeeds.
+        'finland' => [
+            ['city' => 'London', 'address' => '66 Wilson Street, London EC2A 2BT', 'postcode' => 'EC2A 2BT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;4pm', 'rating' => '3.6', 'reviews' => 4706,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ No courier leg: the Embassy that decides your file is in the same city', 'flag' => null],
+            ['city' => 'Manchester', 'address' => '50 Devonshire Street North, Manchester M12 6JH', 'postcode' => 'M12 6JH',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2:30pm', 'rating' => '3.5', 'reviews' => 2439,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Shared VFS hub. Couriered to London to be decided, adding 2 to 5 working days', 'flag' => null],
+            ['city' => 'Edinburgh', 'address' => "1 Rennie's Isle, Leith, Edinburgh EH6 6QT", 'postcode' => 'EH6 6QT',
+                'hours' => 'Mon&ndash;Fri 8:30am&ndash;2pm', 'rating' => '3.3', 'reviews' => 1351,
+                'coversLabel' => 'Open to any UK resident', 'covers' => 'No catchment area, any of the three will take your file',
+                'note' => '✓ Convenient but not compulsory for Scotland. Couriered to London, adding 2 to 5 working days', 'flag' => null],
         ],
     ];
 
